@@ -1,0 +1,87 @@
+name: release
+
+# Builds every format and publishes a GitHub release with them, only when you ask:
+#  - Actions tab > release > "Run workflow", enter a version such as v1.2.0
+#    (tags the selected branch's latest commit), or
+#  - push a tag yourself: git tag v1.2.0 && git push origin v1.2.0   (make release V=v1.2.0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag to create, e.g. v1.2.0"
+        required: true
+      notes:
+        description: "Release notes (optional; the commit list is added automatically)"
+        required: false
+      draft:
+        description: "Create as a draft"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Version
+        id: v
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version || github.ref_name }}
+        run: |
+          V="$INPUT_VERSION"
+          if ! [[ "$V" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::Version must look like v1.2 or v1.2.0 (got '$V')"; exit 1
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && git rev-parse -q --verify "refs/tags/$V" >/dev/null; then
+            echo "::error::Tag $V already exists"; exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Build HTML, PDF, PNG, SVG
+        run: |
+          python build/validate.py
+          python build/export.py
+      - name: Package
+        run: |
+          V=${{ steps.v.outputs.version }}
+          mkdir -p dist
+          (cd out && zip -qr ../dist/inside-the-llm-$V-html.zip index.html html assets)
+          (cd out && zip -qr ../dist/inside-the-llm-$V-pdf.zip pdf)
+          (cd out && zip -qr ../dist/inside-the-llm-$V-png.zip png)
+          (cd out && zip -qr ../dist/inside-the-llm-$V-svg.zip svg)
+          for f in out/pdf/*/*.pdf; do
+            c=$(basename "$(dirname "$f")")
+            [ "$(basename "$f" .pdf)" = "$c" ] && cp "$f" "dist/$c-$V.pdf"
+          done
+          cp out/manifest.json dist/manifest-$V.json
+          ls -la dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ github.event.inputs.notes }}
+          DRAFT: ${{ github.event.inputs.draft }}
+        run: |
+          V=${{ steps.v.outputs.version }}
+          args=(--title "Inside the LLM $V" --generate-notes --target "${{ github.sha }}")
+          [ -n "$NOTES" ] && args+=(--notes "$NOTES")
+          [ "$DRAFT" = "true" ] && args+=(--draft)
+          gh release create "$V" dist/* "${args[@]}"

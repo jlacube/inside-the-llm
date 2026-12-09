@@ -8,7 +8,7 @@ from the same content on every run, so they can never drift apart.
 |---|---|---|
 | `inference` | 19 boards | The life of a token, layers, speculative decoding, serving, maths, roofline, long context, RAG, multimodal… |
 | `interpretability` | 16 boards | How meaning is stored inside an LLM: directions, features, circuits, geometry, weights |
-| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval`, `deck-interpretability` | 7 slide decks (121 slides) | Deep dives that expand single boards |
+| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval` | 6 slide decks (103 slides) | Deep dives that expand single boards |
 
 ## Build
 
@@ -20,8 +20,19 @@ make html       # HTML only, fast preview
 make check      # validate content without rendering
 ```
 
-`out/` is generated and git-ignored. CI builds it on every push: HTML goes to GitHub Pages,
-PDF / PNG / SVG are attached to a release (see `.github/workflows/build.yml`).
+`out/` is generated and git-ignored. CI builds it on every push and publishes the HTML to GitHub
+Pages (`.github/workflows/build.yml`).
+
+## Releases
+
+Releases are built only when you ask, by `.github/workflows/release.yml`, in either of two ways:
+
+- **From GitHub:** Actions → *release* → *Run workflow*, enter a version such as `v1.2.0`
+  (optional notes, optional draft). It tags the latest commit of the chosen branch.
+- **From a terminal:** `make release V=v1.2.0` tags the current commit and pushes the tag.
+
+The release gets one combined PDF per collection, zips of the HTML site, all PDFs, PNGs and SVGs,
+the build manifest, and notes listing the commits since the previous release.
 
 Output layout:
 
@@ -106,7 +117,7 @@ Evidence tags (`tag:`): `established`, `emerging`, `contested`, `limits`, `early
 
 ### Decks with their own stylesheet
 
-The seven decks keep the look they were designed with. Their `collection.yaml` names a stylesheet
+The six decks keep the look they were designed with. Their `collection.yaml` names a stylesheet
 (`style: deck.css`, kept next to it), which switches the collection to `templates/deck.html.j2`:
 
 ```yaml

@@ -66,6 +66,5 @@ blocks:
   - type: index
     cols: 3
 - type: strip
-  md: '**Where this comes from.** This guide expands board 10 of *LLM inference internals*. A companion slide
-    deck carries the same material in 18 slides. It reflects the field as of December 2026; the emerging column
+  md: '**Where this comes from.** This guide expands board 10 of *LLM inference internals*. It reflects the field as of December 2026; the emerging column
     moves fastest.'
