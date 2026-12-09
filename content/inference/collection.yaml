@@ -1,5 +1,8 @@
 id: inference
 title: LLM inference internals
+order: 1
+description: >-
+  The field guide. 19 boards on what happens inside a model when it answers: tokenization, prefill and decode, the KV cache, one transformer layer and mixture of experts, speculative decoding, reasoning modes and adapters, serving at scale, how a model gets made, the maths of memory and FLOPs, the hardware roofline, long context, interpretability, agent economics, evaluation, guardrails, edge inference, GraphRAG and ontologies, multimodal models, parallel decoding and Next-Concept Modeling. Ends with a 64-term glossary.
 kind: board
 kicker: LLM inference internals
 footer: LLM inference internals

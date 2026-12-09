@@ -1,5 +1,8 @@
 id: deck-serving
 title: Inside a serving engine
+order: 7
+description: >-
+  Inside a serving engine: the engine step, continuous batching, chunked prefill, PagedAttention, prefix caching, preemption, disaggregation, parallelism, CUDA graphs, quantization, structured output and the knobs that matter in vLLM, SGLang, TensorRT-LLM and llama.cpp.
 kind: slide
 style: deck.css
 head: wrap

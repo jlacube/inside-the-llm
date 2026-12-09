@@ -217,7 +217,8 @@ def render_all(only: str | None = None, out: Path = OUT) -> list[Collection]:
         for p in c.pages:
             (d / f"{p['file']}.html").write_text(tpl.render(page=p, **ctx), encoding="utf-8")
     idx = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=True).get_template("index.html.j2")
-    (out / "index.html").write_text(idx.render(collections=[{"id": c.id, "title": c.meta["title"], "kind": c.kind, "pages": c.pages} for c in sorted(colls, key=lambda c: (c.kind != "board", c.id))]), encoding="utf-8")
+    (out / "index.html").write_text(idx.render(collections=[{"id": c.id, "title": c.meta["title"], "description": c.meta.get("description"), "kind": c.kind, "pages": c.pages}
+                                                   for c in sorted(colls, key=lambda c: (c.meta.get("order", 99), c.id))]), encoding="utf-8")
     return colls
 
 

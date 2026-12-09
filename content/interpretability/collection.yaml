@@ -1,5 +1,8 @@
 id: interpretability
 title: How meaning is stored inside an LLM
+order: 2
+description: >-
+  16 boards on what interpretability research has found so far: the residual stream, linear representations, superposition, sparse dictionaries and their critique, attribution graphs, planning, where facts live, the geometry of concepts, convergence across models, introspection and reading the weights. Every claim is tagged established, emerging or contested.
 kind: board
 kicker: Interpretability field guide
 footer: How meaning is stored inside an LLM

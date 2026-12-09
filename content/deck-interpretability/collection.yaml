@@ -1,5 +1,8 @@
 id: deck-interpretability
 title: How meaning is stored inside an LLM
+order: 9
+description: >-
+  The slide version of the interpretability guide, for presenting it in 18 slides.
 kind: slide
 style: deck.css
 head: flat

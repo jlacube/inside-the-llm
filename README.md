@@ -46,7 +46,7 @@ overflows its frame or runs into its footer fails the build (`problems` in `mani
 
 ```
 content/<collection>/
-  collection.yaml     id, title, kind (board | slide), kicker, footer, pages (ordered list of ids)
+  collection.yaml     id, title, order + description (for the index), kind (board | slide), kicker, footer, pages
   pages/<id>.yaml     one board or slide
   sources.yaml        every source, cited from pages by id
   glossary.yaml       optional: terms with the pages that explain them

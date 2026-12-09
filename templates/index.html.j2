@@ -6,18 +6,19 @@
 <title>Inside the LLM</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/base.css">
-<style>.page{width:auto;max-width:1240px;margin:0 auto}.coll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}</style>
+<style>.page{width:auto;max-width:1240px;margin:0 auto}.desc{margin:6px 0 10px;max-width:980px}.coll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}</style>
 </head>
 <body>
 <main class="page">
 <header>
 <p class="kicker">Field guides and decks</p>
 <h1>Inside the LLM.</h1>
-<p class="sub">Generated from YAML content in this repository. Each collection is available as HTML pages, PDFs (one per page and one combined), PNG images and the standalone diagrams as SVG.</p>
+<p class="sub">A training kit on how large language models work inside, for engineers who build with them and teach others. Two field guides lay out the whole picture, from how a token is produced to how meaning is stored in the weights. Seven slide decks then go deep on one topic each: sizing, decoding, the transformer block, enterprise context, serving engines, evaluation and interpretability. Each page is also available as a PDF.</p>
 </header>
 {% for c in collections %}
 <section class="card" id="{{ c.id }}">
 <h2>{{ c.title }}</h2>
+{% if c.description %}<p class="desc">{{ c.description }}</p>{% endif %}
 <p class="d">{{ c.pages | length }} {{ 'boards' if c.kind == 'board' else 'slides' }} · <a href="pdf/{{ c.id }}/{{ c.id }}.pdf">combined PDF</a></p>
 <div class="coll">
 {% for p in c.pages %}<p><span class="k">{{ '%02d' % p.n }}</span> · <a href="html/{{ c.id }}/{{ p.file }}.html">{{ p.nav }}</a></p>
