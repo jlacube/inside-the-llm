@@ -1,0 +1,117 @@
+id: roofline
+nav: Hardware roofline
+heading: 'Compute versus bandwidth: the roofline.'
+sub: 'Why prefill and decode behave so differently comes down to one ratio: how many FLOPs you do for every byte
+  you move.'
+blocks:
+- type: grid
+  template: 688px minmax(0, 1fr)
+  items:
+  - type: card
+    title: Decode sits on the slope; prefill hits the roof.
+    blocks:
+    - type: diagram
+      src: roofline-1.svg
+    after: Below the ridge point a kernel waits on memory; above it, on arithmetic. Batching moves decode up the
+      slope; nothing moves batch-1 decode off it. H200, FP8 dense.
+    small: true
+  - type: stack
+    items:
+    - type: card
+      title: The vocabulary
+      body: |-
+        - `Arithmetic intensity` — FLOPs done per byte moved from memory.
+        - `Ridge point` — peak FLOP/s ÷ bandwidth: the intensity where a GPU stops being memory-bound.
+        - `HBM` — high-bandwidth memory stacked next to the GPU die. Holds weights and KV.
+        - `SRAM / shared memory` — tiny, very fast on-chip memory; FlashAttention tiles into it.
+        - `Kernel fusion` — do several ops per trip to HBM instead of one.
+      small: true
+    - type: card
+      title: GPUs at a glance
+      blocks:
+      - type: table
+        columns:
+        - GPU
+        - label: HBM
+          n: true
+        - label: Bandwidth
+          n: true
+        - label: FP8 dense
+          n: true
+        - label: FP4 dense
+          n: true
+        - label: FP8 ridge
+          n: true
+        rows:
+        - - H100
+          - 80 GB
+          - 3.35 TB/s
+          - 1,979 TF
+          - —
+          - ≈ 590
+        - - H200
+          - 141 GB
+          - 4.8 TB/s
+          - 1,979 TF
+          - —
+          - ≈ 412
+        - - B200
+          - 180 GB
+          - 8 TB/s
+          - 4,500 TF
+          - 9,000 TF
+          - ≈ 560
+        - - B300
+          - 268 GB
+          - 8 TB/s
+          - 4,500 TF
+          - 13,500 TF
+          - ≈ 560
+      after: 'Usable memory, dense TFLOP/s, per SemiAnalysis InferenceX spec sheets. Compute grows faster than bandwidth
+        each generation, so the ridge point climbs: decode only gets more memory-bound.'
+      small: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The bandwidth ladder
+    blocks:
+    - type: stack
+      gap: 8
+      items:
+      - type: html
+        html: '<div style="display: flex; gap: 12px; align-items: center"><span class="k" style="width: 200px; flex:
+          none">HBM (on package)</span><span style="height: 14px; width: 100%; background: #34D399; border-radius:
+          4px"></span><span style="width: 120px; flex: none; text-align: right; white-space: nowrap">4.8–8 TB/s</span></div>'
+      - type: html
+        html: '<div style="display: flex; gap: 12px; align-items: center"><span class="k" style="width: 200px; flex:
+          none">NVLink (in node)</span><span style="height: 14px; width: 11%; background: #A7AFBA; border-radius:
+          4px"></span><span style="flex: 1"></span><span style="width: 120px; flex: none; text-align: right; white-space:
+          nowrap">0.45–0.9 TB/s</span></div>'
+      - type: html
+        html: '<div style="display: flex; gap: 12px; align-items: center"><span class="k" style="width: 200px; flex:
+          none">Network (scale-out)</span><span style="height: 14px; width: 1.2%; min-width: 4px; background: #4A5361;
+          border-radius: 4px"></span><span style="flex: 1"></span><span style="width: 120px; flex: none; text-align:
+          right; white-space: nowrap">50–100 GB/s</span></div>'
+    after: Per GPU, per direction. Each rung down is roughly 10× slower, so keep `tensor` and `expert` parallelism
+      inside one NVLink domain (8 GPUs, or 72 in an NVL72 rack), and put `pipeline` or `data` parallelism across
+      the network.
+    small: true
+  - type: card
+    title: 'MoE''s hidden cost: all-to-all'
+    blocks:
+    - type: flow
+      nodes:
+      - t: Router
+        x: Each token picks its experts
+      - t: Dispatch
+        x: 'All-to-all: send tokens to expert GPUs'
+      - t: Experts
+        x: Compute locally
+      - t: Combine
+        x: All-to-all back, weighted sum
+    after: 'Two all-to-alls per MoE layer, every step: DeepSeek-V3 (58 MoE layers) does 116 per forward pass, Beam
+      (49) does 98. Dense models skip this entirely. Engines hide them by `overlapping` communication of one micro-batch
+      with compute of another, and by `wide EP` across a whole NVL72 rack.'
+    accent: true
+    small: true

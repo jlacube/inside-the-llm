@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Roofline for an H200 at FP8: performance rises with arithmetic intensity until the ridge point near 412 FLOP per byte, then is flat at 1,979 TFLOP/s. Decode at batch 1 sits far down the bandwidth slope, decode at batch 64 higher on it, prefill on the flat compute roof." height="380" role="img" style="display: block; width: 640px; height: 380px; font-family: 'JetBrains Mono', monospace" viewbox="0 0 640 380" width="640">
+<line stroke="#4A5361" stroke-width="2" x1="60" x2="620" y1="330" y2="330"></line>
+<line stroke="#4A5361" stroke-width="2" x1="60" x2="60" y1="330" y2="30"></line>
+<polyline fill="none" points="60,321 413,60 610,60" stroke="#F3F1EC" stroke-width="3"></polyline>
+<line stroke="#4A5361" stroke-dasharray="6 6" stroke-width="2" x1="413" x2="413" y1="60" y2="330"></line>
+<circle cx="101" cy="291" fill="#A7AFBA" r="8"></circle>
+<circle cx="345" cy="110" fill="#A7AFBA" r="8"></circle>
+<circle cx="505" cy="60" fill="#34D399" r="9"></circle>
+<text fill="#C9CED6" font-size="13" x="118" y="296">decode, batch 1</text>
+<text fill="#C9CED6" font-size="13" x="200" y="104">decode, batch 64</text>
+<text fill="#34D399" font-size="13" x="470" y="44">prefill</text>
+<text fill="#A7AFBA" font-size="13" x="420" y="320">ridge ≈ 412</text>
+<text fill="#A7AFBA" font-size="13" transform="rotate(-36 230 230)" x="230" y="230">bandwidth roof · 4.8 TB/s</text>
+<text fill="#A7AFBA" font-size="12" text-anchor="end" x="610" y="84">compute roof · 1,979 TF/s</text>
+<text fill="#A7AFBA" font-size="13" text-anchor="middle" x="340" y="362">arithmetic intensity (FLOP per byte, log)</text>
+<text fill="#A7AFBA" font-size="13" text-anchor="middle" transform="rotate(-90 30 180)" x="30" y="180">TFLOP/s (log)</text>
+</svg>

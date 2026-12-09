@@ -1,0 +1,25 @@
+id: inference
+title: LLM inference internals
+kind: board
+kicker: LLM inference internals
+footer: LLM inference internals
+pages:
+- main
+- layer
+- speculative
+- reasoning
+- serving
+- pipeline
+- maths
+- roofline
+- context
+- interp
+- agents
+- eval
+- guardrails
+- edge
+- graph-rag
+- multimodal
+- parallel
+- ncm
+- glossary

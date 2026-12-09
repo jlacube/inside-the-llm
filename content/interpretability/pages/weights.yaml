@@ -1,0 +1,42 @@
+id: weights
+nav: Reading the weights
+heading: Reading the weights directly.
+sub: Most interpretability studies activations on chosen inputs. Three newer routes go to the parameters themselves.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: emerging
+    title: Decompose the weights
+    body: Stochastic Parameter Decomposition splits each weight matrix into rank-one parts that each do one thing,
+      working in parameter space instead of activations. Works on toy models; needs to scale.
+    ref: bushnaq-braun-sharkey-2025-goodfire
+  - type: card
+    tag: emerging
+    title: Train sparse weights
+    body: 'Train with about 1 in 1,000 weights non-zero: circuits come out ~16× smaller and are both necessary and
+      sufficient, at 100–1,000× the compute.'
+    ref: gao-et-al-2025-openai
+  - type: card
+    tag: early
+    title: Let a model edit the weights
+    body: 'GPT-6 Astra read a small model''s raw weights and changed 0.016% of them (≈131K): Qwen3.5-0.8B went from
+      7.9% to 48.1% on MATH-500, independently re-run at 51.0%.'
+    ref: takehi-teoh-zhang-khattab-mit-csail-nov-2026
+    accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: What the weight edit really did
+    body: |-
+      - It found and removed a **known failure**: reasoning loops.
+      - On Gemma 3 270M, which rarely loops, it found **no reliable gain**: an edit can remove an obstacle hiding an ability, not add a missing one.
+      - It could not tell an honest fine-tune from a sycophantic one by weights alone.
+      - It is a blog post with early results, **not peer-reviewed**.
+  - type: card
+    title: Why weights matter
+    body: Activations show what a model does on **one input**. Weights hold what it can do on **every input**. A
+      method that reads weights directly could audit a model without needing the right prompt to trigger a behaviour,
+      which is why this direction draws so much attention despite its immaturity.

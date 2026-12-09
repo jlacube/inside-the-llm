@@ -1,0 +1,71 @@
+id: main
+nav: Overview
+heading: How meaning is stored inside an LLM.
+sub: 'Directions, features, circuits, geometry and weights: what interpretability research has established, what
+  is still contested, and what engineers can already use.'
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: '[[P:stream..superposition]]'
+    title: Vectors
+    body: Concepts as directions in the residual stream, packed in superposition.
+  - type: card
+    cap: '[[P:dictionaries..critique]]'
+    title: Features
+    body: Sparse dictionaries split mixed neurons into readable units.
+  - type: card
+    cap: '[[P:circuits..planning]]'
+    title: Circuits
+    body: Features wired into lookups, plans and arithmetic.
+  - type: card
+    cap: '[[P:facts]]'
+    title: Weights as memory
+    body: 'Facts stored in MLP layers: editable, but brittle.'
+  - type: card
+    cap: '[[P:geometry..convergence]]'
+    title: Geometry
+    body: Curves, circles and hierarchies, partly shared across models.
+  - type: card
+    cap: '[[P:introspection..weights]]'
+    title: Self-report and weights
+    body: Models reporting their own states; tools reading weights directly.
+    accent: true
+- type: card
+  title: How to read the evidence
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 20
+    items:
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: established
+      - type: text
+        md: Replicated across several labs and model families. Safe to teach as fact.
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: emerging
+      - type: text
+        md: Strong evidence, mostly from one or two groups, often on Claude or a few open models. Recent.
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: contested
+      - type: text
+        md: Published, but disputed, only partly reproduced, or not peer-reviewed.
+- type: card
+  title: The rest of the guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Where this comes from.** This guide expands board 10 of *LLM inference internals*. A companion slide
+    deck carries the same material in 18 slides. It reflects the field as of December 2026; the emerging column
+    moves fastest.'

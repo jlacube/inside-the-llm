@@ -1,10 +1,22 @@
 id: interpretability
 title: How meaning is stored inside an LLM
-kind: board            # board = 1600px wide, natural height; slide = 1920x1080
+kind: board
 kicker: Interpretability field guide
 footer: How meaning is stored inside an LLM
-pages:                 # order = numbering; each id is pages/<id>.yaml
-  - overview
-  - critique
-  - geometry
-  - sources
+pages:
+- main
+- stream
+- linear
+- superposition
+- dictionaries
+- critique
+- circuits
+- planning
+- facts
+- geometry
+- convergence
+- introspection
+- weights
+- practice
+- scorecard
+- sources

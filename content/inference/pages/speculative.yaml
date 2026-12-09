@@ -1,0 +1,117 @@
+id: speculative
+nav: Speculative decoding
+heading: Speculative decoding.
+sub: Decode is memory-bound, so checking 5 tokens costs about the same as producing 1. A cheap **drafter** guesses
+  ahead; the big `target` model verifies all guesses in one forward pass and keeps the ones it agrees with.
+blocks:
+- type: flow
+  nodes:
+  - t: Context
+    x: Accepted tokens so far + KV cache
+  - t: Draft
+    x: Drafter proposes **k** tokens (cheap, fast)
+    grow: 1.2
+  - t: Verify
+    x: Target scores all k positions in **one** forward pass
+    grow: 1.2
+  - t: Accept / reject
+    x: Keep the longest agreeing prefix; drop the rest
+    grow: 1.2
+  - t: Bonus token
+    x: Target supplies the next token itself (replaces the first rejected guess); repeat
+    accent: true
+- type: card
+  title: One round, token by token
+  blocks:
+  - type: html
+    html: |-
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+      <span class="d" style="width: 150px; font-size: 14px">Context</span>
+      <span class="tok" style="border-color: #4A5361; color: #A7AFBA">The KV cache</span>
+      </div>
+  - type: html
+    html: |-
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+      <span class="d" style="width: 150px; font-size: 14px">Drafter guesses k=5</span>
+      <span class="tok" style="border: 2px dashed #4A5361; color: #C9CED6">grows</span>
+      <span class="tok" style="border: 2px dashed #4A5361; color: #C9CED6">with</span>
+      <span class="tok" style="border: 2px dashed #4A5361; color: #C9CED6">every</span>
+      <span class="tok" style="border: 2px dashed #4A5361; color: #C9CED6">new</span>
+      <span class="tok" style="border: 2px dashed #4A5361; color: #C9CED6">request</span>
+      </div>
+  - type: html
+    html: |-
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+      <span class="d" style="width: 150px; font-size: 14px">Target verifies</span>
+      <span class="tok" style="border-color: #C9CED6; color: #F3F1EC">grows ✓</span>
+      <span class="tok" style="border-color: #C9CED6; color: #F3F1EC">with ✓</span>
+      <span class="tok" style="border-color: #C9CED6; color: #F3F1EC">every ✓</span>
+      <span class="tok" style="border-color: #4A5361; color: #A7AFBA; text-decoration: line-through">new ✗</span>
+      <span class="tok" style="border-color: #2C333D; color: #A7AFBA; text-decoration: line-through">request</span>
+      <span class="chev">›</span>
+      <span class="tok" style="border: 3px solid #34D399; color: #34D399">token ★ (bonus)</span>
+      </div>
+  after: '**Result:** 3 accepted + 1 bonus = ==**4 tokens for one target pass**== instead of 1. Everything after
+    the first rejection is discarded, along with its KV entries.'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Vocabulary
+    body: |-
+      - `Draft length k` — tokens guessed per round
+      - `Acceptance rate α` — chance a draft token is kept
+      - `Acceptance length τ` — tokens gained per target pass
+      - `Lossless` — the accept rule (rejection sampling) keeps the target's exact output distribution
+      - `Tree drafting` — verify several branches at once
+  - type: card
+    title: Drafter families
+    blocks:
+    - type: grid
+      cols: 2
+      gap: 10px 22px
+      items:
+      - type: text
+        md: '`Draft model` — a small LLM with the same tokenizer (e.g. 1B drafting for 70B).'
+        small: true
+      - type: text
+        md: '`Medusa` — extra decoding heads on the target, each predicting +1, +2, +3…'
+        small: true
+      - type: text
+        md: '`EAGLE 1/2/3` — a light head that drafts from the target''s hidden features; EAGLE-3 fuses features
+          from several layers.'
+        small: true
+      - type: text
+        md: '`MTP` — multi-token-prediction modules trained with the model (DeepSeek-V3), reused as drafter.'
+        small: true
+      - type: text
+        md: '`N-gram / prompt lookup` — copy spans from the prompt; no extra model. Great for code edits.'
+        small: true
+      - type: text
+        md: '`Self-speculative` — the target''s own early layers draft (LayerSkip).'
+        small: true
+      - type: text
+        md: '`DFlash` — a lightweight **block-diffusion** drafter: all k tokens of a block in one drafter pass,
+          conditioned on hidden states taken from several target layers, fused and injected into every drafter layer.
+          The paper reports over 6× lossless speed-up and up to 2.5× more than EAGLE-3.'
+        span: 2
+        small: true
+    span: 2
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Drafters now ship ==with the model==
+    body: |-
+      - **DeepSeek-V3** — an MTP module trained with the model predicts one extra token; 85–90% of those are accepted, ≈ 1.8× tokens/s.
+      - **Beam** — DFlash 2, a 1.93B block-diffusion drafter that reads the target's hidden states.
+      - **Dense open models** (e.g. Llama) — a separate small draft model, or community-trained EAGLE heads.
+
+      Either way: **faster**, same answers.
+    accent: true
+    small: true
+  - type: card
+    title: Don't mix up the two kinds of plug-in
+    body: '****Drafter**** — sits beside the model, changes **speed**, output is identical (lossless).<br>`Adapter
+      (LoRA)` — sits inside the model''s layers, changes **behavior**: style, domain, task. See [[p:reasoning]].'
+    style: dashed

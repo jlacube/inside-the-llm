@@ -10,12 +10,14 @@
 {% macro block(b) -%}
 {%- set t = b.type -%}
 {%- if t == 'text' -%}
-<div class="body">{{ b.md | md }}</div>
+<div class="body{% if b.small %} small{% endif %}"{% if b.span %} style="grid-column: span {{ b.span }}"{% endif %}>{{ b.md | md }}</div>
+{%- elif t == 'tag' -%}
+{{ tag(b.tag) }}
 {%- elif t == 'cap' -%}
 <p class="cap">{{ b.text }}</p>
 {%- elif t == 'card' -%}
-<div class="card{% if b.accent %} accent{% endif %}{% if b.style %} {{ b.style }}{% endif %}">
-{%- if b.cap %}<p class="cap">{{ b.cap }}</p>{% endif -%}
+<div class="card{% if b.accent %} accent{% endif %}{% if b.style %} {{ b.style }}{% endif %}"{% if b.span %} style="grid-column: span {{ b.span }}"{% endif %}>
+{%- if b.cap %}<p class="cap">{{ b.cap | mdi }}</p>{% endif -%}
 {{ tag(b.tag) }}
 {%- if b.title %}<h2>{{ b.title | mdi }}</h2>{% endif -%}
 {%- if b.formula %}<p class="formula">{{ b.formula | mdi }}</p>{% endif -%}
@@ -38,7 +40,7 @@
 {%- endfor -%}
 </div>
 {%- elif t == 'grid' -%}
-<div class="grid" style="grid-template-columns: {{ b.template or ('repeat(%d, minmax(0, 1fr))' % (b.cols or 2)) }};{% if b.gap is defined %} gap: {{ b.gap }}px;{% endif %}">
+<div class="grid" style="grid-template-columns: {{ b.template or ('repeat(%d, minmax(0, 1fr))' % (b.cols or 2)) }};{% if b.gap is defined %} gap: {{ b.gap }}{% if b.gap is number %}px{% endif %};{% endif %}">
 {%- for c in b['items'] %}{{ block(c) }}{% endfor -%}
 </div>
 {%- elif t == 'stack' -%}
@@ -105,6 +107,6 @@
 {%- endfor -%}
 </div></div>
 {%- elif t == 'html' -%}
-{{ b.html | safe }}
+<div class="raw">{{ b.html | safe }}</div>
 {%- endif -%}
 {%- endmacro %}

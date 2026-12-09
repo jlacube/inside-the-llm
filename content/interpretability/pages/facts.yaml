@@ -1,0 +1,51 @@
+id: facts
+nav: Where facts live
+heading: Facts sit in MLP weights, and editing them is brittle.
+sub: 'Since 2021 the picture has been stable: middle MLP layers act as key–value memories. Editing them works for
+  one fact and fails for knowledge.'
+blocks:
+- type: flow
+  nodes:
+  - t: “Eiffel Tower”
+    x: Early layers recognise the subject
+  - t: Middle MLPs
+    x: Rows act as keys; values push attributes
+    accent: true
+  - t: “located in Paris”
+    x: The attribute enters the stream
+  - t: Attention
+    x: Moves it to where the answer is written
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: established
+    title: Key–value memory
+    body: 'An MLP layer behaves like a lookup table: its first matrix matches input patterns (keys), its second
+      writes the associated attributes (values) into the stream.'
+    ref: geva-et-al-2021
+  - type: card
+    tag: established
+    title: Locate and edit
+    body: ROME rewrites one fact with a rank-one update to one MLP. MEMIT spreads thousands of edits across several
+      layers at once.
+    ref: meng-et-al-2022-2023
+  - type: card
+    tag: limits
+    title: Edits don't ripple
+    body: Change "Eiffel Tower → Rome" and related facts stay stale. Editors score about 38–66% on consistency tests,
+      and plain in-context editing beats them.
+    ref: cohen-et-al-2023-rippleedits
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Editing at scale breaks things
+    body: Sequential mass editing causes gradual, then catastrophic, forgetting of unrelated knowledge. In at least
+      68% of failed edits the model changed in the wrong way rather than not changing.
+    ref: gupta-et-al-2024-hase-et-al-2023
+  - type: card
+    title: Practical rule
+    body: To update what a model knows, prefer retrieval or fine-tuning over weight surgery. Knowledge editing is
+      a research tool for **locating** facts, not a reliable way to **maintain** them.
+    accent: true

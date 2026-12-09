@@ -1,0 +1,53 @@
+id: eval
+nav: Evaluation & observability
+heading: Evaluation and observability.
+sub: 'Inference changes quietly alter behaviour: a new quantization, a new kernel, a new prompt. Evals catch it
+  before users do; telemetry catches what evals missed.'
+blocks:
+- type: flow
+  nodes:
+  - t: Offline evals
+    x: Your own test set, before every change
+  - t: Shadow / canary
+    x: Real traffic on the new version, small share
+  - t: A/B
+    x: Compare outcomes, not vibes
+  - t: Production telemetry
+    x: Latency, cost, quality signals
+    accent: true
+  - t: Feedback loop
+    x: Failures become new eval cases
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Measuring quality
+    body: |-
+      - `Benchmarks vs your evals` — public scores say little about your task; build a golden set from real cases.
+      - `Contamination` — test items leaked into training data inflate scores.
+      - `pass@k` — chance that at least one of k samples is right; pass^k for reliability.
+      - `LLM-as-judge` — a model grades outputs. Watch for position, length and self-preference bias; calibrate on human labels.
+      - `Pairwise vs pointwise` — comparing two answers is more stable than scoring one.
+    small: true
+  - type: card
+    title: What each inference change risks
+    body: |-
+      - `Speculative decoding` — lossless by construction; check only speed and acceptance length.
+      - `Quantization` — can shift quality: compare accuracy and KL divergence of output distributions vs BF16.
+      - `New engine / kernels` — numerics differ; rerun evals and diff outputs at temperature 0.
+      - `Prompt or template change` — the most common silent regression.
+      - `LoRA / fine-tune` — check the target task and the capabilities you didn't train on.
+    small: true
+  - type: card
+    title: Production signals
+    body: |-
+      - `Latency` — TTFT and TPOT at p50 / p95 / p99, not averages.
+      - `Goodput` — requests per second that met the SLO.
+      - `Engine health` — KV-cache usage, preemptions, queue depth, prefix-cache hit rate, expert load imbalance.
+      - `Cost` — tokens in / out / cached per request and per resolved task.
+      - `Tracing` — one span per model call and tool call (OpenTelemetry GenAI conventions).
+    accent: true
+    small: true
+- type: strip
+  md: '**The rule.** Every change to the model, its precision, the engine or the prompt is a deployment: it goes
+    through the same evals. Latency percentiles tell you about users; averages tell you about nothing.'

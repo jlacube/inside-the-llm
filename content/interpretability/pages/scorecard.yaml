@@ -1,0 +1,74 @@
+id: scorecard
+nav: Scorecard and open problems
+heading: Where the evidence stands.
+sub: 'A snapshot: what is replicated, what is promising, what is disputed, and what nobody has solved yet.'
+blocks:
+- type: cap
+  text: WHERE THE EVIDENCE STANDS, DECEMBER 2026
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: established
+    body: |-
+      - Residual stream as shared, additive memory
+      - Many concepts readable and steerable as directions
+      - Neurons are polysemantic
+      - Facts retrieved from middle MLP layers
+      - Probes as strong, cheap baselines
+    accent: true
+  - type: card
+    tag: emerging
+    body: |-
+      - Planning and hidden multi-step reasoning
+      - Concepts on curves and in hierarchies
+      - Convergent structure across models
+      - Limited, real introspection
+      - Weight-level methods: SPD, sparse training
+  - type: card
+    tag: contested
+    body: |-
+      - SAE features as the model's true units
+      - Superposition as the full story at scale
+      - Written chain of thought as explanation
+      - Knowledge editing as reliable updating
+      - Frontier models editing weights at scale
+- type: cap
+  text: SIX QUESTIONS THE FIELD HAS NOT ANSWERED
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    body: |-
+      Faithfulness
+
+      Does a replacement model compute what the real model computes?
+  - type: card
+    body: |-
+      Coverage
+
+      Graphs explain about one prompt in four; attention is mostly untraced.
+  - type: card
+    body: |-
+      Validation
+
+      No agreed test that a feature is real: SAE scores sit near random baselines.
+  - type: card
+    body: |-
+      Scale and cost
+
+      SPD works on toys; sparse training costs 100–1,000× the compute.
+  - type: card
+    body: |-
+      Monitorability
+
+      Reasoning may drift from readable language under RL, or go latent.
+  - type: card
+    body: |-
+      Uplift
+
+      Does interpretability beat strong plain baselines on real engineering tasks?
+    accent: true
+- type: strip
+  md: '**The question that decides adoption.** For every proposed use, could the same result be reached without
+    interpretability? Sharkey et al. 2025 · Barez et al. 2026 · Korbak et al. 2025.'

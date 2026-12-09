@@ -1,0 +1,47 @@
+id: circuits
+nav: Attribution graphs
+heading: Attribution graphs trace one answer.
+sub: An attribution graph shows the features active on one prompt and how they push each other, from input tokens
+  to the output, and each step is tested by intervening.
+blocks:
+- type: card
+  title: One prompt, traced
+  formula: '“Fact: the capital of the state containing Dallas is …”'
+  blocks:
+  - type: flow
+    nodes:
+    - t: Dallas
+      x: Token features for the city
+    - t: Texas
+      x: 'An intermediate feature: the state'
+      accent: true
+    - t: say a capital
+      x: Features for the task
+    - t: Austin
+      x: The output
+  after: 'Intervene: swap the Texas features for California, and the model answers **Sacramento**. The middle step
+    is not decoration: it is real and causal.'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: emerging
+    title: How it is built
+    body: Replace the model's MLPs with a cross-layer transcoder (~30M features), trace the direct effects between
+      active features for one prompt, prune to a readable graph, then confirm each step by intervention.
+    ref: ameisen-et-al-2025-circuit-tracing
+  - type: card
+    tag: limits
+    title: Coverage
+    body: Gives clear insight on roughly a quarter of the prompts tried. Attention patterns are held fixed, and
+      the replacement model does not reproduce the original exactly.
+    ref: lindsey-et-al-2025-on-the-biology-of-a-large-lan
+  - type: card
+    tag: available
+    title: Open tools
+    body: An open circuit-tracing library and interactive graphs for open-weight models, browsable on Neuronpedia.
+    ref: anthropic-neuronpedia-2025
+    accent: true
+- type: strip
+  md: '**Instances, not laws.** An attribution graph explains one answer to one prompt. Generalizing a mechanism
+    requires many graphs and interventions, which is why coverage is the field''s open problem ([[p:scorecard]]).'

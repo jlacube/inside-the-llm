@@ -1,0 +1,130 @@
+id: ncm
+nav: Next-Concept Modeling
+heading: Next-Concept Modeling (NCM).
+sub: 'A research architecture from Stanford that drops token-by-token generation: it writes a coarse sketch of the
+  whole passage first, then refines it level by level.'
+blocks:
+- type: flow
+  nodes:
+  - t: Stage 1 · tokenizer
+    x: Multiscale residual VQ-VAE learns to encode text as discrete codes on many levels
+  - t: Freeze it
+    x: Trained separately, then fixed
+  - t: Stage 2 · generator
+    x: A transformer predicts each level from the levels before it
+    accent: true
+  - t: Parallel within a level
+    x: ~12 generator calls for a whole passage
+  - t: Decode
+    x: Codes → text
+- type: card
+  title: Sketch first, then the words
+  body: 'Schematic: each level adds detail the previous ones left out. Levels go in order; all codes inside a level
+    are generated at once.'
+  blocks:
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">Level 1 · the "concept"</span><div style="display: flex; gap: 3px; flex-wrap: wrap; max-width: 1000px"><span
+      class="cell" style="width: 20px; height: 18px; background: #34D399; border-color: #34D399"></span><span class="cell"
+      style="width: 20px; height: 18px; background: #34D399; border-color: #34D399"></span></div></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">Level 2</span><div style="display: flex; gap: 3px; flex-wrap: wrap; max-width: 1000px"><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background:
+      rgba(167,175,186,.30)"></span></div></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">Level 3</span><div style="display: flex; gap: 3px; flex-wrap: wrap; max-width: 1000px"><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span></div></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">Level 4</span><div style="display: flex; gap: 3px; flex-wrap: wrap; max-width: 1000px"><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      20px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 20px; height: 18px; background:
+      rgba(167,175,186,.30)"></span></div></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">… about a dozen levels</span><div style="display: flex; gap: 3px; flex-wrap: wrap; max-width: 1000px"><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width:
+      12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height:
+      18px; background: rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background:
+      rgba(167,175,186,.30)"></span><span class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span
+      class="cell" style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span><span class="cell"
+      style="width: 12px; height: 18px; background: rgba(167,175,186,.30)"></span></div></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 230px; font-size:
+      14px">Decoder → text</span><p style="font-size: 14px">The frozen tokenizer''s decoder turns the finished code
+      hierarchy back into tokens.</p></div>'
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Reported results
+    body: |-
+      - `Speed` — 21× faster than the DUO diffusion model on LM1B, 10× on OpenWebText, 31× on XSum summarization (single H100, separate experiments).
+      - `Quality` — generative perplexity 93.1 vs 97.3 for DUO on LM1B.
+      - `Data` — about 4–5× fewer training tokens than the diffusion baselines.
+      - `Reasoning` — hard Sudoku: 86.1% solved in 12 steps vs 81.3% for the best baseline.
+    accent: true
+    small: true
+  - type: card
+    title: How it compares
+    body: |-
+      - `Autoregressive` — one token per step; cost grows with output length.
+      - `Diffusion LMs` — refine every position over many full-sequence steps ([[p:parallel]]).
+      - `Meta's Large Concept Models` — predict the next **sentence** embedding, left to right.
+      - `NCM` — learns its own code hierarchy and generates it coarse to fine, level by level.
+    small: true
+  - type: card
+    title: Limits today
+    body: |-
+      - `Scale` — mostly ~100M-parameter models; runs up to 725M are preliminary.
+      - `Fixed depth` — even a short output passes through every level.
+      - `Frozen tokenizer` — joint training with the generator is future work.
+      - `Maturity` — research code and task checkpoints; not yet compared with frontier LLMs.
+    small: true
+- type: strip
+  md: '**"Concept" is a learned code, not a human idea.** The coarse levels hold whatever structure helps reconstruct
+    the text; they are not readable units of meaning. Source: Stanford Hazy Research with Together AI, arXiv 2610.14162,
+    code and weights under the MIT license.'

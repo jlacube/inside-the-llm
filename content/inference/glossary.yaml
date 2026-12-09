@@ -1,0 +1,257 @@
+# Terms for the glossary board. pages: the boards that explain the term (numbers are computed).
+- term: Acceptance length
+  pages:
+  - speculative
+  def: Tokens gained per target pass in speculative decoding.
+- term: Activation patching
+  pages:
+  - interp
+  def: Swap an activation from another run to test its effect.
+- term: Adapter / LoRA
+  pages:
+  - reasoning
+  def: Small low-rank weight deltas trained on a frozen base.
+- term: All-to-all
+  pages:
+  - roofline
+  def: Collective that sends tokens to and from expert GPUs.
+- term: Arithmetic intensity
+  pages:
+  - roofline
+  def: FLOPs per byte moved; decides memory- vs compute-bound.
+- term: Attention sink
+  pages:
+  - context
+  def: First tokens kept so windowed attention stays stable.
+- term: Block diffusion
+  pages:
+  - parallel
+  def: Diffusion inside a block, blocks generated left to right.
+- term: Chat template
+  pages:
+  - main
+  def: Format wrapping roles and turns into tokens.
+- term: Chunked prefill
+  pages:
+  - serving
+  def: Split a long prompt to interleave with decode steps.
+- term: Constrained decoding
+  pages:
+  - serving
+  def: Mask tokens so output follows a schema or grammar.
+- term: Context parallelism
+  pages:
+  - context
+  def: Split one long sequence across GPUs.
+- term: Continuous batching
+  pages:
+  - serving
+  def: Requests join and leave the batch every step.
+- term: Decode
+  pages:
+  - main
+  def: Generating one token per step; memory-bound.
+- term: Diffusion LM
+  pages:
+  - parallel
+  def: Generates by refining all positions in parallel.
+- term: Distillation
+  pages:
+  - pipeline
+  def: A student learns to imitate a teacher model.
+- term: DPO
+  pages:
+  - pipeline
+  def: Preference tuning without a reward model.
+- term: Draft model
+  pages:
+  - speculative
+  def: Cheap model that guesses tokens for verification.
+- term: EAGLE
+  pages:
+  - speculative
+  def: Drafter head working on the target's hidden features.
+- term: Early exit
+  pages:
+  - layer
+  def: Skip later layers when early ones are confident.
+- term: Expert parallelism
+  pages:
+  - serving
+  def: MoE experts spread across GPUs.
+- term: FlashAttention
+  pages:
+  - layer
+  def: Tiled attention kernel that avoids the N×N matrix.
+- term: FP8 / NVFP4
+  pages:
+  - serving
+  def: 8- and 4-bit float formats for weights and compute.
+- term: GGUF
+  pages:
+  - edge
+  def: llama.cpp's file format for quantized local models.
+- term: Goodput
+  pages:
+  - main
+  def: Throughput that still meets latency SLOs.
+- term: GQA
+  pages:
+  - layer
+  def: Query heads share K/V heads to shrink the cache.
+- term: GraphRAG
+  pages:
+  - graph-rag
+  def: Retrieval over an LLM-built knowledge graph.
+- term: GRPO
+  pages:
+  - pipeline
+  def: RL comparing a group of samples; no value model.
+- term: Guardrail
+  pages:
+  - guardrails
+  def: 'Check around the model: classifier, filter, permission.'
+- term: Hybrid RAG
+  pages:
+  - graph-rag
+  def: Vector + keyword + graph retrieval, fused and reranked.
+- term: KV cache
+  pages:
+  - main
+  def: Stored keys and values of past tokens.
+- term: LLM-as-judge
+  pages:
+  - eval
+  def: A model grading outputs; calibrate it on humans.
+- term: Logit lens
+  pages:
+  - interp
+  def: Decode mid-layer activations into predictions.
+- term: MFU
+  pages:
+  - maths
+  def: Share of peak FLOP/s a workload actually achieves.
+- term: MLA
+  pages:
+  - layer
+  def: K/V compressed into a small latent per token.
+- term: MoE
+  pages:
+  - layer
+  def: Router sends each token to a few of many experts.
+- term: MTP
+  pages:
+  - speculative
+  def: Heads predicting several future tokens; reusable as drafter.
+- term: NCM
+  pages:
+  - ncm
+  def: 'Next-Concept Modeling: coarse-to-fine code generation.'
+- term: Ontology
+  pages:
+  - graph-rag
+  def: Schema of business concepts, relations and rules.
+- term: PagedAttention
+  pages:
+  - serving
+  def: KV cache in fixed blocks, like virtual memory.
+- term: Prefill
+  pages:
+  - main
+  def: Processing the whole prompt at once; compute-bound.
+- term: Prefix / prompt caching
+  pages:
+  - agents
+  def: Reuse KV of an identical prefix across calls.
+- term: Prompt injection
+  pages:
+  - guardrails
+  def: Instructions hidden in data hijack the model.
+- term: QLoRA
+  pages:
+  - reasoning
+  def: LoRA on a 4-bit quantized base model.
+- term: Quantization
+  pages:
+  - serving
+  def: Fewer bits per weight or activation.
+- term: Reasoning tokens
+  pages:
+  - reasoning
+  def: Thinking written before the answer; billed as output.
+- term: Residual stream
+  pages:
+  - interp
+  def: Shared per-token vector every layer reads and writes.
+- term: Ridge point
+  pages:
+  - roofline
+  def: Peak FLOP/s ÷ bandwidth.
+- term: RLVR
+  pages:
+  - pipeline
+  def: 'RL with verifiable rewards: tests, exact answers.'
+- term: RoPE
+  pages:
+  - context
+  def: Rotary position encoding on Q and K.
+- term: Router
+  pages:
+  - layer
+  def: Gate that scores experts for each token.
+- term: Sampling
+  pages:
+  - serving
+  def: Temperature, top-k, top-p, min-p over logits.
+- term: Sliding window
+  pages:
+  - context
+  def: Layer attends only to the last W tokens.
+- term: Sparse autoencoder
+  pages:
+  - interp
+  def: Pulls interpretable features out of activations.
+- term: Speculative decoding
+  pages:
+  - speculative
+  def: Draft cheaply, verify in one target pass; lossless.
+- term: Steering vector
+  pages:
+  - interp
+  def: Direction added to activations to push behaviour.
+- term: Superposition
+  pages:
+  - interp
+  def: More features than dimensions, overlapping.
+- term: Tensor parallelism
+  pages:
+  - serving
+  def: Each weight matrix split across GPUs.
+- term: Test-time compute
+  pages:
+  - reasoning
+  def: Spending more inference tokens for better answers.
+- term: Tokenizer
+  pages:
+  - main
+  def: Text → token IDs (BPE).
+- term: TPOT / ITL
+  pages:
+  - main
+  def: Time per output token; inter-token latency.
+- term: TTFT
+  pages:
+  - main
+  def: Time to first token.
+- term: Vision encoder
+  pages:
+  - multimodal
+  def: Turns image patches into tokens for the LLM.
+- term: Weight-space programming
+  pages:
+  - reasoning
+  def: A frontier model edits another model's weights.
+- term: YaRN
+  pages:
+  - context
+  def: RoPE rescaling to extend context length.

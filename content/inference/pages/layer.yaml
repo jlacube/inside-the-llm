@@ -1,0 +1,206 @@
+id: layer
+nav: Inside one layer
+heading: Inside one layer.
+sub: A model is the same block stacked **L** times. Each block mixes information `across tokens` (attention), then
+  transforms each token **on its own** (feed-forward, or a mixture of experts).
+blocks:
+- type: flow
+  nodes:
+  - t: Hidden state
+    x: One vector per token (the **residual stream**)
+  - t: RMSNorm
+    x: Rescale before the sublayer (pre-norm)
+  - t: Self-attention
+    x: Reads the KV cache of all earlier tokens
+    grow: 1.2
+  - t: ⊕ residual
+    x: Add the result back
+    grow: 0.8
+  - t: RMSNorm
+    x: Rescale again
+  - t: FFN or MoE
+    x: Per-token MLP; in MoE, a router picks experts
+    grow: 1.2
+  - t: ⊕ residual
+    x: Add back
+    grow: 0.8
+  - t: × L, then LM head
+    x: Final vector → logits over the vocabulary
+    accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: 'Attention — <span class="k" style="font-family: ''Space Grotesk'', sans-serif">who looks at whom</span>'
+    formula: softmax(Q·Kᵀ / √d + causal mask) · V
+    body: Each token makes a **query**; earlier tokens offer **keys** (what I contain) and **values** (what I pass
+      on). K and V are what the cache stores.
+    blocks:
+    - type: html
+      html: |-
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid #2C333D; border-radius: 12px; background: #101317">
+        <p class="d" style="font-size: 13px"><span class="m">●</span> query head   <span class="l">■</span> shared K/V head — GQA, e.g. 48 query heads sharing 8 KV heads, 6 per group (Beam; Llama 3.1 70B uses 64 / 8) → 6× smaller cache than full multi-head</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border: 2px solid #2C333D; border-radius: 10px">
+        <div style="display: flex; gap: 4px">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #A7AFBA;"></span>
+        </div>
+        <span style="width: 58px; height: 10px; border-radius: 3px; background: #34D399;"></span>
+        </div>
+        </div>
+        </div>
+    - type: grid
+      cols: 2
+      gap: 10px 20px
+      items:
+      - type: text
+        md: '`MHA` — every query head has its own K,V. Biggest cache.'
+        small: true
+      - type: text
+        md: '`MQA` — all heads share one K,V. Smallest cache, some quality loss.'
+        small: true
+      - type: text
+        md: '`GQA` — groups of heads share K,V. Today''s default.'
+        small: true
+      - type: text
+        md: '`MLA` — K,V compressed into a small latent vector (DeepSeek).'
+        small: true
+      - type: text
+        md: '`RoPE / NoPE` — rotary position encoding, or none (position inferred).'
+        small: true
+      - type: text
+        md: '`Sliding window` — local layers see only the last W tokens; global layers see all.'
+        small: true
+      - type: text
+        md: '`FlashAttention` — tiled, IO-aware kernel; never builds the N×N matrix in HBM.'
+        small: true
+      - type: text
+        md: '`Causal mask` — a token can''t attend to the future.'
+        small: true
+  - type: card
+    title: Mixture of Experts — **sparse compute**
+    body: The FFN is split into **N experts**. A small `router` (gate) scores them for each token and only the `top-k`
+      run; their outputs are summed, weighted by the router scores.
+    blocks:
+    - type: html
+      html: |-
+        <div style="display: flex; gap: 18px; align-items: center; padding: 14px; border: 2px solid #2C333D; border-radius: 12px; background: #101317">
+        <div style="display: grid; grid-template-columns: repeat(16, 14px); gap: 4px; flex: none">
+        <span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #34D399;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span><span style="width: 14px; height: 14px; border-radius: 3px; background: #2C333D;"></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <p><span class="l">■</span> <b>8 active</b> experts for this token</p>
+        <p><span style="color: #4A5361">■</span> <b>248 inactive</b> — loaded in memory, not computed</p>
+        <p class="d">256 routed experts, top-8: the layout of both DeepSeek-V3 and Beam. The next token may light a different 8, and so may the next layer.</p>
+        </div>
+        </div>
+    - type: grid
+      cols: 2
+      gap: 10px 20px
+      items:
+      - type: text
+        md: '`Total vs active params` — memory scales with total; FLOPs per token scale with active.'
+        small: true
+      - type: text
+        md: '`Dense vs sparse` — a dense model uses every weight for every token.'
+        small: true
+      - type: text
+        md: '`Shared experts` — always-on experts every token passes through (optional).'
+        small: true
+      - type: text
+        md: '`Load balancing` — aux loss or bias terms keep tokens spread across experts.'
+        small: true
+      - type: text
+        md: '`Expert parallelism` — experts spread over GPUs; tokens travel by all-to-all.'
+        small: true
+      - type: text
+        md: '`Inactive ≠ free` — idle experts still take HBM; MoE saves compute, not memory.'
+        small: true
+- type: strip
+  md: '**Active vs inactive: experts, not layers.** In an MoE every layer runs for every token; only the experts
+    inside each MoE layer are skipped. Skipping whole layers is a different idea, `early exit / layer skipping`
+    (e.g. LayerSkip), which can also serve as a self-drafter ([[p:speculative]]).'
+- type: card
+  title: Same block, three trade-offs
+  blocks:
+  - type: table
+    columns:
+    - ''
+    - Llama 3.1 70B — dense
+    - DeepSeek-V3 — MoE + MLA
+    - Beam — MoE + hybrid attention
+    rows:
+    - - Total / active params
+      - 70B / 70B
+      - 671B / 37B
+      - 501.3B / 23.4B
+    - - Layers
+      - 80, all dense
+      - 61 = 3 dense + 58 MoE
+      - 52 = 3 dense + 49 MoE
+    - - Experts per MoE layer
+      - —
+      - 256 routed + 1 shared, top-8
+      - 256 routed, no shared, top-8
+    - - Attention
+      - GQA 64 Q / 8 KV heads, full context on every layer
+      - 'MLA: K,V compressed into a 512-dim latent (+64 RoPE dims)'
+      - GQA 48 Q / 8 KV; 5 local layers (512-token window) per global layer
+    - - Position
+      - RoPE, θ = 500,000
+      - Decoupled RoPE, YaRN-extended
+      - RoPE on local layers, NoPE on global
+    - - KV per token, BF16
+      - 4 KiB × 80 layers = **320 KiB**
+      - 1.1 KiB × 61 layers ≈ **69 KiB**
+      - 4 KiB per **global** layer; local layers capped at 512 tokens
+    - - Max context
+      - 128K
+      - 128K
+      - 1M input
+  after: 'Llama pays in FLOPs (every weight, every token). DeepSeek-V3 shrinks each KV entry. Beam stops the cache
+    from growing in five layers out of six. Sources: model cards and technical reports (Beam: arXiv 2611.26358).'
+  accent: true
+  small: true

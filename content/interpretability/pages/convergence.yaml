@@ -1,0 +1,47 @@
+id: convergence
+nav: Convergence across models
+heading: Models converge on similar maps.
+sub: Different models trained on different data end up organising concepts in similar ways, at least in coarse structure.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: emerging
+    title: The Platonic hypothesis
+    body: 'As models grow, their internal representations converge, even across architectures and modalities: vision
+      and language models come to agree on which things are similar.'
+    ref: huh-et-al-2024
+  - type: card
+    tag: emerging
+    title: Structure, not distance
+    body: What converges is relational structure (which items are neighbours, at local and global scale); exact
+      metric distances agree much less.
+    ref: you-jang-mo-jung-2026
+  - type: card
+    tag: emerging
+    title: One "Assistant axis"
+    body: The same leading persona direction appears in Gemma 2, Qwen 3 and Llama 3.3, in base models too. Capping
+      activation along it reduced harmful jailbreak replies by about half in Anthropic's tests.
+    ref: anthropic-jan-2026
+    accent: true
+  - type: card
+    tag: contested
+    title: Agreement ≠ understanding
+    body: Models can share representations yet still disagree about how they reason over them; shared geometry does
+      not imply shared mechanisms.
+    ref: arxiv-2605-23315
+- type: card
+  title: Why it matters
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 12px 26px
+    items:
+    - type: text
+      md: '**Results transfer.** If representations converge, what is learned on open models says something about
+        closed ones.'
+    - type: text
+      md: '**Tools transfer.** Probes and steering directions may port between model families with little retraining.'
+    - type: text
+      md: '**Stay careful.** Treat universality as likely for coarse structure and unproven for specifics.'

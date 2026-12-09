@@ -1,0 +1,115 @@
+id: context
+nav: Long context
+heading: 'Long context: from 8K to 1M tokens.'
+sub: Longer context costs memory in every global layer and quadratic compute in prefill. Each technique below trades
+  a little of one for a lot of the other.
+blocks:
+- type: card
+  title: What each kind of layer can see
+  body: 24 past tokens; the white cell is the token being generated, green cells are the tokens it attends to.
+  blocks:
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 200px; font-size:
+      14px">Global (full)</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #34D399;
+      border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #F3F1EC; border-color: #F3F1EC"></span></div><span class="d" style="font-size:
+      13px">sees everything · KV grows with length</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 200px; font-size:
+      14px">Sliding window</span><div style="display: flex; gap: 4px"><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #F3F1EC; border-color: #F3F1EC"></span></div><span class="d" style="font-size:
+      13px">last W tokens only · KV capped (Gemma 3: W = 1,024 · Beam: 512)</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 200px; font-size:
+      14px">Sink + window</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #34D399;
+      border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #F3F1EC; border-color: #F3F1EC"></span></div><span class="d" style="font-size:
+      13px">StreamingLLM: keep the first tokens as an "attention sink"</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 200px; font-size:
+      14px">Sparse / selected</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #34D399;
+      border-color: #34D399"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"
+      style="background: #34D399; border-color: #34D399"></span><span class="cell"></span><span class="cell"></span><span
+      class="cell"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell"
+      style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color:
+      #34D399"></span><span class="cell" style="background: #F3F1EC; border-color: #F3F1EC"></span></div><span class="d"
+      style="font-size: 13px">attend to chosen blocks (e.g. top-k by score)</span></div>'
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Position encoding
+    body: |-
+      - `RoPE` — rotates Q and K by an angle that depends on position; the base frequency θ sets how far it stretches.
+      - `Position interpolation / NTK-aware / YaRN` — rescale RoPE so a model trained at 8K works at 128K+, with a short fine-tune.
+      - `NoPE` — no explicit position; the causal mask alone carries order.
+    small: true
+  - type: card
+    title: Keeping KV in check
+    body: |-
+      - `Local:global interleaving` — most layers windowed, a few global.
+      - `KV eviction` — H2O, SnapKV drop tokens that get little attention.
+      - `MLA, KV quantization, offload` — make each entry smaller or move it out of HBM.
+      - `Hybrids` — some layers replaced by linear attention or state-space blocks (Mamba) with constant memory.
+    small: true
+  - type: card
+    title: Systems & quality
+    body: |-
+      - `Context / ring parallelism` — split one long prefill across GPUs.
+      - `Long-prompt TTFT` — prefill attention grows quadratically; chunk it.
+      - `Lost in the middle` — facts mid-context get used less.
+      - `Needle-in-a-haystack vs RULER` — retrieval is easy; reasoning over the whole context is not. Advertised ≠ effective context.
+    small: true
+- type: card
+  title: Three routes to long context
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 12px 26px
+    items:
+    - type: text
+      md: '**Llama 3.1 70B — 128K.** Full attention in every layer; RoPE with a large base (θ = 500,000) plus frequency
+        scaling. Simple, but KV grows in all 80 layers: ≈ 40 GiB at 128K.'
+      small: true
+    - type: text
+      md: '**DeepSeek-V3 — 128K.** Every layer is still global, but MLA makes each KV entry ~4.6× smaller than Llama''s;
+        context extended 4K → 32K → 128K with YaRN. ≈ 8.6 GiB at 128K.'
+      small: true
+    - type: text
+      md: '**Beam — 1M input.** Five local layers (512-token window, RoPE) per global layer (NoPE), position-dependent
+        softmax scaling, long-context mid-training. Only global layers grow.'
+      small: true
+  accent: true

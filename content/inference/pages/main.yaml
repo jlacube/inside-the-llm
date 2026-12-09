@@ -1,0 +1,132 @@
+id: main
+nav: The life of a token
+heading: The life of a token.
+sub: Every request runs two phases. **Prefill** reads the whole prompt at once; `decode` writes the answer one token
+  at a time. The ==KV cache== is the memory that connects them.
+blocks:
+- type: flow
+  nodes:
+  - t: Prompt
+    x: System + user text wrapped in the **chat template**
+  - t: Tokenizer
+    x: Text → token IDs (BPE). ~150K-entry **vocabulary**
+  - t: Embeddings
+    x: Each ID → a vector of size **d_model**
+  - t: Prefill
+    x: All prompt tokens through all **L layers**, in parallel
+  - t: KV cache
+    x: Keys + values of every past token, per layer
+    accent: true
+  - t: Decode step
+    x: Only the newest token runs; attends to the cache
+  - t: Sampler
+    x: Logits → probabilities → next token
+  - t: Detokenize
+    x: IDs → text, **streamed** to the client
+- type: html
+  html: |-
+    <div style="display: flex; align-items: center; gap: 14px; padding: 10px 18px; border: 2px dashed #4A5361; border-radius: 12px; margin-top: -12px">
+    <span style="font: 700 22px 'JetBrains Mono', monospace; color: #34D399;">↻</span>
+    <p><span class="k">Autoregressive loop</span> — each sampled token is fed back as the next input, its K and V are appended to the cache, and the decode step repeats until an <b>EOS / stop token</b> or <b>max_tokens</b>.</p>
+    </div>
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: '**Prefill** — read everything at once'
+    body: |-
+      - Thousands of tokens enter together → large **matrix × matrix** multiplies.
+      - **Compute-bound**: high `arithmetic intensity` (FLOPs per byte moved), GPUs near peak.
+      - Writes K and V for every prompt token into the cache.
+      - Sets `TTFT` (time to first token). Cost grows with prompt length (attention: quadratic).
+      - `Chunked prefill` slices long prompts so they can interleave with other users' decode steps.
+  - type: card
+    title: '<span class="k" style="font-family: ''Space Grotesk'', sans-serif">Decode</span> — write one token at
+      a time'
+    body: |-
+      - One new token per sequence per step → **matrix × vector** work.
+      - **Memory-bandwidth-bound**: every step re-reads all active weights + the KV cache from HBM to produce a single token.
+      - Sets `TPOT / ITL` (time per output token, inter-token latency).
+      - **Batching** many sequences shares each weight read → more tokens/s per GPU.
+      - **Speculative decoding** ([[p:speculative]]) verifies several tokens per step for the same cost.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: ==KV cache== sizing
+    body: |-
+      bytes/token = 2 × layers × kv_heads × head_dim × bytes
+
+      Example, a Llama-3-70B-class dense model: 2 × 80 × 8 × 128 × 2 B (BF16) = **320 KiB per token** → a 128K-token context ≈ **40 GiB** for one sequence.
+
+      This is why GQA, MLA, sliding windows and KV quantization exist ([[p:layer]], [[p:serving]]).
+    accent: true
+  - type: card
+    title: Metrics that matter
+    body: |-
+      - `TTFT` — prefill + queueing
+      - `TPOT / ITL` — decode speed felt by the user
+      - `E2E latency` = TTFT + TPOT × output tokens
+      - `Throughput` — tokens/s across all users
+      - `Goodput` — throughput that still meets latency SLOs
+  - type: card
+    title: The rest of the guide
+    blocks:
+    - type: grid
+      cols: 2
+      gap: 4px 16px
+      items:
+      - type: text
+        md: '`2` · Inside one layer'
+        small: true
+      - type: text
+        md: '`3` · Speculative decoding'
+        small: true
+      - type: text
+        md: '`4` · Thinking, loops, plug-ins'
+        small: true
+      - type: text
+        md: '`5` · Serving at scale'
+        small: true
+      - type: text
+        md: '`6` · How a frontier model gets made'
+        small: true
+      - type: text
+        md: '`7` · Back-of-envelope maths'
+        small: true
+      - type: text
+        md: '`8` · Hardware roofline'
+        small: true
+      - type: text
+        md: '`9` · Long context'
+        small: true
+      - type: text
+        md: '`10` · Interpretability'
+        small: true
+      - type: text
+        md: '`11` · Agent economics'
+        small: true
+      - type: text
+        md: '`12` · Evaluation & observability'
+        small: true
+      - type: text
+        md: '`13` · Guardrails'
+        small: true
+      - type: text
+        md: '`14` · Local & edge'
+        small: true
+      - type: text
+        md: '`15` · GraphRAG & ontologies'
+        small: true
+      - type: text
+        md: '`16` · Multimodal'
+        small: true
+      - type: text
+        md: '`17` · Beyond autoregressive'
+        small: true
+      - type: text
+        md: '`18` · Next-Concept Modeling'
+        small: true
+      - type: text
+        md: '`19` · Glossary A–Z'
+        small: true

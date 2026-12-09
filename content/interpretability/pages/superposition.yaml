@@ -1,0 +1,41 @@
+id: superposition
+nav: Superposition
+heading: More concepts than dimensions.
+sub: Models appear to store many more features than they have neurons, overlapping them as almost-orthogonal directions.
+  That is why neurons look messy.
+blocks:
+- type: grid
+  template: 520px minmax(0, 1fr)
+  items:
+  - type: card
+    title: Five features, two dimensions
+    blocks:
+    - type: diagram
+      src: superposition-1.svg
+    after: 'Toy picture: five sparse features share a 2-D space as near-evenly spaced directions. Reading "French"
+      also picks up a little of its neighbours: interference, tolerable because each feature is rarely active.'
+    small: true
+  - type: stack
+    items:
+    - type: card
+      tag: established
+      title: Neurons are polysemantic
+      body: 'A single neuron fires for unrelated things: a legal clause, a DNA string, a Korean word. The neuron
+        is the wrong unit of meaning, which is why the field moved to directions and features.'
+      ref: elhage-et-al-2022-bricken-et-al-2023
+    - type: card
+      tag: established
+      title: Superposition in toy models
+      body: Small networks store more sparse features than they have dimensions, as nearly orthogonal directions,
+        and switch to this regime as features get sparser.
+      ref: elhage-et-al-2022-toy-models-of-superposition
+    - type: card
+      tag: contested
+      title: Superposition at scale
+      body: Proven in toys, assumed in frontier models. Polysemanticity can arise without superposition, so the
+        two are not the same claim. The 2026 survey still labels it a hypothesis.
+      ref: lecomte-et-al-2024-barez-et-al-2026
+- type: strip
+  md: '**Why it matters.** If a model packs far more concepts than it has dimensions, no single neuron or basis
+    direction will be clean. You need a tool that pulls the overlapping directions apart: the sparse dictionaries
+    of [[p:dictionaries]].'

@@ -1,0 +1,51 @@
+id: introspection
+nav: Introspection
+heading: Models sometimes see their own states.
+sub: 'Can a model accurately report what is happening in its own activations? Plant a known concept and ask: sometimes,
+  yes.'
+blocks:
+- type: flow
+  nodes:
+  - t: Build a vector
+    x: Record activations for a concept, e.g. "ocean"
+  - t: Inject it
+    x: Add it to the model's activations mid-conversation
+  - t: Ask
+    x: '"Do you notice an injected thought? What is it?"'
+    accent: true
+  - t: Compare
+    x: Check the report against what was injected
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: ~20%
+    body: 'of trials: Claude Opus 4.1 notices the injection and names the concept correctly. The strongest models
+      do best.'
+    ref: lindsey-2026-emergent-introspective-awareness
+  - type: stat
+    big: 0 / 100
+    body: false detections in control trials with nothing injected, for production models.
+    ref: lindsey-2026
+  - type: stat
+    big: ~6–7%
+    body: of activation variance forms a small "J-space" workspace the model can name, steer on request and reason
+      with.
+    ref: gurnee-sofroniew-et-al-jul-2026
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: contested
+    title: Read with care
+    body: Failure is the norm; extra detail in reports can be confabulated; injection is an artificial setup; few
+      prompt templates were tested. Results come from one lab, mostly on Claude models (Sonnet 4.5, with checks
+      on Haiku 4.5, Opus 4.5 and 4.6).
+    ref: lindsey-2026-gurnee-sofroniew-et-al-2026
+  - type: card
+    title: What it does and does not claim
+    body: |-
+      Self-reports can **partly track** real internal states, which is new. The global-workspace paper proposes the Jacobian lens: a small set of verbalizable directions used for report and reasoning, while most computation stays automatic.
+
+      Neither paper makes any claim about subjective experience.
+    accent: true

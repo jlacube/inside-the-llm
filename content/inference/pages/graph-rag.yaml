@@ -1,0 +1,62 @@
+id: graph-rag
+nav: GraphRAG & ontologies
+heading: GraphRAG, hybrid RAG and ontologies.
+sub: Retrieval decides what the model reads. Vectors find similar text; graphs and ontologies add who is related
+  to what, and which business rules apply.
+blocks:
+- type: card
+  title: Three ways to fetch context
+  blocks:
+  - type: flow
+    nodes:
+    - t: Vector RAG
+    - t: Chunk documents
+    - t: Embed each chunk
+    - t: Nearest neighbours to the question
+    - t: Top-k chunks into the prompt
+  - type: flow
+    nodes:
+    - t: Hybrid RAG
+    - t: Vector search + keyword search (BM25)
+    - t: + graph or SQL lookups
+    - t: Fuse rankings (e.g. reciprocal rank fusion)
+    - t: Rerank with a cross-encoder
+  - type: flow
+    nodes:
+    - t: GraphRAG
+      accent: true
+    - t: LLM extracts entities and relations
+    - t: Knowledge graph, typed by an ontology
+    - t: Communities + summaries (Leiden)
+    - t: 'Local search: entity neighbourhood · Global: map-reduce over summaries'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Ontology vs knowledge graph
+    body: |-
+      - `Ontology` — the schema of meaning: classes (Customer, Trade), relations (places, settles), properties and rules. Standards: RDF, OWL, SHACL for constraints.
+      - `Knowledge graph` — the data shaped by it: this customer placed these trades.
+      - `Why agents need it` — a shared, governed vocabulary, so every agent reads "active customer" the same way, and rules sit next to the data.
+    small: true
+  - type: card
+    title: When graphs beat vectors
+    body: |-
+      - `Multi-hop questions` — "which suppliers of our late parts also serve competitors?"
+      - `Global questions` — "what are the main themes across 10,000 reports?" — vector top-k sees only fragments.
+      - `Explainability` — the path through the graph is the citation.
+      - `The price` — indexing calls an LLM on every chunk; updates and entity resolution are real work. Simple lookups don't need it.
+    small: true
+  - type: card
+    title: In the market
+    body: |-
+      - `Microsoft Fabric IQ — Ontology (preview)` — business entities, relationships and rules over OneLake data; a Graph for multi-hop queries; data agents and operations agents grounded in it.
+      - `Graphon AI` — a "pre-model intelligence layer" that maps relations across documents, logs and databases with graphon functions before the LLM sees them ($8.3M seed, 2026).
+      - `Neo4j Ontology Graph Specification` — an open, machine-readable way to describe an ontology once and reuse it.
+      - `Open source` — Microsoft GraphRAG, LightRAG, HippoRAG.
+    accent: true
+    small: true
+- type: strip
+  md: '**Inference view.** RAG trades prompt tokens for retrieval calls: every retrieved chunk is prefill ([[p:main]]).
+    Graph and ontology layers retrieve less but better, at a high one-off indexing cost. Long context ([[p:context]])
+    and retrieval are complements, not rivals.'

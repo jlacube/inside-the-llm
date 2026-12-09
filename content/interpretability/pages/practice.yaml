@@ -1,0 +1,51 @@
+id: practice
+nav: What engineers use today
+heading: What engineers can use today.
+sub: Separating what is deployable now from what is still a research instrument.
+blocks:
+- type: card
+  title: Five uses, ranked by readiness
+  blocks:
+  - type: table
+    columns:
+    - Use
+    - Method
+    - Evidence
+    - Status
+    rows:
+    - - Catch harmful intent
+      - Linear probes on activations
+      - Beat SAEs out of distribution (GDM, 2025)
+      - tag: established
+    - - Spot backdoors
+      - Probes on the trigger
+      - Trigger detected at >99% AUROC; not removed (MacDiarmid et al. 2024)
+      - tag: emerging
+    - - Hold the persona
+      - Persona vectors · Assistant axis
+      - 'Axis capping: about 50% fewer harmful jailbreak replies (Anthropic, 2026)'
+      - tag: emerging
+    - - Watch the reasoning
+      - Chain-of-thought monitors
+      - Caught reward hacking; may fade under RL pressure (Korbak et al. 2025)
+      - tag: emerging
+    - - Debug a failure
+      - Attribution graphs, weight edits
+      - Loops and hallucinations located case by case (Lindsey 2025; Takehi 2026)
+      - tag: early
+  accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The pattern
+    body: |-
+      **Simple tools ship.** Probes, steering and persona vectors are cheap, run at inference time, and already deliver in deployment.
+
+      **Heavy tools investigate.** Attribution graphs and weight edits are for one case at a time, in research or incident analysis.
+  - type: card
+    tag: contested
+    title: The counterpoint
+    body: In one 2026 test, agents given activation-reading tools did no better than agents reading transcripts
+      only. Always compare an interpretability method against a strong plain baseline.
+    ref: karvonen-et-al-2026

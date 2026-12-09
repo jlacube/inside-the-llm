@@ -1,0 +1,104 @@
+id: maths
+nav: Back-of-envelope maths
+heading: Back-of-envelope inference maths.
+sub: 'Six formulas that predict most of what you see in production, each worked through on three architectures:
+  dense (Llama 3.1 70B), MoE with MLA (DeepSeek-V3) and MoE with hybrid attention (Beam).'
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Memory for weights
+    formula: bytes = params × bytes per param
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - 70 GB FP8 · ~39 GB 4-bit
+      - - DeepSeek-V3
+        - 671 GB FP8 · ~377 GB 4-bit
+      - - Beam
+        - 501 GB FP8 · ~282 GB 4-bit
+    after: 'BF16 doubles the FP8 figure; 4-bit formats with block scales cost ~4.5 bits. One 8×H200 node holds 1,128
+      GB: all three fit in FP8, DeepSeek-V3 with little room left for KV.'
+    small: true
+  - type: card
+    title: Compute per token
+    formula: FLOPs ≈ 2 × active params (+ attention)
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - ≈ 140 GFLOP
+      - - DeepSeek-V3
+        - ≈ 74 GFLOP
+      - - Beam
+        - ≈ 47 GFLOP
+    after: 'The smallest model costs the most per token: MoE decouples total size from compute. Attention adds ≈
+      4 × layers × d_attn × context, large at long context.'
+    small: true
+  - type: card
+    title: Prefill time
+    formula: time ≈ tokens × FLOPs/token ÷ (peak × MFU)
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - ≈ 1.4 s
+      - - DeepSeek-V3
+        - ≈ 0.75 s
+      - - Beam
+        - ≈ 0.47 s
+    after: 10K-token prompt, compute only, on one H200 at FP8 (1,979 TFLOP/s peak) and 50% MFU. `MFU` = model FLOPs
+      utilization, the share of peak you actually get.
+    small: true
+  - type: card
+    title: Decode ceiling
+    formula: tokens/s ≤ bandwidth ÷ bytes read per step
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - ≤ 69 · ≤ 114 tok/s
+      - - DeepSeek-V3
+        - ≤ 130 · ≤ 216 tok/s
+      - - Beam
+        - ≤ 205 · ≤ 342 tok/s
+    after: 'Batch 1, FP8 active weights (70 / 37 / 23.4 GB), on H200 (4.8 TB/s) · B200 (8 TB/s). Idealized: as if
+      one GPU held them, no communication cost.'
+    accent: true
+    small: true
+  - type: card
+    title: When batching stops helping
+    formula: intensity ≈ 2 × batch FLOP per weight byte
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - 'dense: ridge at batch ~200'
+      - - DeepSeek-V3
+        - k/N = 8/256 → ~32× larger batch
+      - - Beam
+        - k/N = 8/256 → ~32× larger batch
+    after: 'H200 FP8 ridge ≈ 412 FLOP/byte. In an MoE each expert sees only k/N of the batch (Qwen3-235B: 8/128
+      → 16×; Mixtral: 2/8 → 4×); DeepSeek-V3''s shared expert sees all of it. Hence wide expert parallelism.'
+    small: true
+  - type: card
+    title: KV cache per token
+    formula: 'per layer: 2 × kv_heads × head_dim × bytes'
+    blocks:
+    - type: table
+      rows:
+      - - Llama 3.1 70B
+        - 320 KiB → 40 GiB at 128K
+      - - DeepSeek-V3
+        - 69 KiB (MLA) → 8.6 GiB at 128K
+      - - Beam
+        - 4 KiB per global layer only
+    after: 'BF16. The formula fits MHA/GQA; MLA stores one compressed latent per layer (512 + 64 values) instead.
+      Sliding-window layers stop growing at their window (Beam: 2 MiB per local layer per sequence).'
+    small: true
+- type: strip
+  md: '**Rules of thumb.** Prefill cost follows FLOPs; decode cost follows bytes. Halving bytes per weight roughly
+    doubles the decode ceiling. MoE cuts FLOPs, not memory. Every serving trick either reads fewer bytes or gets
+    more tokens out of each byte read.'

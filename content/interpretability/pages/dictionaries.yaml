@@ -1,0 +1,64 @@
+id: dictionaries
+nav: Sparse dictionaries
+heading: Dictionaries turn mixed activations into readable features.
+sub: Dictionary learning finds a huge set of directions such that each activation is a sparse combination of them.
+  Three variants read a layer, a computation, or a comparison.
+blocks:
+- type: flow
+  nodes:
+  - t: Activation x
+    x: One residual or MLP vector
+  - t: Encoder
+    x: Projects into a much wider space
+  - t: Sparse code
+    x: 1M–34M features, only a few dozen on
+    accent: true
+  - t: Decoder
+    x: Each feature has a direction
+  - t: ≈ x
+    x: Reconstruction; the error is what it missed
+- type: card
+  title: Three kinds of dictionary
+  blocks:
+  - type: table
+    columns:
+    - Tool
+    - Reads
+    - Learns to
+    - Best for
+    - Status
+    rows:
+    - - Sparse autoencoder
+      - One layer's activations
+      - Rebuild them from a sparse code
+      - Discovering unknown concepts at one point
+      - tag: established
+    - - Transcoder
+      - An MLP's input
+      - Predict the MLP's output, so features replace the MLP
+      - Tracing computation; cross-layer versions power attribution graphs
+      - tag: emerging
+    - - Crosscoder
+      - Several layers, or two models
+      - One shared dictionary across them
+      - Seeing which features fine-tuning added or removed
+      - tag: emerging
+  after: Bricken et al. 2023 · Templeton et al. 2024 (34M features on Claude 3 Sonnet, e.g. “Golden Gate Bridge”)
+    · Dunefsky et al. 2024 · Ameisen et al. 2025 · Lindsey et al. 2024
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: How features get names
+    body: Collect the inputs that activate a feature most, then have a model (increasingly an automated interpretability
+      agent) describe what they share. The label is a hypothesis to test, not a fact.
+  - type: card
+    title: What a feature is
+    body: A direction in activation space that fires sparsely and, ideally, means one thing. Dictionary learning
+      assumes every activation is a sparse sum of such directions.
+  - type: card
+    title: What it costs
+    body: Training a dictionary on a frontier model takes large compute and storage of activations; each new model
+      or layer needs its own. [[P:critique]] asks whether the result is worth it.
+    accent: true

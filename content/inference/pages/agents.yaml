@@ -1,0 +1,69 @@
+id: agents
+nav: Agent economics
+heading: Agent-side inference economics.
+sub: An agent calls the model dozens of times per task, re-reading a context that grows every turn. Cost and latency
+  are decided by how that context is built.
+blocks:
+- type: flow
+  nodes:
+  - t: System + tools
+    x: Instructions and tool schemas, identical every turn
+  - t: History
+    x: Every earlier turn, tool call and result
+  - t: Model call
+    x: Re-reads the whole context, writes a turn
+  - t: Tool call
+    x: Runs outside the model
+  - t: Result appended
+    x: Context grows; repeat
+    accent: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Prompt caching
+    body: |-
+      - The provider keeps the KV cache of a prefix it has seen (prefix caching, [[p:serving]]).
+      - Only an **identical prefix** hits: put stable content first, never edit earlier turns.
+      - Cache reads are billed at a fraction of the input price (often ~10%); some providers charge extra to write.
+      - Caches expire after minutes of inactivity.
+    small: true
+  - type: card
+    title: Context growth
+    body: |-
+      - Each turn re-sends the full history, so total input tokens grow roughly with the **square** of the number of turns.
+      - `Compaction` — summarize or drop old turns and stale tool results.
+      - `Memory files / sub-agents` — keep big material out of the main context.
+      - Long contexts also lower quality ([[p:context]]).
+    small: true
+  - type: card
+    title: Other levers
+    body: |-
+      - `Thinking budget` — reasoning tokens are output tokens ([[p:reasoning]]).
+      - `Routing` — a small model for easy steps, the big one for hard ones.
+      - `Batch APIs` — offline jobs at a discount.
+      - `Structured outputs & parallel tool calls` — fewer retries, fewer turns.
+    small: true
+- type: card
+  title: Worked example — a 30-turn coding agent
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 12px 26px
+    items:
+    - type: text
+      md: '**Shape.** Context starts at 10K tokens and grows ~2K per turn to ~70K. Total input ≈ 30 × 40K = **1.2M
+        tokens**; output ≈ 30 × 1K = 30K tokens.'
+      small: true
+    - type: text
+      md: '**No caching.** At $0.40 per 1M input and $1.20 per 1M output (Beam on Baseten, as one open-model price):
+        ≈ $0.48 + $0.04 = **$0.52** per task.'
+      small: true
+    - type: text
+      md: '**With caching.** If ~95% of each turn''s input is a cache hit billed at 10%: ≈ $0.07 + $0.04 = **$0.11**,
+        about **5× cheaper** (cache-write fees ignored).'
+      small: true
+  after: 'Illustrative arithmetic; cache pricing varies by provider. The metric that matters is **cost per resolved
+    task**, not price per token: a model that needs fewer turns and fewer tokens wins even at a higher token price.'
+  accent: true
+  small: true

@@ -1,0 +1,62 @@
+id: stream
+nav: The residual stream
+heading: Each token is one vector that every layer reads and adds to.
+sub: The residual stream is the shared memory of a forward pass. Every method in this guide probes, patches or decomposes
+  it.
+blocks:
+- type: flow
+  nodes:
+  - t: Token
+    x: One ID from the tokenizer
+  - t: Embedding
+    x: First vector written into the stream
+  - t: + attention
+    x: Reads other tokens, adds its output
+  - t: + MLP
+    x: Transforms this token, adds its output
+  - t: × L layers
+    x: Every block reads and adds
+    accent: true
+  - t: Unembed
+    x: Final vector → logits
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: established
+    title: Additive
+    body: 'Blocks never overwrite the stream: each one reads it and adds its output. What an early layer writes
+      stays readable by every later layer, unless something later writes its opposite.'
+    ref: elhage-et-al-2021
+  - type: card
+    tag: established
+    title: Readable mid-way
+    body: 'Decoding a middle layer with the output matrix already gives sensible next-token guesses: the logit lens.
+      A small learned correction per layer sharpens it: the tuned lens.'
+    ref: nostalgebraist-2020-belrose-et-al-2023
+  - type: card
+    tag: established
+    title: A shared bus
+    body: 'A few thousand dimensions carry many signals at once: token identity, position, syntax, topic, the plan
+      for the next words. Width (d_model) is typically 4K to 16K.'
+    ref: elhage-et-al-2021
+- type: card
+  title: Why everything else in this guide starts here
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 12px 26px
+    items:
+    - type: text
+      md: '**Probe it.** Because writes accumulate, a small classifier at any layer can read what the model currently
+        "knows" about the token ([[p:linear]]).'
+    - type: text
+      md: '**Patch it.** Copy the stream from another run at one layer and watch the output change: the basic causal
+        test of every later board.'
+    - type: text
+      md: '**Decompose it.** Sparse dictionaries ([[p:dictionaries]]) and attribution graphs ([[p:circuits]]) both
+        work on the vectors flowing through this stream.'
+  accent: true
+- type: strip
+  md: '**Mental model.** The residual stream is the working memory of one forward pass: one vector per token, written
+    by every block, read by every later one. Meaning is not stored in a place; it is a pattern in this vector.'

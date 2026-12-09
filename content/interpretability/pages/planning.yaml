@@ -1,0 +1,50 @@
+id: planning
+nav: Planning inside one pass
+heading: Models plan ahead, inside one pass.
+sub: Attribution graphs and interventions show models choosing goals before writing, chaining hidden steps, and
+  computing in ways they cannot describe.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: emerging
+    title: Rhymes are chosen first
+    body: When writing a rhyming couplet, the model activates the rhyme word ("rabbit") before it writes the second
+      line, then builds the line toward it. Injecting a different word changed the ending in 70% of 25 trials.
+    ref: lindsey-et-al-2025
+  - type: card
+    tag: emerging
+    title: Hidden middle steps
+    body: Two-hop questions pass through an internal concept that never appears in the text. Swapping that concept
+      flips 54–70% of answers, depending on the setting.
+    ref: lindsey-et-al-2025-gurnee-sofroniew-et-al-2026
+  - type: card
+    tag: emerging
+    title: Parallel arithmetic
+    body: For 36 + 59 the model runs a rough-magnitude path and an exact last-digit path in parallel. Asked how
+      it did it, it describes the carry method it learned in school.
+    ref: lindsey-et-al-2025
+  - type: card
+    tag: contested
+    title: Words ≠ computation
+    body: A written chain of thought can differ from the computation that produced the answer. Treat it as a monitor,
+      not an explanation.
+    ref: korbak-et-al-2025-arxiv-2611-31271
+    accent: true
+- type: card
+  title: Why this matters for engineers
+  blocks:
+  - type: grid
+    cols: 3
+    gap: 12px 26px
+    items:
+    - type: text
+      md: '**One pass does real work.** Planning and multi-step reasoning happen inside a single forward pass, before
+        any visible reasoning tokens.'
+    - type: text
+      md: '**Monitor the chain of thought anyway.** It catches real problems such as reward hacking, but it can
+        drift from the computation, especially under RL pressure.'
+    - type: text
+      md: '**Evidence base.** The positive results come from attribution graphs on Claude models; replication on
+        other families is still limited.'

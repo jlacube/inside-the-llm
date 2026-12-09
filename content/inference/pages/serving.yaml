@@ -1,0 +1,70 @@
+id: serving
+nav: Serving at scale
+heading: Serving at scale.
+sub: 'An inference engine is a scheduler plus a memory manager. Its job: keep GPUs busy with many users at once
+  while each one still sees a fast `TTFT` and a steady `TPOT`.'
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: PagedAttention — KV cache in pages
+    body: KV memory is cut into fixed-size **blocks** (e.g. 16 tokens), mapped by a block table like OS virtual
+      memory. No fragmentation, and requests sharing a prefix point to the ==same blocks==.
+    blocks:
+    - type: html
+      html: |-
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid #2C333D; border-radius: 12px; background: #101317">
+        <div style="display: flex; gap: 8px; align-items: center"><span class="d" style="width: 110px; font-size: 13px">Request A</span><span class="blk" style="border: 3px solid #34D399; background: rgba(52,211,153,.22)"></span><span class="blk" style="border: 3px solid #34D399; background: rgba(52,211,153,.22)"></span><span class="blk" style=" background: rgba(167,175,186,.25)"></span><span class="blk" style=" background: rgba(167,175,186,.25)"></span><span class="blk" style=" background: rgba(167,175,186,.08)"></span></div>
+        <div style="display: flex; gap: 8px; align-items: center"><span class="d" style="width: 110px; font-size: 13px">Request B</span><span class="blk" style="border: 3px solid #34D399; background: rgba(52,211,153,.22)"></span><span class="blk" style="border: 3px solid #34D399; background: rgba(52,211,153,.22)"></span><span class="blk" style=" background: rgba(167,175,186,.25)"></span><span class="blk" style=" background: rgba(167,175,186,.08)"></span></div>
+        <p class="d" style="font-size: 13px"><span class="l">■</span> shared system-prompt blocks (prefix cache)   <span class="k">■</span> <span class="m">■</span> private blocks, last one partly filled</p>
+        </div>
+    after: |-
+      - `Prefix caching` (RadixAttention in SGLang) — reuse KV of a repeated prefix; skips that part of prefill.
+      - `KV offload / eviction` — move cold blocks to CPU RAM or SSD, or drop them.
+      - `KV quantization` — store K,V in FP8 to fit twice the context.
+    small: true
+  - type: card
+    title: Scheduling — **who runs this step**
+    body: |-
+      - `Static batching` — wait for a full batch, finish together. Wasteful.
+      - `Continuous (in-flight) batching` — requests join and leave the batch at every decode step.
+      - `Chunked prefill` — split long prompts into chunks mixed with decode steps, so one huge prompt doesn't freeze everyone's stream.
+      - `Prefill/decode disaggregation` — prefill on one GPU pool (compute-heavy), decode on another (bandwidth-heavy); KV is shipped between them.
+      - `Preemption` — pause a request and free its KV when memory runs out; recompute or swap it back later.
+      - `Cache-aware routing` — send a request to the replica that already holds its prefix.
+    small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Parallelism
+    body: |-
+      - `TP` tensor — split each matrix across GPUs
+      - `PP` pipeline — split layers into stages
+      - `EP` expert — split MoE experts across GPUs
+      - `DP` data — full replicas (or DP attention)
+      - `CP / SP` context — split a very long sequence
+    small: true
+  - type: card
+    title: Precision
+    body: |-
+      - `BF16` — training default, 2 bytes/param
+      - `FP8` — 1 byte, near-lossless on Hopper+
+      - `NVFP4 / MXFP4` — 4-bit floats with block scales (Blackwell)
+      - `INT4 weight-only` — AWQ, GPTQ; good for memory-bound decode
+      - Rule: fewer bytes per weight → faster decode
+    small: true
+  - type: card
+    title: Output control
+    body: |-
+      - `Temperature` — sharpen or flatten logits
+      - `top-k / top-p / min-p` — truncate the tail
+      - `Greedy` — always the argmax token
+      - `Constrained decoding` — mask tokens to follow a JSON schema or grammar
+      - `Logprobs` — token probabilities for scoring
+    small: true
+- type: strip
+  md: '**Engines:** vLLM · SGLang · TensorRT-LLM · llama.cpp.   **Mental model:** decode speed ≈ HBM bandwidth ÷
+    bytes read per step (active weights + KV). Every trick in this series either reads fewer bytes, or gets more
+    tokens out of each read.'

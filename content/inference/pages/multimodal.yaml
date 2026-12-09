@@ -1,0 +1,57 @@
+id: multimodal
+nav: Multimodal inference
+heading: Multimodal inference.
+sub: Images, video and audio enter the same transformer as text, turned into tokens by an encoder. Most of what
+  changes is the size of the prefill.
+blocks:
+- type: card
+  title: Everything becomes tokens in the same sequence
+  blocks:
+  - type: flow
+    nodes:
+    - t: Image
+    - t: Tile / resize (dynamic resolution)
+    - t: Vision encoder (ViT, e.g. SigLIP)
+    - t: Projector maps patches into the LLM's space
+    - t: Hundreds to thousands of image tokens
+  - type: flow
+    nodes:
+    - t: Video
+    - t: Sample frames (e.g. 1–2 fps)
+    - t: Encode each frame
+    - t: Merge / prune similar tokens
+    - t: 'Tokens × frames: very long prefill'
+  - type: flow
+    nodes:
+    - t: Audio / speech
+      accent: true
+    - t: Audio encoder (Whisper-style) or neural codec (Mimi, EnCodec)
+    - t: Discrete audio tokens at a fixed frame rate
+    - t: Same transformer, text and audio streams
+    - t: Speech out via codec decoder or TTS
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Architecture choices
+    body: |-
+      - `Late fusion` — a separate encoder + projector bolted onto a text LLM (LLaVA-style).
+      - `Early fusion / native` — one model trained on interleaved text, image and audio tokens from the start.
+      - `Any-to-any` — the model also emits image or audio tokens, decoded by a separate decoder.
+    small: true
+  - type: card
+    title: What changes for inference
+    body: |-
+      - `Prefill explodes` — one image can cost as much as a page of text; a minute of video, far more.
+      - `Encoder cost` — the vision or audio encoder runs before prefill and adds to TTFT.
+      - `Caching` — cache image embeddings and prefixes when the same image is asked about again.
+      - `Token reduction` — pooling, merging or pruning visual tokens trades detail for speed.
+    small: true
+  - type: card
+    title: Real-time speech
+    body: |-
+      - `Cascade` — speech-to-text → LLM → text-to-speech; simple, adds latency at each hop.
+      - `Speech-to-speech` — one model hears and speaks audio tokens directly (e.g. Kyutai Moshi), full duplex: it can listen while talking.
+      - `Budget` — conversation feels natural under a few hundred milliseconds end to end, so streaming decode and small models matter.
+    accent: true
+    small: true

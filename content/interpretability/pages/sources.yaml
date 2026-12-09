@@ -1,6 +1,100 @@
 id: sources
 nav: Sources
 heading: Sources.
-sub: Everything this guide relies on. Entries not marked are verified; others show how they were sourced.
+sub: Everything this guide relies on, oldest first. The companion deck cites the same papers slide by slide.
 blocks:
-  - type: sources
+- type: card
+  blocks:
+  - type: stack
+    gap: 10
+    items:
+    - type: cap
+      text: FOUNDATIONS, 2020–2024
+    - type: stack
+      gap: 8
+      items:
+      - type: text
+        md: Elhage et al. 2021 · A mathematical framework for transformer circuits
+      - type: text
+        md: Geva et al. 2021 · Transformer FFN layers are key–value memories
+      - type: text
+        md: Meng et al. 2022, 2023 · ROME; MEMIT
+      - type: text
+        md: Elhage et al. 2022 · Toy models of superposition
+      - type: text
+        md: Bricken et al. 2023 · Towards monosemanticity
+      - type: text
+        md: Cohen et al. 2023 · Ripple effects of knowledge editing
+      - type: text
+        md: Belrose et al. 2023 · Tuned lens
+      - type: text
+        md: Templeton et al. 2024 · Scaling monosemanticity
+      - type: text
+        md: Park et al. 2024–25 · Linear and hierarchical concepts
+      - type: text
+        md: Arditi et al. 2024 · Refusal is mediated by a single direction
+      - type: text
+        md: Turner et al. 2024 · Activation steering
+      - type: text
+        md: Engels et al. 2024 · Not all features are linear
+      - type: text
+        md: Huh et al. 2024 · The Platonic representation hypothesis
+      - type: text
+        md: Lindsey et al. 2024 · Sparse crosscoders
+      - type: text
+        md: Dunefsky et al. 2024 · Transcoders
+      - type: text
+        md: Lecomte et al. 2024 · Polysemanticity without superposition
+      - type: text
+        md: MacDiarmid et al. 2024 · Probes catch sleeper agents
+      - type: text
+        md: Gupta et al. 2024 · Model editing at scale and forgetting
+  - type: stack
+    gap: 10
+    items:
+    - type: cap
+      text: RECENT, 2025–2026
+    - type: stack
+      gap: 8
+      items:
+      - type: text
+        md: Ameisen, Lindsey et al. 2025 · Circuit tracing; On the biology of an LLM
+      - type: text
+        md: Google DeepMind, Mar 2025 · SAEs vs linear probes
+      - type: text
+        md: Sharkey et al. 2025 · Open problems in mechanistic interpretability
+      - type: text
+        md: Korbak et al. 2025 · Chain-of-thought monitorability
+      - type: text
+        md: Chen et al. 2025 · Persona vectors
+      - type: text
+        md: Bushnaq, Braun, Sharkey 2025 · Stochastic parameter decomposition
+      - type: text
+        md: Gao et al. 2025 · Weight-sparse transformers
+      - type: text
+        md: Lindsey 2026 · Emergent introspective awareness
+      - type: text
+        md: Gurnee et al. 2026 · When models manipulate manifolds
+      - type: text
+        md: Anthropic, Jan 2026 · The Assistant axis
+      - type: text
+        md: Korznikov et al. 2026 · Sanity checks for SAEs
+      - type: text
+        md: Gurnee, Sofroniew et al. 2026 · Global workspace
+      - type: text
+        md: You et al. 2026 · What converges in the Platonic hypothesis
+      - type: text
+        md: Barez et al. 2026 · Understanding AI from the inside (survey)
+      - type: text
+        md: Karvonen et al. 2026 · No uplift for activation-reading agents
+      - type: text
+        md: arXiv 2611.31271 · Chain of thought is not explainability
+      - type: text
+        md: arXiv 2605.23315 · Convergence without understanding
+      - type: text
+        md: Takehi et al., Nov 2026 · Weight-space programming (blog post)
+- type: strip
+  md: '**Caveats.** Weight-space programming is a blog post, not peer-reviewed; its figures are reported via secondary
+    coverage. Several 2026 results (Karvonen; arXiv 2611.31271 and 2605.23315; MacDiarmid''s AUROC) were taken from
+    the 2026 survey and search listings, and some classic papers are cited from knowledge rather than re-read. Check
+    before quoting.'

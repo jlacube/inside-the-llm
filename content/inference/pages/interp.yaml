@@ -1,0 +1,62 @@
+id: interp
+nav: Interpretability
+heading: 'Interpretability: reading the residual stream.'
+sub: Every layer writes into one shared vector per token. Interpretability is the craft of reading that stream,
+  finding the concepts in it, and proving which ones cause the output.
+blocks:
+- type: flow
+  nodes:
+  - t: Embed
+    x: Token → first vector in the stream
+  - t: Layer 1 … L
+    x: Each attention and MLP block reads the stream and **adds** its output back
+  - t: Residual stream
+    x: 'One shared vector per token: the model''s working memory'
+    accent: true
+  - t: Unembed
+    x: Final vector → logits
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Looking inside
+    body: |-
+      - `Logit lens / tuned lens` — decode the stream at a middle layer to see what the model "currently predicts".
+      - `Linear probes` — a small classifier on activations: is concept X represented here?
+      - `Attention patterns` — which tokens a head reads; induction heads copy earlier patterns.
+    small: true
+  - type: card
+    title: Features
+    body: |-
+      - `Superposition` — a model stores more concepts than it has dimensions, as overlapping directions.
+      - `Features` — interpretable directions in activation space ("Python code", "a bug", "French").
+      - `Sparse autoencoders (SAEs)` — learn a large, sparse dictionary that pulls features apart.
+      - `Transcoders / crosscoders` — the same idea across a layer, or across layers and models.
+    small: true
+  - type: card
+    title: Cause and effect
+    body: |-
+      - `Activation patching` — swap one activation from another run and watch the output change.
+      - `Circuits / attribution graphs` — trace which features feed which, step by step, for one prompt.
+      - `Steering` — add a feature direction at inference to push behaviour ([[p:reasoning]]).
+      - `Knowledge editing` — ROME, MEMIT rewrite a fact stored in MLP weights.
+    small: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Two meanings of "introspection"
+    body: |-
+      **In agents** — a loop where the model critiques and revises its own output ([[p:reasoning]]). Orchestration, outside the forward pass.
+
+      **In interpretability research** — whether a model can accurately report what is happening in its own activations, checked by planting a known feature and asking about it.
+    small: true
+  - type: card
+    title: From reading activations to reading weights
+    body: 'Everything above studies **activations**. Weight-space programming ([[p:reasoning]]) goes one level down:
+      a frontier model reads raw **weights**, diagnoses a failure such as reasoning loops, and patches it directly.'
+    accent: true
+    small: true
+- type: strip
+  md: '**Why an engineer should care.** These tools turn "the model does something weird" into a located cause:
+    a feature that fires, a head that copies, a direction you can monitor in production or steer at inference.'

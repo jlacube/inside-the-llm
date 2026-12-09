@@ -1,0 +1,7 @@
+id: glossary
+nav: Glossary
+heading: Glossary, A to Z.
+sub: Every term from the series, each with a one-line definition and the board where it is explained (the green
+  number).
+blocks:
+- type: glossary

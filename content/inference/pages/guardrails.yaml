@@ -1,0 +1,51 @@
+id: guardrails
+nav: Guardrails
+heading: Guardrails at inference time.
+sub: Safety and security checks sit around the model, not only inside it. Each one is another inference step, with
+  its own latency and failure rate.
+blocks:
+- type: flow
+  nodes:
+  - t: Input
+    x: User text, files, web pages, tool results
+  - t: Input checks
+    x: Injection / jailbreak classifiers, PII redaction
+  - t: Model
+    x: System prompt, untrusted content clearly fenced
+  - t: Tool gate
+    x: Permissions, sandbox, human approval for risky actions
+    accent: true
+  - t: Output checks
+    x: Policy classifiers, PII, schema validation
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Threats
+    body: |-
+      - `Prompt injection` — instructions hidden in data the model reads (a web page, an email, a tool result) hijack it.
+      - `Jailbreak` — the user talks the model out of its policy.
+      - `Data exfiltration` — an injected instruction makes an agent send data out through a tool or a link.
+      - `Excessive agency` — an agent with more permissions than the task needs.
+    small: true
+  - type: card
+    title: Defences
+    body: |-
+      - `Classifiers` — small models screen inputs and outputs (e.g. Llama Guard, Prompt Guard, constitutional classifiers).
+      - `Spotlighting` — mark untrusted content so the model treats it as data, not instructions.
+      - `Least privilege` — scoped tool permissions, sandboxes, allowlists, approval for irreversible actions.
+      - `Dual-model / CaMeL patterns` — a privileged planner never sees untrusted text; a quarantined model processes it.
+      - `Constrained decoding` — force outputs into a schema or grammar ([[p:serving]]).
+    accent: true
+    small: true
+  - type: card
+    title: Inference cost of safety
+    body: |-
+      - A classifier in series before the model adds directly to TTFT; run it in parallel with prefill when you can.
+      - Output checks on a stream must work chunk by chunk, or buffer and add latency.
+      - Small classifiers are cheap per call but run on every request: size them with the same maths ([[p:maths]]).
+      - No single layer is enough; defence in depth assumes each layer sometimes fails.
+    small: true
+- type: strip
+  md: '**Agents raise the stakes.** A chatbot that is fooled says something wrong; an agent that is fooled does
+    something wrong. Guard the tools first.'

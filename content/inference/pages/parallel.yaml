@@ -1,0 +1,90 @@
+id: parallel
+nav: Beyond autoregressive
+heading: Beyond one token at a time.
+sub: Autoregressive decoding leaves most of a GPU's compute idle ([[p:roofline]]). These approaches generate many
+  positions per step, trading strict left-to-right order for parallelism.
+blocks:
+- type: card
+  title: Who decides which token, when
+  body: One generation step shown; green = written this step, white = already fixed, grey = rough draft.
+  blocks:
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 220px; font-size:
+      14px">Autoregressive</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #C9CED6;
+      border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style=""></span><span class="cell" style=""></span><span class="cell" style=""></span><span class="cell"
+      style=""></span><span class="cell" style=""></span><span class="cell" style=""></span><span class="cell" style=""></span><span
+      class="cell" style=""></span></div><span class="d" style="font-size: 13px">one token per step, left to right</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 220px; font-size:
+      14px">Multi-token prediction</span><div style="display: flex; gap: 4px"><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #34D399; border-color: #34D399"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style=""></span><span class="cell" style=""></span><span
+      class="cell" style=""></span><span class="cell" style=""></span><span class="cell" style=""></span><span class="cell"
+      style=""></span></div><span class="d" style="font-size: 13px">a few tokens per step, still left to right</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 220px; font-size:
+      14px">Masked diffusion</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #C9CED6;
+      border-color: #C9CED6"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span class="cell"
+      style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      rgba(167,175,186,.35)"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background:
+      rgba(167,175,186,.35)"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span class="cell"
+      style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background: #C9CED6; border-color:
+      #C9CED6"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span></div><span class="d"
+      style="font-size: 13px">every position refined in parallel over T steps</span></div>'
+  - type: html
+    html: '<div style="display: flex; gap: 14px; align-items: center"><span class="k" style="width: 220px; font-size:
+      14px">Block diffusion</span><div style="display: flex; gap: 4px"><span class="cell" style="background: #C9CED6;
+      border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background:
+      #C9CED6; border-color: #C9CED6"></span><span class="cell" style="background: #C9CED6; border-color: #C9CED6"></span><span
+      class="cell" style="background: rgba(167,175,186,.35)"></span><span class="cell" style="background: #34D399;
+      border-color: #34D399"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span class="cell"
+      style="background: #34D399; border-color: #34D399"></span><span class="cell" style="background: #34D399; border-color:
+      #34D399"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span><span class="cell" style="background:
+      #34D399; border-color: #34D399"></span><span class="cell" style="background: rgba(167,175,186,.35)"></span></div><span
+      class="d" style="font-size: 13px">diffusion inside a block, blocks left to right</span></div>'
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Diffusion language models
+    body: |-
+      - `Masked diffusion` — start from all [MASK] tokens, unmask the most confident ones each step (e.g. LLaDA).
+      - `Commercial` — Inception's Mercury and Google's Gemini Diffusion target very high tokens/s.
+      - `Steps vs quality` — fewer refinement steps = faster but rougher; the dial autoregressive models don't have.
+    small: true
+  - type: card
+    title: Why serving them is different
+    body: |-
+      - `No standard KV cache` — bidirectional attention means every step re-reads the whole sequence.
+      - `Block diffusion` — restores caching: finished blocks are cached; only the current block is refined.
+      - `Compute-bound` — parallel refinement uses the FLOPs that autoregressive decode leaves idle ([[p:roofline]]).
+    small: true
+  - type: card
+    title: Parallel decoding, autoregressive style
+    body: |-
+      - `Multi-token prediction` — extra heads guess the next few tokens ([[p:speculative]]).
+      - `Jacobi / lookahead decoding` — iterate a whole guessed span until it stops changing.
+      - `Diffusion as drafter` — DFlash ([[p:speculative]]) uses a diffusion model to draft, then verifies autoregressively: exact output, parallel speed.
+    accent: true
+    small: true
+- type: strip
+  md: '**Where this is going.** Generation order is becoming a design choice. [[P:ncm]] shows one more: plan coarse
+    "concepts" first, then fill in the words.'

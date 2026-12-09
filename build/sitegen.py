@@ -23,8 +23,9 @@ CONTENT = ROOT / "content"
 OUT = ROOT / "out"
 
 BLOCK_FIELDS = {
-    "text": {"md"}, "cap": {"text"},
-    "card": {"title", "tag", "body", "ref", "formula", "accent", "cap", "small", "blocks", "after", "style"},
+    "text": {"md", "small", "span"},
+    "tag": {"tag"}, "cap": {"text"},
+    "card": {"title", "tag", "body", "ref", "formula", "accent", "cap", "small", "blocks", "after", "style", "span"},
     "stat": {"big", "body", "ref", "accent"},
     "flow": {"nodes"}, "grid": {"cols", "template", "gap", "items"}, "stack": {"gap", "items"},
     "strip": {"md"}, "table": {"columns", "rows", "caption"}, "lanes": {"lanes"},
@@ -34,7 +35,7 @@ BLOCK_FIELDS = {
 }
 TAGS = {"established", "emerging", "contested", "limits", "early", "available"}
 PAGE_FIELDS = {"id", "nav", "heading", "sub", "kicker", "layout", "blocks", "notes"}
-SOURCE_STATUS = {"verified", "secondary", "memory", "unverified", "derived"}
+SOURCE_STATUS = {"verified", "secondary", "memory", "unverified", "derived", "cited"}
 
 
 class BuildError(Exception):
@@ -89,9 +90,10 @@ class Collection:
                     errs.append(f"{where}: missing '{k}'")
             for b in p.get("blocks") or []:
                 self._check_block(b, where, errs, used_refs)
-            for m in re.finditer(r"\[\[p:([\w-]+)\]\]", yaml.safe_dump(p)):
-                if m.group(1) not in self.by_id:
-                    errs.append(f"{where}: link to unknown page '{m.group(1)}'")
+            for m in re.finditer(r"\[\[[pP]:([\w-]+)(?:\.\.([\w-]+))?\]\]", yaml.safe_dump(p)):
+                for g in m.groups():
+                    if g and g not in self.by_id:
+                        errs.append(f"{where}: link to unknown page '{g}'")
         ids = [s.get("id") for s in self.sources]
         for d in {i for i in ids if ids.count(i) > 1}:
             errs.append(f"{self.id}/sources: duplicate id '{d}'")
@@ -154,7 +156,11 @@ _md = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable("tab
 def _prep(text: str, coll: Collection) -> str:
     text = str(text)
     word = "board" if coll.kind == "board" else "slide"
-    text = re.sub(r"\[\[p:([\w-]+)\]\]", lambda m: f"{word} {coll.by_id[m.group(1)]['n']}", text)
+    text = re.sub(r"\[\[([pP]):([\w-]+)\.\.([\w-]+)\]\]",
+                  lambda m: f"{(word.capitalize() if m.group(1) == 'P' else word)}s "
+                            f"{coll.by_id[m.group(2)]['n']}–{coll.by_id[m.group(3)]['n']}", text)
+    text = re.sub(r"\[\[([pP]):([\w-]+)\]\]",
+                  lambda m: f"{word.capitalize() if m.group(1) == 'P' else word} {coll.by_id[m.group(2)]['n']}", text)
     text = re.sub(r"==(.+?)==", r'<span class="l">\1</span>', text)
     return text
 

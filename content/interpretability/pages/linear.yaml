@@ -1,0 +1,50 @@
+id: linear
+nav: Linear representations
+heading: Many concepts are directions you can read and push.
+sub: 'The linear representation hypothesis is the workhorse of practical interpretability: read with a dot product,
+  steer with an addition.'
+blocks:
+- type: card
+  title: The hypothesis in one line
+  formula: concept strength ≈ ⟨ h , v ⟩ — the projection of the stream vector h onto a concept direction v
+  body: High-level concepts correspond to directions in the residual stream. Reading a concept is a dot product;
+    pushing it is adding a multiple of v. It is why the cheapest interpretability tools work so well.
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    tag: established
+    title: Probes read
+    body: A linear classifier on activations detects truthfulness, sentiment, harmful intent, even a backdoor trigger.
+    ref: park-et-al-2024
+  - type: card
+    tag: established
+    title: Refusal is one direction
+    body: Remove a single direction and the model stops refusing; add it and it refuses harmless requests.
+    ref: arditi-et-al-2024
+  - type: card
+    tag: established
+    title: Steering pushes
+    body: 'Adding a direction at inference shifts behaviour: honesty, sycophancy, tone, topic.'
+    ref: turner-et-al-2024
+  - type: card
+    tag: emerging
+    title: Persona vectors
+    body: Directions for traits such as sycophancy or "evil" can be monitored during fine-tuning and suppressed.
+    ref: chen-et-al-2025
+    accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: contested
+    title: Not a law
+    body: Some concepts are not one direction. Days of the week sit on a circle; counts lie along a curved manifold
+      ([[p:geometry]]). The 2026 survey calls linearity a useful approximation rather than a universal law.
+    ref: engels-et-al-2024-gurnee-et-al-2026-barez-et-al
+  - type: card
+    title: What it means in practice
+    body: |-
+      - Start every investigation with a **linear probe**: cheap, fast, a strong baseline.
+      - Steering needs only one vector and one addition per token: almost no inference cost.
+      - When a probe fails, suspect a non-linear concept before concluding "the model doesn't know".

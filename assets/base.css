@@ -87,7 +87,8 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .diagram { display: flex; flex-direction: column; gap: 10px; }
 .diagram svg { display: block; max-width: 100%; height: auto; }
 .index-list { display: grid; gap: 6px 24px; font-size: 14px; }
-.gloss { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; }
+.gloss { columns: 3; column-gap: 32px; }
+.gloss p { break-inside: avoid; margin: 0 0 8px; }
 .gloss p { font-size: 14px; line-height: 1.4; }
 .gloss .n { font: 500 12px var(--mono); color: var(--accent); margin-left: 4px; }
 .sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
@@ -98,3 +99,11 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .slide .body.small { font-size: 15px; }
 .slide h2 { font-size: 28px; }
 .slide .stat .big { font-size: 56px; }
+
+/* html blocks: bespoke visuals carried over verbatim; these classes keep their original look */
+.raw > * { min-width: 0; }
+.raw .cell { display: inline-block; width: 22px; height: 22px; border-radius: 4px; border: 2px solid var(--line); box-sizing: border-box; }
+.raw .blk { display: inline-block; width: 34px; height: 22px; border-radius: 4px; border: 2px solid var(--line); box-sizing: border-box; }
+.raw .tok { font: 500 16px var(--mono); padding: 8px 14px; border-radius: 14px; border: 2px solid; background: none; }
+.raw .chip { font: 500 13px var(--mono); padding: 6px 10px; border: 2px solid var(--line); border-radius: 14px; background: var(--ground); color: var(--ink-soft); }
+.card.dashed { border-style: dashed; border-color: var(--connector); }

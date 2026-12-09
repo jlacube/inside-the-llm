@@ -1,26 +1,116 @@
-# One entry per source. Cards cite by id (ref: korznikov2026). The build fails on an unknown or
-# unused id. status: verified | secondary | memory | unverified | derived
-- id: korznikov2026
-  short: Korznikov et al. 2026
-  title: Sanity checks for sparse autoencoders
-  status: secondary
-- id: gdm2025
-  short: Google DeepMind, Mar 2025
-  title: Mechanistic interpretability progress update (SAEs vs linear probes)
-  status: secondary
-- id: engels2024
-  short: Engels et al. 2024
-  title: Not all language model features are linear
-  status: memory
-- id: gurnee2026
-  short: Gurnee et al. 2026
-  title: When models manipulate manifolds
-  status: secondary
-- id: park2025
-  short: Park et al. 2025
-  title: The geometry of categorical and hierarchical concepts
-  status: memory
-- id: barez2026
+# Migrated from the original boards: each 'cited' entry is the reference text as it appeared on a card.
+# Consolidate, add titles/urls, and upgrade the status as sources are re-checked.
+- id: ameisen-et-al-2025-circuit-tracing
+  short: Ameisen et al. 2025, “Circuit tracing”
+  status: cited
+- id: anthropic-jan-2026
+  short: Anthropic, Jan 2026
+  status: cited
+- id: anthropic-neuronpedia-2025
+  short: Anthropic · Neuronpedia, 2025
+  status: cited
+- id: arditi-et-al-2024
+  short: Arditi et al. 2024
+  status: cited
+- id: arxiv-2605-23315
+  short: arXiv 2605.23315
+  status: cited
+- id: barez-et-al-2026
   short: Barez et al. 2026
-  title: Understanding AI from the inside (survey)
-  status: secondary
+  status: cited
+- id: bushnaq-braun-sharkey-2025-goodfire
+  short: Bushnaq, Braun, Sharkey 2025 (Goodfire)
+  status: cited
+- id: chen-et-al-2025
+  short: Chen et al. 2025
+  status: cited
+- id: cohen-et-al-2023-rippleedits
+  short: Cohen et al. 2023, RippleEdits
+  status: cited
+- id: elhage-et-al-2021
+  short: Elhage et al. 2021
+  status: cited
+- id: elhage-et-al-2022-bricken-et-al-2023
+  short: Elhage et al. 2022 · Bricken et al. 2023
+  status: cited
+- id: elhage-et-al-2022-toy-models-of-superposition
+  short: Elhage et al. 2022, “Toy models of superposition”
+  status: cited
+- id: engels-et-al-2024
+  short: Engels et al. 2024
+  status: cited
+- id: engels-et-al-2024-gurnee-et-al-2026-barez-et-al
+  short: Engels et al. 2024 · Gurnee et al. 2026 · Barez et al. 2026
+  status: cited
+- id: gao-et-al-2025-openai
+  short: Gao et al. 2025 (OpenAI)
+  status: cited
+- id: geva-et-al-2021
+  short: Geva et al. 2021
+  status: cited
+- id: google-deepmind-progress-update-mar-2025
+  short: Google DeepMind progress update, Mar 2025
+  status: cited
+- id: gupta-et-al-2024-hase-et-al-2023
+  short: Gupta et al. 2024 · Hase et al. 2023
+  status: cited
+- id: gurnee-et-al-2026
+  short: Gurnee et al. 2026
+  status: cited
+- id: gurnee-sofroniew-et-al-jul-2026
+  short: Gurnee, Sofroniew et al., Jul 2026
+  status: cited
+- id: huh-et-al-2024
+  short: Huh et al. 2024
+  status: cited
+- id: karvonen-et-al-2026
+  short: Karvonen et al. 2026
+  status: cited
+- id: korbak-et-al-2025-arxiv-2611-31271
+  short: Korbak et al. 2025 · arXiv 2611.31271
+  status: cited
+- id: korznikov-et-al-2026
+  short: Korznikov et al. 2026
+  status: cited
+- id: lecomte-et-al-2024-barez-et-al-2026
+  short: Lecomte et al. 2024 · Barez et al. 2026
+  status: cited
+- id: lindsey-2026
+  short: Lindsey 2026
+  status: cited
+- id: lindsey-2026-emergent-introspective-awareness
+  short: Lindsey 2026, “Emergent introspective awareness”
+  status: cited
+- id: lindsey-2026-gurnee-sofroniew-et-al-2026
+  short: Lindsey 2026 · Gurnee, Sofroniew et al. 2026
+  status: cited
+- id: lindsey-et-al-2025
+  short: Lindsey et al. 2025
+  status: cited
+- id: lindsey-et-al-2025-gurnee-sofroniew-et-al-2026
+  short: Lindsey et al. 2025 · Gurnee, Sofroniew et al. 2026
+  status: cited
+- id: lindsey-et-al-2025-on-the-biology-of-a-large-lan
+  short: Lindsey et al. 2025, “On the biology of a large language model”
+  status: cited
+- id: meng-et-al-2022-2023
+  short: Meng et al. 2022, 2023
+  status: cited
+- id: nostalgebraist-2020-belrose-et-al-2023
+  short: nostalgebraist 2020 · Belrose et al. 2023
+  status: cited
+- id: park-et-al-2024
+  short: Park et al. 2024
+  status: cited
+- id: park-et-al-2025
+  short: Park et al. 2025
+  status: cited
+- id: takehi-teoh-zhang-khattab-mit-csail-nov-2026
+  short: Takehi, Teoh, Zhang, Khattab (MIT CSAIL), Nov 2026
+  status: cited
+- id: turner-et-al-2024
+  short: Turner et al. 2024
+  status: cited
+- id: you-jang-mo-jung-2026
+  short: You, Jang, Mo, Jung 2026
+  status: cited
