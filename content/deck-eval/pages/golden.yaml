@@ -1,0 +1,22 @@
+id: golden
+nav: Build the golden set from real traffic
+kicker: 04 · THE GOLDEN SET
+heading: Build the golden set from real traffic.
+foot: Evaluating LLM systems · Test data
+blocks:
+- type: html
+  html: |-
+    <div class="grid5" style="margin-bottom: 36px">
+    <div class="card"><p class="num">01</p><h3>Sample</h3><p class="text">Stratified draw from production logs: by intent, language, length, difficulty.</p></div>
+    <div class="card"><p class="num">02</p><h3>Label</h3><p class="text">Experts write the expected outcome or a rubric; two raters on a shared subset.</p></div>
+    <div class="card"><p class="num">03</p><h3>Add the edges</h3><p class="text">Known failures, long-tail and adversarial cases, synthetic variants.</p></div>
+    <div class="card"><p class="num">04</p><h3>Split</h3><p class="text">A dev set to iterate on; a held-out test set opened only at release.</p></div>
+    <div class="card gate"><p class="num">05</p><h3>Grow it</h3><p class="text">Every incident becomes a case. Refresh as traffic drifts.</p></div>
+    </div>
+- type: html
+  html: '<p class="text" style="max-width: 1600px"><b class="ink">Practical floor:</b> 100–300 cases per critical
+    behaviour, personal data redacted, versioned like code. Slide 10 shows why small gains need far more.</p>'
+notes: 'The best eval data is your own traffic, because it has the real distribution of requests. Stratify so rare
+  but important intents are represented. Keep a held-out test set you do not tune against; otherwise you overfit
+  prompts to the eval. Treat incidents as free test cases: each production failure should become a regression case
+  within days.'

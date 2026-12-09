@@ -1,0 +1,19 @@
+id: ex1-answer
+nav: Thirty sequences, memory-bound
+kicker: EXERCISE 1 · ANSWERS
+heading: Thirty sequences, memory-bound.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2">
+    <div class="card"><p class="step">A · FIT</p><p class="body">180 × 0.85 − 70 ≈ 83 GB for KV. One 8K sequence = 8,192 × 320 KiB ≈ 2.68 GB. <span class="ink">≈ 30 sequences.</span></p></div>
+    <div class="card"><p class="step">B · BATCH-1 CEILING</p><p class="body">(70 + 2.7) GB ÷ 8 TB/s ≈ 9.1 ms per token. <span class="ink">≤ 110 tok/s.</span></p></div>
+    <div class="card"><p class="step">C · FULL CONCURRENCY</p><p class="body">(70 + 30 × 2.68) GB ÷ 8 TB/s ≈ 18.8 ms. <span class="ink">≈ 53 tok/s per user, ≈ 1.6K tok/s total.</span> Compute needs only 1.9 ms per step.</p></div>
+    <div class="card"><p class="step">D · PREFILL</p><p class="body">8,192 × 140 GFLOP ≈ 1.15 PFLOP ÷ (4,500 × 0.5) TFLOP/s. <span class="ink">≈ 0.51 s.</span></p></div>
+    </div>
+- type: html
+  html: <div class="card gate" style="flex-direction:row;gap:24px;align-items:center"><p class="step" style="color:#34D399">TAKEAWAY</p><p
+    class="body">Store the KV cache in FP8 and the same GPU holds ≈ 61 sequences for ≈ 3.2K tok/s at the same TPOT.</p></div>
+notes: 'All arithmetic from the given numbers. In C, memory time (18.8 ms) is ten times the compute time (1.9 ms):
+  this deployment is limited by bandwidth and KV capacity, never by FLOPs. FP8 KV halves the per-sequence footprint
+  and the per-step KV read, so concurrency doubles at about the same step time.'

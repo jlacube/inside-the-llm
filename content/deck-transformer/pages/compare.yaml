@@ -1,0 +1,25 @@
+id: compare
+nav: Same block, three trade-offs
+kicker: 16 · SIDE BY SIDE
+heading: Same block, three trade-offs.
+blocks:
+- type: html
+  html: |-
+    <table class="t">
+    <tr><th style="width:22%"></th><th style="width:26%">Llama 3.1 70B</th><th style="width:26%">DeepSeek-V3</th><th>Beam</th></tr>
+    <tr><td>Total / active</td><td>70B / 70B</td><td>671B / 37B</td><td>501.3B / 23.4B</td></tr>
+    <tr><td>FLOPs per token</td><td>≈ 140 G</td><td>≈ 74 G</td><td>≈ 47 G</td></tr>
+    <tr><td>FFN</td><td>dense SwiGLU</td><td>256 + 1 shared, top-8</td><td>256, top-8, no shared</td></tr>
+    <tr><td>Attention</td><td>GQA, all global</td><td>MLA, all global</td><td>GQA, 5 local : 1 global</td></tr>
+    <tr><td>Saves memory by</td><td>sharing K/V heads</td><td>compressing K/V</td><td>windowing most layers</td></tr>
+    <tr><td>KV per token</td><td>320 KiB</td><td>≈ 69 KiB</td><td>4 KiB per global layer</td></tr>
+    <tr><td>Context</td><td>128K</td><td>128K</td><td>1M (claimed)</td></tr>
+    </table>
+- type: html
+  html: |-
+    <div class="gate" style="margin-top:40px">
+    <p class="body"><span class="ink">The pattern:</span> MoE decouples model size from per-token compute; MLA and windowing decouple context length from memory. Modern blocks stack both.</p>
+    </div>
+notes: 'Use this slide as the recap. Each column answers the same two questions differently: how much arithmetic
+  does one token cost, and how much memory does one token of context cost. FLOPs per token use the rule of two per
+  active parameter and ignore attention.'

@@ -1,0 +1,24 @@
+id: tooling
+nav: The tooling landscape, late 2026
+kicker: 15 · TOOLING
+heading: The tooling landscape, late 2026.
+foot: Evaluating LLM systems · Production
+blocks:
+- type: html
+  html: |-
+    <table class="tbl">
+    <tr><th style="width: 26%">Tool</th><th style="width: 34%">Model</th><th style="width: 40%">Best at</th></tr>
+    <tr><td>Braintrust</td><td>SaaS</td><td>Experiments, playground, human review</td></tr>
+    <tr><td>LangSmith</td><td>SaaS</td><td>Tracing and evals for LangChain stacks</td></tr>
+    <tr><td>Langfuse</td><td>Open source; ClickHouse since 2026</td><td>Self-hosted tracing and evals</td></tr>
+    <tr><td>Arize Phoenix</td><td>Source-available (ELv2)</td><td>Local-first tracing and evals</td></tr>
+    <tr><td>DeepEval</td><td>Open source, SaaS on top</td><td>50+ metrics, pytest-style tests</td></tr>
+    <tr><td>Galileo</td><td>SaaS; Cisco since 2026</td><td>Cheap judge models at high volume</td></tr>
+    <tr><td>Pydantic Logfire</td><td>SaaS, open SDKs</td><td>Evals next to OpenTelemetry traces</td></tr>
+    <tr><td>Inspect</td><td>Open source (UK AISI)</td><td>Capability and safety eval suites</td></tr>
+    <tr><td>Ragas</td><td>Open source</td><td>RAG retrieval and faithfulness metrics</td></tr>
+    </table>
+notes: 'Pick by deployment model first: regulated environments usually need self-hosting, which narrows the list
+  to Langfuse, Phoenix, DeepEval, Inspect and Ragas. The ownership notes come from 2026 news: ClickHouse acquired
+  Langfuse in January 2026 and Cisco completed its acquisition of Galileo in May 2026. The landscape moves fast;
+  check before you choose.'

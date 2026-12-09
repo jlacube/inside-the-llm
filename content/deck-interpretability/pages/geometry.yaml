@@ -1,0 +1,33 @@
+id: geometry
+nav: Some concepts are curves
+kicker: 10 · THE GEOMETRY OF CONCEPTS
+heading: Some concepts are curves.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap:48px; align-items:stretch">
+    <div class="card" style="width:600px; flex:none; align-items:center; justify-content:center">
+    <svg aria-label="A rippled curve with evenly spaced points; a run of highlighted points marks one feature covering one stretch of the curve" height="340" viewbox="0 0 520 340" width="520">
+    <path d="M20 280 C 80 120, 120 320, 180 180 S 260 60, 320 160 S 420 260, 500 60" fill="none" stroke="#4A5361" stroke-width="5"></path>
+    <circle cx="20" cy="280" fill="#A7AFBA" r="9"></circle>
+    <circle cx="78" cy="214" fill="#A7AFBA" r="9"></circle>
+    <circle cx="132" cy="236" fill="#A7AFBA" r="9"></circle>
+    <circle cx="180" cy="180" fill="#34D399" r="11"></circle>
+    <circle cx="228" cy="114" fill="#34D399" r="11"></circle>
+    <circle cx="276" cy="108" fill="#34D399" r="11"></circle>
+    <circle cx="320" cy="160" fill="#A7AFBA" r="9"></circle>
+    <circle cx="372" cy="212" fill="#A7AFBA" r="9"></circle>
+    <circle cx="430" cy="190" fill="#A7AFBA" r="9"></circle>
+    <circle cx="500" cy="60" fill="#A7AFBA" r="9"></circle>
+    </svg>
+    <p class="small" style="text-align:center">A count encoded along a curve. Each sparse feature covers one stretch, like a place cell.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:24px; flex:1">
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><p class="small"><span class="ink">Counting on a manifold.</span> Claude 3.5 Haiku tracks characters per line on a curved 1-D manifold; attention heads rotate it to compare with the line width.</p><p class="cite">Gurnee et al. 2026</p></div>
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><p class="small"><span class="ink">Circles and hierarchies.</span> Days and months sit on circles; broad and narrow categories sit in orthogonal subspaces.</p><p class="cite">Engels et al. 2024 · Park et al. 2025</p></div>
+    </div>
+    </div>
+notes: 'The 2026 Anthropic line-breaking study argues that a list of sparse features describes such computations
+  faithfully but at a "complexity tax": the same mechanism is far simpler as a rotation of a manifold. This is a
+  shift from treating meaning as a bag of independent directions toward treating it as structured geometry, and
+  it motivates methods that find manifolds automatically.'

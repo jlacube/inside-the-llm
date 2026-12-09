@@ -1,0 +1,43 @@
+{#- Slides that keep their deck's own stylesheet (collection.style). Same blocks, the deck's look. -#}
+{% from 'blocks.j2' import block with context %}<!doctype html>
+<html lang="{{ collection.lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+<title>{{ page.nav }} · {{ collection.title }}</title>
+<link rel="stylesheet" href="{{ root }}assets/fonts.css">
+<style>
+html, body { margin: 0; background: #101317; }
+main { width: 1920px; height: 1080px; overflow: hidden; position: relative; }
+main > section { width: 1920px; height: 1080px; position: relative; box-sizing: border-box; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+.raw { display: contents; }
+/* Base rules of the Slides format the decks were written for (1920x1080 canvas). */
+main { font-family: Inter, Arial, sans-serif; color: #C9CED6; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1 { font-size: 96px; font-weight: 600; } h2 { font-size: 64px; font-weight: 600; } h3 { font-size: 44px; font-weight: 600; }
+p { font-size: 32px; font-weight: 400; }
+table { border-collapse: collapse; }
+th, td { padding: 0.35em 0.6em; border-bottom: 2px solid #2C333D; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+a { color: #34D399; }
+x-shape { display: block; flex: none; box-sizing: border-box; }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+</style>
+<link rel="stylesheet" href="{{ collection.style }}">
+</head>
+<body>
+<main data-page="{{ page.id }}"><section id="{{ page.id }}"{% if page.section_class %} class="{{ page.section_class }}"{% endif %}>
+{% if page.layout != 'raw' %}
+{%- set title %}<h2{% if collection.title_class %} class="{{ collection.title_class }}"{% endif %}>{{ page.heading | safe }}</h2>{% endset -%}
+{% if collection.head == 'wrap' %}<div class="head">
+<p class="kicker">{{ page.kicker | safe }}</p>
+{{ title }}
+</div>{% else %}<p class="kicker">{{ page.kicker | safe }}</p>
+{{ title }}{% endif %}
+{% endif %}
+{% for b in page.blocks or [] %}{{ block(b) }}
+{% endfor %}
+<div class="foot footer"><p>{{ page.foot or collection.footer }}</p><p class="pg pn">{{ page.n }} / {{ collection_pages | length }}</p></div>
+</section></main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* The deck's own stylesheet, carried over from the original Slides artifact. */
+:root {
+  --ground: #101317;
+  --panel: #1A1F26;
+  --line: #2C333D;
+  --connector: #4A5361;
+  --ink: #F3F1EC;
+  --ink-soft: #C9CED6;
+  --muted: #A7AFBA;
+  --accent: #34D399;
+  --accent-hover: #6EE7B7;
+  --display: 'Space Grotesk', Arial, sans-serif;
+  --sans: Inter, Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+body { font-family: var(--sans); color: var(--ink-soft); }
+section { background: #101317; color: #C9CED6; padding: 128px 128px 160px; font-family: var(--sans); font-size: 32px; line-height: 1.35; display: flex; flex-direction: column; gap: 40px; box-sizing: border-box; }
+.head { display: flex; flex-direction: column; gap: 24px; }
+.kicker { margin: 0; font-family: var(--mono); font-size: 26px; line-height: 1.2; font-weight: 500; letter-spacing: 3px; color: #A7AFBA; }
+h1 { margin: 0; font-family: var(--display); font-size: 124px; line-height: 1.02; font-weight: 700; letter-spacing: -3px; color: #F3F1EC; }
+h2 { margin: 0; font-family: var(--display); font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -2px; color: #F3F1EC; }
+h3 { margin: 0; font-family: var(--display); font-size: 38px; line-height: 1.1; font-weight: 700; color: #F3F1EC; }
+p { margin: 0; font-size: 32px; }
+.lead { font-size: 44px; line-height: 1.35; color: #C9CED6; width: 1300px; }
+.cap { font-size: 24px; line-height: 1.3; color: #A7AFBA; }
+.body { font-size: 28px; line-height: 1.4; color: #C9CED6; }
+.f { font-family: var(--mono); font-size: 36px; line-height: 1.3; font-weight: 500; color: #34D399; }
+.fsmall { font-family: var(--mono); font-size: 28px; line-height: 1.35; font-weight: 500; color: #34D399; }
+.mono { font-family: var(--mono); }
+.acc { color: #34D399; }
+.ink { color: #F3F1EC; }
+.row { display: flex; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.card { background: #1A1F26; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 16px; }
+.gate { border: 3px solid #34D399; }
+.dash { border: 2px dashed #4A5361; border-radius: 16px; padding: 24px 32px; }
+.step { font-family: var(--mono); font-size: 28px; font-weight: 500; color: #A7AFBA; }
+.big { font-family: var(--display); font-size: 72px; line-height: 1; font-weight: 700; color: #F3F1EC; }
+.bigacc { font-family: var(--display); font-size: 72px; line-height: 1; font-weight: 700; color: #34D399; }
+table { width: 100%; font-family: var(--sans); font-size: 28px; color: #C9CED6; }
+.foot { position: absolute; left: 128px; top: 948px; width: 1664px; height: 60px; box-sizing: border-box; border-top: 2px solid #2C333D; padding-top: 18px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 24px; font-weight: 500; color: #A7AFBA; }
+.foot p { font-size: 24px; }
+.cover { justify-content: center; gap: 56px; }
+.fade-in { animation: rise 600ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }

@@ -1,0 +1,24 @@
+id: sources
+nav: Sources
+kicker: 15 · SOURCES
+heading: Sources.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="gap: 14px 48px">
+    <p class="cap">Leviathan, Kalman, Matias — Fast Inference from Transformers via Speculative Decoding (2023)</p>
+    <p class="cap">Cai et al. — Medusa: Multiple Decoding Heads, <a href="https://arxiv.org/abs/2401.10774">arXiv 2401.10774</a></p>
+    <p class="cap">Li et al. — EAGLE-3: Training-Time Test, <a href="https://arxiv.org/abs/2503.01840">arXiv 2503.01840</a></p>
+    <p class="cap">DeepSeek-AI — DeepSeek-V3 Technical Report (MTP module)</p>
+    <p class="cap">Elhoushi et al. — LayerSkip: Early Exit Inference and Self-Speculative Decoding (2024)</p>
+    <p class="cap">DFlash: Block Diffusion for Flash Speculative Decoding, <a href="https://arxiv.org/abs/2602.06036">arXiv 2602.06036</a></p>
+    <p class="cap">Reflection AI — Beam Model Technical Report, <a href="https://arxiv.org/abs/2611.26358">arXiv 2611.26358</a></p>
+    <p class="cap">MagicDec: Latency-Throughput Tradeoff with Speculative Decoding, <a href="https://arxiv.org/abs/2408.11049">arXiv 2408.11049</a></p>
+    <p class="cap">Nie et al. — Large Language Diffusion Models (LLaDA), <a href="https://arxiv.org/abs/2502.09992">arXiv 2502.09992</a></p>
+    <p class="cap">Inception Labs — Mercury, <a href="https://arxiv.org/abs/2506.17298">arXiv 2506.17298</a></p>
+    <p class="cap">Arriola et al. — Block Diffusion (ICLR 2025)</p>
+    <p class="cap">Hazy Research / Together AI — Next-Concept Modeling, <a href="https://arxiv.org/abs/2610.14162">arXiv 2610.14162</a></p>
+    </div>
+- type: html
+  html: <p class="cap">Speed-ups are the authors’ own measurements; formulas and worked values on slides 2–5 are
+    computed from Leviathan et al.</p>

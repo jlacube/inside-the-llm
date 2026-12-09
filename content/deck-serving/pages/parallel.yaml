@@ -1,0 +1,24 @@
+id: parallel
+nav: Map parallelism onto the wires
+kicker: 10 · PARALLELISM
+heading: Map parallelism onto the wires.
+blocks:
+- type: html
+  html: |-
+    <table class="t fadein" style="--i: 0;">
+    <tr><th style="width: 15%;">Strategy</th><th style="width: 25%;">Splits</th><th style="width: 28%;">Talks via</th><th style="width: 32%;">Place it</th></tr>
+    <tr><td class="mono">TP · tensor</td><td>each weight matrix</td><td>all-reduce in every layer</td><td>inside one NVLink domain</td></tr>
+    <tr><td class="mono">PP · pipeline</td><td>layers into stages</td><td>activations, point to point</td><td>across nodes, when TP is not enough</td></tr>
+    <tr><td class="mono">EP · expert</td><td>MoE experts</td><td>all-to-all dispatch and combine</td><td>NVLink domain; NVL72 racks for wide EP</td></tr>
+    <tr><td class="mono">DP · data</td><td>whole replicas, or attention by request</td><td>nothing, or EP for the experts</td><td>anywhere; DP attention avoids KV duplication</td></tr>
+    <tr><td class="mono">CP · context</td><td>one very long sequence</td><td>KV passed in a ring</td><td>long-prompt prefill</td></tr>
+    </table>
+- type: html
+  html: |-
+    <div class="panel gate fadein" style="--i: 1; flex-direction: row; align-items: center; gap: 32px;">
+    <h3 style="width: 360px;">Rule of thumb</h3>
+    <p>TP and EP talk in every layer: keep them on NVLink. PP and DP talk rarely: let them cross nodes.</p>
+    </div>
+notes: 'Typical MoE deployment in 2026: DP attention plus wide EP for the experts, so each GPU holds a few experts
+  and a share of the requests. vLLM''s own guidance: TP within a node, PP across nodes; DP replicas each run their
+  own engine core, coordinated so MoE layers stay in lockstep.'

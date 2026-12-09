@@ -1,0 +1,16 @@
+id: sizing
+nav: Four checks, in this order
+kicker: 09 · SIZING A DEPLOYMENT
+heading: Four checks, in this order.
+blocks:
+- type: html
+  html: |-
+    <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="flex-direction:row;gap:40px;align-items:center;padding:20px 32px"><p class="big" style="width:96px">1</p><div style="display:flex;flex-direction:column;gap:8px"><h3>Fit</h3><p class="fsmall">GPUs ≥ (weights + concurrency × context × KV/token) ÷ (HBM × 0.85)</p></div></div>
+    <div class="card" style="flex-direction:row;gap:40px;align-items:center;padding:20px 32px"><p class="big" style="width:96px">2</p><div style="display:flex;flex-direction:column;gap:8px"><h3>TPOT target</h3><p class="body">Largest batch B with t_step(B) under the target, e.g. 30 ms per token.</p></div></div>
+    <div class="card" style="flex-direction:row;gap:40px;align-items:center;padding:20px 32px"><p class="big" style="width:96px">3</p><div style="display:flex;flex-direction:column;gap:8px"><h3>TTFT target</h3><p class="body">Prefill at your prompt length + queueing. Too slow? Chunked prefill or a prefill pool.</p></div></div>
+    <div class="card gate" style="flex-direction:row;gap:40px;align-items:center;padding:20px 32px"><p class="bigacc" style="width:96px">4</p><div style="display:flex;flex-direction:column;gap:8px"><h3>Replicas</h3><p class="body">Peak tokens/s ÷ throughput per replica at that B, + 20–30% headroom.</p></div></div>
+    </div>
+notes: 'The order matters: memory is a hard wall, TPOT bounds the batch, TTFT bounds the prompt handling, and only
+  then does demand set the number of replicas. 0.85 leaves headroom for activations, CUDA graphs and fragmentation;
+  engines usually expose this as a memory-utilization setting.'

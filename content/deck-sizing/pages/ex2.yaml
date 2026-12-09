@@ -1,0 +1,22 @@
+id: ex2
+nav: DeepSeek-V3 on 8×H200
+kicker: EXERCISE 2 · LARGE MOE, ONE NODE
+heading: DeepSeek-V3 on 8×H200.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2">
+    <div class="card">
+    <h3>Given</h3>
+    <p class="body">FP8 weights: 671 GB, of which ≈ 654 GB are routed experts · 37 GB active per token<br/>MLA KV: ≈ 69 KiB per token (BF16)<br/>8×H200: 1,128 GB · 38.4 TB/s in aggregate<br/>Keep 10% headroom · 256 experts, top-8</p>
+    </div>
+    <div class="card gate">
+    <h3>Find</h3>
+    <p class="body">A. How many 32K-token sequences fit?<br/>B. The batch-1 decode ceiling, ignoring communication.<br/>C. At batch 64 with 32K contexts: share of experts read per step, TPOT, total tokens/s.</p>
+    </div>
+    </div>
+- type: html
+  html: '<p class="body">Hint: the MoE batch formula from slide 9.</p>'
+notes: 'The 654 GB routed-expert figure is my arithmetic from the published dimensions: 3 matrices × 7,168 × 2,048
+  per expert × 256 experts × 58 MoE layers. The rest (attention, shared experts, embeddings, dense layers) is about
+  17 GB.'

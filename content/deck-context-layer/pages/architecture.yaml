@@ -1,0 +1,36 @@
+id: architecture
+nav: Grounding agents in governed context
+kicker: 13 · REFERENCE ARCHITECTURE
+heading: Grounding agents in governed context.
+blocks:
+- type: html
+  html: |-
+    <div class="arch" style="display: flex; flex-direction: column; gap: 12px; flex: 1">
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center"><p class="lbl acc">Agents</p></div>
+    <div class="step outside" style="border-radius: 14px"><p class="tx">Assistants and operations agents call the layer through typed tools or an MCP server; they never query sources directly.</p></div>
+    </div>
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center"><p class="lbl">Retrieval router</p></div>
+    <div class="step"><p class="tx">Classifies the question (lookup, multi-hop, global, numeric) and picks lanes: hybrid search, graph traversal or community search, structured query. Fuses and reranks.</p></div>
+    </div>
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center; border: 3px solid var(--accent); background: var(--ground)"><p class="lbl acc">Ontology</p></div>
+    <div class="step" style="border: 3px solid var(--accent); background: var(--ground)"><p class="tx">Governed types, relations, rules and metric definitions, versioned and owned by the business. Types the graph, names the tools, carries the policies.</p></div>
+    </div>
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center"><p class="lbl">Stores</p></div>
+    <div class="step"><p class="tx">Vector index · keyword index · knowledge graph with community reports · warehouse or semantic model for numbers.</p></div>
+    </div>
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center"><p class="lbl">Ingestion</p></div>
+    <div class="step"><p class="tx">Parse, chunk, extract entities against the ontology, resolve duplicates, carry access labels and lineage from every source.</p></div>
+    </div>
+    <div class="row" style="gap: 16px; align-items: stretch">
+    <div class="step" style="flex: none; width: 300px; justify-content: center"><p class="lbl">Across all layers</p></div>
+    <div class="step"><p class="tx">Access control enforced at retrieval time · audit trail of facts used · retrieval evals and telemetry in a feedback loop.</p></div>
+    </div>
+    </div>
+notes: 'Read bottom-up: data comes in at ingestion, is stored in several shapes, is given meaning by the ontology,
+  is selected by the router and consumed by agents. The ontology is highlighted because it is what makes the rest
+  governable.'

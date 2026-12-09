@@ -1,0 +1,57 @@
+/* The deck's own stylesheet, carried over from the original Slides artifact. */
+:root {
+  --ground: #101317;
+  --panel: #1A1F26;
+  --line: #2C333D;
+  --connector: #4A5361;
+  --ink: #F3F1EC;
+  --ink-soft: #C9CED6;
+  --muted: #A7AFBA;
+  --accent: #34D399;
+  --display: 'Space Grotesk', Arial, sans-serif;
+  --sans: 'Inter', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+body { font-family: var(--sans); color: var(--ink-soft); }
+section { counter-increment: page; background: var(--ground); padding: 128px 128px 160px; display: flex; flex-direction: column; gap: 40px; }
+.kicker { font-family: var(--mono); font-size: 26px; font-weight: 500; letter-spacing: 3px; color: var(--muted); }
+h1 { font-family: var(--display); font-size: 124px; line-height: 1.02; font-weight: 700; letter-spacing: -3px; color: var(--ink); }
+h2 { font-family: var(--display); font-size: 72px; line-height: 1.05; font-weight: 700; letter-spacing: -2px; color: var(--ink); }
+h3 { font-family: var(--display); font-size: 38px; line-height: 1.1; font-weight: 700; color: var(--ink); }
+.head { display: flex; flex-direction: column; gap: 24px; }
+.lead { font-size: 44px; line-height: 1.35; color: var(--ink-soft); }
+.body { font-size: 32px; line-height: 1.35; color: var(--ink-soft); }
+.cap { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.mono { font-family: var(--mono); font-weight: 500; }
+.acc { color: var(--accent); }
+.ink { color: var(--ink); }
+.foot { position: absolute; left: 128px; top: 952px; width: 1664px; border-top: 2px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; box-sizing: border-box; }
+.foot p { font-family: var(--mono); font-size: 24px; font-weight: 500; color: var(--muted); }
+.row { display: flex; gap: 24px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.card { background: var(--panel); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.card .body { font-size: 28px; }
+.card .cap { font-size: 24px; }
+.gate { border: 3px solid var(--accent); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.outside { border: 2px dashed var(--connector); border-radius: 16px; padding: 28px 32px; }
+.num { font-family: var(--display); font-size: 96px; line-height: 1; font-weight: 700; color: var(--ink); }
+.num.acc { color: var(--accent); }
+.pill { font-family: var(--mono); font-size: 26px; font-weight: 500; color: var(--muted); }
+.formula { font-family: var(--mono); font-size: 44px; font-weight: 500; color: var(--accent); }
+.tok { font-family: var(--mono); font-size: 30px; font-weight: 500; padding: 12px 22px; border-radius: 14px; border: 3px solid var(--connector); color: var(--ink-soft); }
+.tok.ok { border-color: var(--ink-soft); color: var(--ink); }
+.tok.no { border-style: dashed; color: var(--muted); }
+.tok.bonus { border-color: var(--accent); color: var(--accent); }
+.tlabel { font-family: var(--mono); font-size: 26px; color: var(--muted); width: 300px; }
+table { font-size: 26px; color: var(--ink-soft); font-family: var(--sans); }
+th { font-weight: 600; color: var(--muted); }
+.step { background: var(--panel); border-radius: 16px; padding: 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.step .n { font-family: var(--mono); font-size: 28px; color: var(--muted); }
+.arrow { font-family: var(--mono); font-size: 40px; color: var(--muted); align-self: center; }
+.cover { justify-content: center; gap: 56px; }
+.fade-in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Migration fix: these two slides ran into the footer in a plain browser; tighter spacing, same words. */
+#round, #dflash { gap: 24px; }

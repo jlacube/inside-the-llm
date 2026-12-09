@@ -1,0 +1,28 @@
+id: ncm
+nav: NCM sketches the passage, then fills in the words
+kicker: 13 · NEXT-CONCEPT MODELING
+heading: NCM sketches the passage, then fills in the words.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap: 40px; align-items: stretch">
+    <div class="card" style="flex: 1.1; gap: 16px">
+    <p class="pill">CODES PER LEVEL, COARSE TO FINE</p>
+    <div class="row" style="align-items: center"><p class="tlabel">level 1</p><div class="row" style="gap: 6px"><x-shape kind="rect" style="background: #34D399; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #34D399; width: 44px; height: 30px"></x-shape></div></div>
+    <div class="row" style="align-items: center"><p class="tlabel">level 2</p><div class="row" style="gap: 6px"><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape></div></div>
+    <div class="row" style="align-items: center"><p class="tlabel">level 3</p><div class="row" style="gap: 6px"><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape><x-shape kind="rect" style="background: #4A5361; width: 44px; height: 30px"></x-shape></div></div>
+    <div class="row" style="align-items: center"><p class="tlabel">… ~12 levels</p><p class="body">frozen decoder → text</p></div>
+    <p class="cap">Stage 1: a multiscale residual VQ-VAE turns text into this hierarchy, then is frozen. Stage 2: a transformer predicts each level from the ones before, all codes of a level at once.</p>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 16px">
+    <div class="gate" style="padding: 26px 32px"><p class="num acc" style="font-size: 72px">21×</p><p class="body" style="font-size: 28px">faster than the DUO diffusion model on LM1B, with perplexity 93.1 vs 97.3</p></div>
+    <div class="card" style="padding: 26px 32px"><p class="body"><span class="ink"><b>12 generator calls</b></span> vs 128 for DUO; about 4–5× fewer training tokens; 86.1% of hard Sudoku vs 81.3%.</p></div>
+    <div class="outside"><p class="body" style="font-size: 28px"><span class="ink"><b>Limits:</b></span> ~100M-parameter models (725M preliminary), fixed depth even for short outputs, frozen tokenizer.</p></div>
+    </div>
+    </div>
+notes: 'Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation (arXiv 2610.14162), from Stanford''s
+  Hazy Research with Together AI; code and weights under the MIT license. All results are the authors'', on a single
+  H100: 21× faster than DUO on LM1B, 10× on OpenWebText, 31× on XSum summarization, from separate experiments. "Concept"
+  means information held in the coarse code levels, not human-readable ideas; unlike Meta''s Large Concept Models,
+  which predict the next sentence embedding left to right, NCM learns its own code hierarchy. Not yet compared with
+  frontier LLMs; planned work includes scaling, joint tokenizer and generator training, and adaptive depth.'

@@ -1,0 +1,23 @@
+id: market
+nav: Who builds the context layer
+kicker: 12 · THE MARKET, DECEMBER 2026
+heading: Who builds the context layer.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card gate"><p class="num">PREVIEW</p><h3>Microsoft Fabric IQ · Ontology</h3><p class="tx">Entity types, relationships, rules and metrics bound to OneLake data; a Graph (preview) for multi-hop queries; agents grounded in it.</p></div>
+    <div class="card"><p class="num">STARTUP · SEED</p><h3>Graphon AI</h3><p class="tx">A “pre-model intelligence layer” mapping relations across documents, logs and databases with graphon functions, before the LLM sees them. $8.3M seed, May 2026.</p></div>
+    <div class="card"><p class="num">OPEN SPECIFICATION</p><h3>Neo4j Ontology Graph Spec</h3><p class="tx">A machine-readable, JSON-Schema-validated format to describe an ontology once and reuse it across graphs, apps and agents.</p></div>
+    </div>
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card outside"><p class="num">OPEN SOURCE</p><p class="tx"><span class="ink">Microsoft GraphRAG</span> — Leiden communities, reports; local, global, DRIFT search.</p></div>
+    <div class="card outside"><p class="num">OPEN SOURCE</p><p class="tx"><span class="ink">LightRAG</span> — two-level retrieval, incremental updates without rebuild.</p></div>
+    <div class="card outside"><p class="num">OPEN SOURCE</p><p class="tx"><span class="ink">HippoRAG 2</span> — graph plus passages, ranked with Personalized PageRank.</p></div>
+    </div>
+notes: Status as of December 2026; preview features change, so check vendor documentation before committing. Fabric
+  IQ's ontology item is in public preview; Microsoft announced further updates, including agent and MCP integration,
+  at FabCon Barcelona in September 2026. Graphon AI was founded by Arbaaz Khan, formerly at Amazon. Neo4j's specification
+  is open source. The three open-source projects are research-grade libraries; production use needs your own evaluation.

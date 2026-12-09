@@ -1,0 +1,23 @@
+id: models
+nav: Three architectures, one set of formulas
+kicker: 01 · THE REFERENCE MODELS
+heading: Three architectures, one set of formulas.
+blocks:
+- type: html
+  html: |-
+    <table>
+    <tr><th style="width:28%"></th><th style="width:24%">Llama 3.1 70B</th><th style="width:24%">DeepSeek-V3</th><th style="width:24%">Beam</th></tr>
+    <tr><td>Design</td><td>Dense</td><td>MoE + MLA</td><td>MoE + hybrid attention</td></tr>
+    <tr><td>Total / active parameters</td><td>70B / 70B</td><td>671B / 37B</td><td>501.3B / 23.4B</td></tr>
+    <tr><td>Layers</td><td>80 dense</td><td>3 dense + 58 MoE</td><td>3 dense + 49 MoE</td></tr>
+    <tr><td>Experts per MoE layer</td><td>none</td><td>256 routed + 1 shared, top-8</td><td>256 routed, top-8</td></tr>
+    <tr><td>KV cache per token (BF16)</td><td>320 KiB</td><td>≈ 69 KiB</td><td>4 KiB per global layer</td></tr>
+    <tr><td>Max context</td><td>128K</td><td>128K</td><td>1M input</td></tr>
+    </table>
+- type: html
+  html: '<p class="body">The same four formulas apply to all three. What changes is which term dominates: <span
+    class="ink">FLOPs</span> for the dense model, <span class="ink">memory</span> for the large MoEs, <span class="acc">KV
+    cache</span> for long contexts.</p>'
+notes: 'Keep these three on screen in your head for the rest of the deck. Llama is the dense baseline, DeepSeek-V3
+  shows what MLA does to the KV cache, and Beam shows hybrid local/global attention. KV numbers: Llama = 2 × 80
+  layers × 8 KV heads × 128 dims × 2 bytes; DeepSeek-V3 = (512 + 64) latent values × 2 bytes × 61 layers.'

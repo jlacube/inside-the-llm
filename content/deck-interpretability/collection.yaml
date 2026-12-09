@@ -1,0 +1,26 @@
+id: deck-interpretability
+title: How meaning is stored inside an LLM
+kind: slide
+style: deck.css
+head: flat
+title_class: title
+footer: How meaning is stored inside an LLM
+pages:
+- cover
+- map
+- stream
+- linear
+- superposition
+- dictionaries
+- critique
+- circuits
+- planning
+- facts
+- geometry
+- convergence
+- introspection
+- weights
+- practice
+- scorecard
+- open
+- sources

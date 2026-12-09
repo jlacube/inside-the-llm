@@ -1,0 +1,22 @@
+id: introspection
+nav: Models sometimes see their own states
+kicker: 12 · INTROSPECTION
+heading: Models sometimes see their own states.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3" style="gap:24px; margin-bottom:24px">
+    <div class="card" style="gap:12px"><p class="big">~20%</p><p class="small">of trials: Claude Opus 4.1 notices and names a concept injected into its activations.</p><p class="cite">Lindsey 2026</p></div>
+    <div class="card" style="gap:12px"><p class="big">0 / 100</p><p class="small">false detections in control trials with nothing injected, for production models.</p><p class="cite">Lindsey 2026</p></div>
+    <div class="card-key" style="gap:12px"><p class="big accent">J-space</p><p class="small">A small reportable workspace (~6–7% of variance) the model can name, steer on request and reason with.</p><p class="cite">Gurnee, Sofroniew et al., Jul 2026</p></div>
+    </div>
+- type: html
+  html: <div class="card-out" style="gap:12px"><p class="tag tag-con">CONTESTED · READ WITH CARE</p><p class="small">Failure
+    is the norm; extra detail can be confabulated; injection is an artificial setup; few prompt templates. No claim
+    is made about subjective experience.</p></div>
+notes: 'Concept injection (Lindsey, Anthropic, January 2026): build a vector for a concept, add it to the model''s
+  activations, ask whether it notices an injected thought. Self-reports partly track the real internal state, which
+  is new, but reliably only for the strongest models and only some of the time. The July 2026 "global workspace"
+  paper introduces the Jacobian lens: a small set of verbalizable directions that behave like a workspace for report
+  and reasoning, while most computation stays automatic. Tested on Claude Sonnet 4.5, with checks on Haiku 4.5,
+  Opus 4.5 and Opus 4.6.'

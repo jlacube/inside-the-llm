@@ -1,0 +1,36 @@
+id: separate
+nav: Drafters that stand apart from the target
+kicker: 07 · DRAFTER FAMILIES
+heading: Drafters that stand apart from the target.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card fade-in" style="--i:0">
+    <h3>Draft model</h3>
+    <p class="body">A small LLM sharing the target’s tokenizer, e.g. a 1B drafting for a 70B.</p>
+    <p class="cap"><b>Trained:</b> off the shelf, or distilled on the target’s own outputs to lift α.</p>
+    <p class="cap"><b>Catch:</b> c is not small; a second model to serve and keep in sync.</p>
+    </div>
+    <div class="card fade-in" style="--i:1">
+    <h3>N-gram / prompt lookup</h3>
+    <p class="body">Copy the continuation of a matching n-gram from the prompt or earlier output.</p>
+    <p class="cap"><b>Trained:</b> nothing; c ≈ 0.</p>
+    <p class="cap"><b>Shines:</b> code edits, summaries, RAG answers that quote their sources.</p>
+    </div>
+    <div class="card fade-in" style="--i:2">
+    <h3>Self-speculative</h3>
+    <p class="body">The target’s own early layers draft; the full stack verifies (LayerSkip).</p>
+    <p class="cap"><b>Trained:</b> layer dropout plus an early-exit loss so shallow layers can predict tokens.</p>
+    <p class="cap"><b>Plus:</b> no extra weights; draft and verify share compute and cache.</p>
+    </div>
+    </div>
+- type: html
+  html: |-
+    <div class="outside">
+    <p class="body">Training-free variants also exist: <span class="ink"><b>lookahead / Jacobi decoding</b></span> iterates a guessed span in parallel until it stops changing.</p>
+    </div>
+notes: These three sit outside the target, or reuse it without new heads. A separate draft model is the original
+  2023 recipe; its weakness is the cost ratio c and keeping the drafter aligned with the target after every fine-tune.
+  Prompt lookup costs nothing and works when the output repeats the input. LayerSkip (Meta, 2024) trains the model
+  so early exits are usable, then drafts with the first layers and verifies with the rest.

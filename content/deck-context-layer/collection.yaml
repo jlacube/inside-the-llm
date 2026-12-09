@@ -1,0 +1,24 @@
+id: deck-context-layer
+title: The enterprise context layer
+kind: slide
+style: deck.css
+head: wrap
+title_class: title
+footer: The enterprise context layer
+pages:
+- cover
+- why
+- vector
+- failures
+- hybrid
+- gr-index
+- gr-query
+- gr-cost
+- onto-kg
+- standards
+- agents
+- eval
+- market
+- architecture
+- decide
+- sources

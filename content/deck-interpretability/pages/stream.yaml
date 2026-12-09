@@ -1,0 +1,25 @@
+id: stream
+nav: Each token is one vector that every layer reads and adds to
+kicker: 02 · THE RESIDUAL STREAM
+heading: Each token is one vector that every layer reads and adds to.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap:16px; align-items:center; margin-bottom:48px">
+    <p class="node">token</p><p class="arrow">→</p>
+    <p class="node">embedding</p><p class="arrow">→</p>
+    <p class="node">+ attention</p><p class="arrow">→</p>
+    <p class="node">+ MLP</p><p class="arrow">→</p>
+    <p class="node-key">× L layers</p><p class="arrow">→</p>
+    <p class="node">unembed → logits</p>
+    </div>
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>Additive</h3><p class="small">Blocks never overwrite: each reads the stream and adds its output. Earlier writes stay readable by later layers.</p><p class="cite">Elhage et al., 2021</p></div>
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>Readable mid-way</h3><p class="small">Decoding a middle layer with the output matrix already gives sensible guesses: the logit lens, sharpened by the tuned lens.</p><p class="cite">nostalgebraist 2020; Belrose et al., 2023</p></div>
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>A shared bus</h3><p class="small">Thousands of dimensions carry many signals at once: token identity, position, syntax, topic, plans.</p><p class="cite">Elhage et al., 2021</p></div>
+    </div>
+notes: The residual stream is the shared memory of a forward pass. Width d_model is typically 4K to 16K. Because
+  blocks add rather than replace, you can probe or patch the stream at any layer, which is what every method later
+  in the deck does.

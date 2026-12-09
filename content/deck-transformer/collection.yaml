@@ -1,0 +1,26 @@
+id: deck-transformer
+title: Anatomy of a transformer block
+kind: slide
+style: deck.css
+head: flat
+title_class: title
+footer: LLM inference internals · Deck 2
+pages:
+- cover
+- block
+- shapes
+- mask
+- kv
+- mla
+- position
+- window
+- flash
+- ffn
+- moe
+- balance
+- params
+- llama
+- deepseek
+- beam
+- compare
+- sources

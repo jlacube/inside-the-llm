@@ -1,0 +1,30 @@
+id: passk
+nav: pass@k flatters; pass^k measures reliability
+kicker: 06 · PASS@K VS PASS^K
+heading: pass@k flatters; pass^k measures reliability.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3" style="flex: 1">
+    <div class="card">
+    <h3>Two questions</h3>
+    <p class="formula">pass@k = 1 − (1 − p)^k</p>
+    <p class="text">At least one of k attempts succeeds.</p>
+    <p class="formula">pass^k = p^k</p>
+    <p class="text">All k attempts succeed: what a user who comes back k times sees.</p>
+    <p class="note">p = chance one attempt succeeds. From n samples with c correct: pass@k = 1 − C(n−c, k) / C(n, k) (Chen et al., 2021). pass^k: τ-bench (Sierra, 2024).</p>
+    </div>
+    <div class="card">
+    <p class="num">p = 0.80 · k = 3</p>
+    <p class="big">99.2%</p>
+    <p class="text">pass@3. Looks solved.</p>
+    </div>
+    <div class="card gate">
+    <p class="num">p = 0.80 · k = 3</p>
+    <p class="big accent">51.2%</p>
+    <p class="text">pass^3. Half of the users who ask three times hit a failure.</p>
+    </div>
+    </div>
+notes: Same model, same per-attempt success rate of 80 percent. Reported as pass at 3, it looks like 99 percent.
+  Measured as pass hat 3, the chance that three independent runs all succeed, it is 51 percent. For customer-facing
+  agents, pass hat k is the honest number. Always ask which one a chart shows.

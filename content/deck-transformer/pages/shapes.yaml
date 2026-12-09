@@ -1,0 +1,35 @@
+id: shapes
+nav: Attention, with real tensor shapes
+kicker: 02 · ATTENTION, IN SHAPES
+heading: Attention, with real tensor shapes.
+blocks:
+- type: html
+  html: |-
+    <div class="row grow">
+    <div class="col" style="width:1120px">
+    <table class="t">
+    <tr><th style="width:30%">Step</th><th style="width:34%">Weight</th><th>Output shape</th></tr>
+    <tr><td>Input x</td><td>—</td><td class="mono">[B, T, 8192]</td></tr>
+    <tr><td>Queries Q = x·W_Q</td><td class="mono">8192 × 8192</td><td class="mono">[B, T, 64, 128]</td></tr>
+    <tr><td>Keys K = x·W_K</td><td class="mono">8192 × 1024</td><td class="mono">[B, T, 8, 128]</td></tr>
+    <tr><td>Values V = x·W_V</td><td class="mono">8192 × 1024</td><td class="mono">[B, T, 8, 128]</td></tr>
+    <tr><td>Scores Q·Kᵀ / √128</td><td>each KV head serves 8 query heads</td><td class="mono">[B, 64, T, T]</td></tr>
+    <tr><td>softmax(scores)·V</td><td>—</td><td class="mono">[B, 64, T, 128]</td></tr>
+    <tr><td>Concat · W_O</td><td class="mono">8192 × 8192</td><td class="mono">[B, T, 8192]</td></tr>
+    </table>
+    <p class="cap">Llama 3.1 70B, one layer. B = batch, T = tokens. 64 query heads × 128 dims = 8192; 8 KV heads × 128 = 1024.</p>
+    </div>
+    <div class="col grow">
+    <div class="gate">
+    <h3 class="ptitle">K and V are the cache</h3>
+    <p class="body">Per token per layer: 2 × 8 × 128 values. In BF16 that is 4 KiB, × 80 layers = 320 KiB per token.</p>
+    </div>
+    <div class="panel">
+    <h3 class="ptitle">Decode changes T</h3>
+    <p class="body">At decode, Q has T = 1 (the new token), but K and V span every cached token.</p>
+    </div>
+    </div>
+    </div>
+notes: 'Walk the table top to bottom. The asymmetry between the query projection (8192 wide) and the key and value
+  projections (1024 wide) is grouped-query attention: 64 query heads share 8 key-value heads, 8 query heads per
+  group. The T by T score matrix is the quadratic part; FlashAttention (later slide) avoids ever writing it to memory.'

@@ -1,0 +1,26 @@
+id: deck-eval
+title: Evaluating LLM systems, in depth
+kind: slide
+style: deck.css
+head: flat
+title_class: title
+footer: Evaluating LLM systems · Scoring
+pages:
+- cover
+- spec
+- taxonomy
+- benchmarks
+- golden
+- metrics
+- passk
+- judge
+- calibrate
+- stats
+- agents
+- rag
+- regression
+- online
+- observability
+- tooling
+- maturity
+- sources

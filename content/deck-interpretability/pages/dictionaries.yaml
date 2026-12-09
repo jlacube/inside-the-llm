@@ -1,0 +1,25 @@
+id: dictionaries
+nav: Dictionaries turn mixed activations into readable features
+kicker: 05 · SPARSE DICTIONARIES
+heading: Dictionaries turn mixed activations into readable features.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap:16px; align-items:center; margin-bottom:40px">
+    <p class="node">activation x</p><p class="arrow">→</p>
+    <p class="node">encoder</p><p class="arrow">→</p>
+    <p class="node-key">1M–34M features · few on</p><p class="arrow">→</p>
+    <p class="node">decoder</p><p class="arrow">→</p>
+    <p class="node">≈ x</p>
+    </div>
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card"><p class="tag tag-est">ESTABLISHED TOOL</p><h3>Sparse autoencoders</h3><p class="small">Rebuild one layer’s activations from a sparse code. Up to 34M features on Claude 3 Sonnet, like “Golden Gate Bridge”.</p><p class="cite">Bricken 2023 · Templeton 2024</p></div>
+    <div class="card"><p class="tag tag-emg">EMERGING</p><h3>Transcoders</h3><p class="small">Predict an MLP’s output from its input, so features replace the MLP. Cross-layer versions power attribution graphs.</p><p class="cite">Dunefsky 2024 · Ameisen 2025</p></div>
+    <div class="card"><p class="tag tag-emg">EMERGING</p><h3>Crosscoders</h3><p class="small">One dictionary across layers, or across two models: shows which features fine-tuning added or removed.</p><p class="cite">Lindsey et al. 2024</p></div>
+    </div>
+notes: 'All three are dictionary learning: find a large set of directions such that each activation is a sparse
+  combination of them. SAEs read a layer, transcoders read a computation (an MLP), crosscoders compare. The resulting
+  features are labelled by looking at the inputs that activate them, increasingly by automated interpretability
+  agents.'

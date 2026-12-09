@@ -1,0 +1,29 @@
+id: deepseek
+nav: 'DeepSeek-V3: MoE plus latent attention'
+kicker: 14 · REFERENCE MODEL 2 OF 3
+heading: 'DeepSeek-V3: MoE plus latent attention.'
+blocks:
+- type: html
+  html: |-
+    <div class="row grow" style="gap:48px">
+    <table class="t" style="width:1060px">
+    <tr><th style="width:40%">Setting</th><th>Value</th></tr>
+    <tr><td>Parameters</td><td class="mono">671B total · 37B active</td></tr>
+    <tr><td>Layers · width</td><td>61 (3 dense + 58 MoE) · 7168</td></tr>
+    <tr><td>Attention</td><td>MLA, 128 heads, latent 512 + RoPE key 64</td></tr>
+    <tr><td>Experts</td><td>256 routed + 1 shared, top-8, sigmoid</td></tr>
+    <tr><td>Routing</td><td>top 4 of 8 groups, scale 2.5</td></tr>
+    <tr><td>Position</td><td>RoPE θ = 10,000, YaRN ×40, to 128K</td></tr>
+    <tr><td>KV per token (BF16)</td><td class="mono">≈ 69 KiB</td></tr>
+    </table>
+    <div class="col grow">
+    <div class="gate">
+    <h3 class="ptitle">What to notice</h3>
+    <p class="body">Ten times the parameters of the dense baseline, half its per-token compute, and under a quarter of its KV cache per token.</p>
+    </div>
+    <p class="cap">Sources: DeepSeek-V3 technical report (arXiv 2412.19437) and its config.json. Also trained with a multi-token-prediction objective, reused as a drafter.</p>
+    </div>
+    </div>
+notes: 'Two independent savings stack here: MoE cuts compute per token, MLA cuts memory per cached token. Expert
+  FFNs are 2048 wide; the three dense layers use an 18,432-wide FFN. Balancing uses the bias method with a very
+  small sequence-wise loss.'

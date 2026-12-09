@@ -1,0 +1,17 @@
+id: planning
+nav: Models plan ahead, inside one pass
+kicker: 08 · PLANNING AND MULTI-STEP REASONING
+heading: Models plan ahead, inside one pass.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="gap:24px">
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>Rhymes chosen first</h3><p class="small">Picks “rabbit” before writing the line; injecting another word changed 70% of 25 endings.</p><p class="cite">Lindsey et al. 2025</p></div>
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>Hidden middle steps</h3><p class="small">Two-hop answers pass through an internal concept; swapping it flips 54–70% of answers.</p><p class="cite">Lindsey 2025 · Gurnee, Sofroniew et al. 2026</p></div>
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>Parallel arithmetic</h3><p class="small">36 + 59 runs a rough path and an exact last-digit path; asked how, it cites the school method.</p><p class="cite">Lindsey et al. 2025</p></div>
+    <div class="card-out" style="gap:12px"><p class="tag tag-con">CONTESTED</p><h3>Words ≠ computation</h3><p class="small">A written chain of thought can differ from the computation: a monitor, not an explanation.</p><p class="cite">Korbak et al. 2025 · arXiv 2611.31271</p></div>
+    </div>
+notes: 'All three positive results come from attribution graphs and interventions on Claude models, plus the July
+  2026 global-workspace paper for the concept swaps. The bottom-right card matters for practice: chain-of-thought
+  monitoring is valuable (Korbak et al., 2025, a cross-lab position paper) but fragile, and what a model writes
+  about its reasoning is not a reliable account of how it computed the answer, as the arithmetic case shows.'

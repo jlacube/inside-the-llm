@@ -1,0 +1,27 @@
+id: gr-cost
+nav: Indexing costs; updates are the work
+kicker: 07 · GRAPHRAG, COST AND UPDATES
+heading: Indexing costs; updates are the work.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="flex: 1">
+    <div class="card"><h3>Where the cost goes</h3>
+    <ul class="tx" style="padding-left: 28px; display: flex; flex-direction: column; gap: 10px">
+    <li>One or more LLM calls per chunk for extraction, often with a second “gleaning” pass to catch missed entities.</li>
+    <li>One LLM call per community report, at every level of the hierarchy.</li>
+    <li>Embeddings for chunks, entities and reports.</li>
+    <li>So indexing costs many times more than vector RAG; use a small model for extraction and test on a sample first.</li>
+    </ul></div>
+    <div class="card gate"><h3>Keeping it current</h3>
+    <ul class="tx" style="padding-left: 28px; display: flex; flex-direction: column; gap: 10px">
+    <li><span class="ink">Incremental indexing</span>: extract only new or changed documents, merge into the graph.</li>
+    <li><span class="ink">Entity resolution</span>: the same customer under three spellings must become one node, or the graph splinters.</li>
+    <li><span class="ink">Re-summarize locally</span>: refresh only the communities the change touched.</li>
+    <li><span class="ink">Defer summaries</span>: LazyGraphRAG-style designs skip upfront reports and summarize at query time, keeping indexing close to vector RAG.</li>
+    </ul></div>
+    </div>
+- type: html
+  html: <p class="cap">LightRAG and HippoRAG 2 were designed partly around cheaper updates; see the market slide.</p>
+notes: The cost conversation decides most GraphRAG projects. Pilot on 1–5% of the corpus, measure tokens per document,
+  then extrapolate. Plan the update path before the first full index.

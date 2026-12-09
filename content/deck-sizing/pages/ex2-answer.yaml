@@ -1,0 +1,19 @@
+id: ex2-answer
+nav: Fast alone, heavy in a crowd
+kicker: EXERCISE 2 · ANSWERS
+heading: Fast alone, heavy in a crowd.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card"><p class="step">A · FIT</p><p class="body">1,128 − 113 − 671 ≈ 344 GB for KV. One 32K sequence ≈ 2.3 GB. <span class="ink">≈ 149 sequences.</span></p></div>
+    <div class="card"><p class="step">B · BATCH 1</p><p class="body">37 GB ÷ 38.4 TB/s ≈ 0.96 ms. <span class="ink">≤ ~1,040 tok/s</span>, if all-to-all were free.</p></div>
+    <div class="card"><p class="step">C · BATCH 64</p><p class="body">87% of experts read: ≈ 568 + 17 GB weights + 147 GB KV ≈ 733 GB ÷ 38.4 TB/s ≈ 19 ms. <span class="ink">≈ 52 tok/s per user, ≈ 3.4K total.</span></p></div>
+    </div>
+- type: html
+  html: <div class="card gate" style="flex-direction:row;gap:24px;align-items:center"><p class="step" style="color:#34D399">TAKEAWAY</p><p
+    class="body">Active parameters set the speed of one stream. At real batch sizes an MoE streams nearly its full
+    weight every step, so serious MoE serving spreads experts across many more GPUs to add bandwidth.</p></div>
+notes: 'A: 32,768 tokens × 70,272 bytes ≈ 2.30 GB; 344 ÷ 2.30 ≈ 149. C: 1 − (31/32)^64 ≈ 0.869 of 654 GB ≈ 568 GB,
+  plus about 17 GB of non-expert weights, plus 64 × 2.30 GB of KV. All my arithmetic; real numbers will be lower
+  because of all-to-all time and kernel efficiency.'

@@ -1,0 +1,27 @@
+id: moe
+nav: An MoE reads almost all its weights
+kicker: 08 · MOE BATCH MATHS
+heading: An MoE reads almost all its weights.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:24px">
+    <p class="fsmall">experts touched per layer = 1 − (1 − k/N)^B</p>
+    <table>
+    <tr><th style="width:40%;text-align:right">Batch B</th><th style="width:60%;text-align:right">Share of experts read (k/N = 8/256)</th></tr>
+    <tr><td style="text-align:right">1</td><td style="text-align:right">3.1%</td></tr>
+    <tr><td style="text-align:right">8</td><td style="text-align:right">22.4%</td></tr>
+    <tr><td style="text-align:right">32</td><td style="text-align:right">63.8%</td></tr>
+    <tr><td style="text-align:right">64</td><td style="text-align:right">86.9%</td></tr>
+    <tr><td style="text-align:right">256</td><td style="text-align:right">≈ 100%</td></tr>
+    </table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+    <div class="card"><h3>Bytes follow total</h3><p class="body">Past a few dozen sequences, each step streams nearly every expert while each token still computes with only 8.</p></div>
+    <div class="card gate"><h3>Expert parallelism</h3><p class="body">Each expert sees B × k/N tokens. Reaching the H200 ridge needs ~206 per expert, a global batch near 6,600: experts spread over many GPUs, two all-to-alls per layer.</p></div>
+    </div>
+    </div>
+notes: Formula assumes tokens pick experts independently and uniformly, which load balancing aims for. With FP8
+  weights, an expert's intensity is about 2 FLOP per byte per token routed to it; the ridge at 412 needs about 206
+  tokens per expert; with 1 in 32 routing that means about 6,600 tokens per step globally. All my arithmetic.

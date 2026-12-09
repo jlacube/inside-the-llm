@@ -1,0 +1,26 @@
+id: deck-sizing
+title: Sizing and performance engineering
+kind: slide
+style: deck.css
+head: wrap
+title_class: ''
+footer: LLM inference internals · Sizing
+pages:
+- cover
+- models
+- f-memory
+- f-flops
+- f-prefill
+- f-decode
+- roofline
+- batching
+- moe
+- sizing
+- cost
+- ex1
+- ex1-answer
+- ex2
+- ex2-answer
+- ex3
+- ex3-answer
+- sources

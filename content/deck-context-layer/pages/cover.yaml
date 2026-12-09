@@ -1,0 +1,27 @@
+id: cover
+nav: The enterprise context layer
+layout: raw
+heading: The enterprise context layer.
+foot: LLM inference internals · companion deck
+blocks:
+- type: html
+  html: |-
+    <div class="head">
+    <p class="kicker">ENTERPRISE CONTEXT LAYER · DEEP DIVE</p>
+    <h1 style="font-family: var(--display); font-size: 124px; font-weight: 700; line-height: 1.02; letter-spacing: -3px; color: var(--ink); max-width: 1500px">The enterprise context layer.</h1>
+    <p style="font-size: 44px; line-height: 1.35; color: var(--ink-soft); max-width: 1300px">GraphRAG, hybrid RAG and ontologies: how agents find the right facts and act on governed business meaning.</p>
+    </div>
+- type: html
+  html: |-
+    <div class="row" style="gap: 16px">
+    <p class="mono" style="font-size: 26px; padding: 12px 20px; border: 3px solid var(--accent); border-radius: 12px; color: var(--accent)">vector</p>
+    <p class="arrow">→</p>
+    <p class="mono" style="font-size: 26px; padding: 12px 20px; border: 3px solid var(--accent); border-radius: 12px; color: var(--accent)">hybrid</p>
+    <p class="arrow">→</p>
+    <p class="mono" style="font-size: 26px; padding: 12px 20px; border: 3px solid var(--accent); border-radius: 12px; color: var(--accent)">graph</p>
+    <p class="arrow">→</p>
+    <p class="mono" style="font-size: 26px; padding: 12px 20px; border: 3px solid var(--accent); border-radius: 12px; color: var(--accent)">ontology</p>
+    </div>
+notes: 'This deck expands board 15 of the LLM inference internals canvas. The arc: why plain vector retrieval is
+  not enough, how hybrid and graph retrieval work and what they cost, what an ontology adds for agents, then how
+  to measure it, what the market offers and how to choose.'

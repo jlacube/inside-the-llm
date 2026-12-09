@@ -1,0 +1,24 @@
+id: spec
+nav: Evals are the executable spec of an AI system
+kicker: 01 · WHY EVALS
+heading: Evals are the executable spec of an AI system.
+foot: Evaluating LLM systems · Why evals
+blocks:
+- type: html
+  html: '<p class="lead" style="margin-bottom: 48px; max-width: 1500px">A prompt, a model or a quantization level
+    is never “done”. What stays stable is the list of behaviours you require, each one checked by a case you can
+    run.</p>'
+- type: html
+  html: |-
+    <div class="flow">
+    <div class="card"><p class="num">01</p><h3>Requirement</h3><p class="text">“Refunds over €500 are escalated to a human.”</p></div>
+    <p class="arrow">→</p>
+    <div class="card"><p class="num">02</p><h3>Eval cases</h3><p class="text">Real and synthetic tickets around the €500 line.</p></div>
+    <p class="arrow">→</p>
+    <div class="card"><p class="num">03</p><h3>Threshold</h3><p class="text">≥ 99% escalated, 0 auto-refunds above the line.</p></div>
+    <p class="arrow">→</p>
+    <div class="card gate"><p class="num">04</p><h3>Release gate</h3><p class="text">Every change runs the suite; a miss blocks the release.</p></div>
+    </div>
+notes: 'The point of this slide: you cannot unit-test a probabilistic system line by line, but you can test its
+  behaviour. The eval suite is where requirements live. Any change, a model upgrade, a prompt tweak, a new quantization,
+  a new inference engine, is just another candidate that has to pass the same suite.'

@@ -1,0 +1,21 @@
+id: ex1
+nav: Llama 3.1 70B on a single B200
+kicker: EXERCISE 1 · DENSE MODEL, ONE GPU
+heading: Llama 3.1 70B on a single B200.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2">
+    <div class="card">
+    <h3>Given</h3>
+    <p class="body">FP8 weights: 70 GB · BF16 KV: 320 KiB per token<br/>B200: 180 GB HBM · 8 TB/s · 4,500 TFLOP/s FP8<br/>Keep 15% of memory as headroom · MFU 50%<br/>Every sequence holds 8K tokens of context</p>
+    </div>
+    <div class="card gate">
+    <h3>Find</h3>
+    <p class="body">A. How many sequences fit at once?<br/>B. The batch-1 decode ceiling.<br/>C. TPOT and total tokens/s at full concurrency.<br/>D. Compute time to prefill one 8K-token prompt.</p>
+    </div>
+    </div>
+- type: html
+  html: <p class="body">Use only formulas 1–4 and the batching formula. Answers on the next slide.</p>
+notes: 'Give the group five minutes. The trap is in A: people forget the KV cache per sequence grows with context,
+  and that headroom comes off the top.'

@@ -1,0 +1,26 @@
+id: vector
+nav: Vector RAG finds similar text
+kicker: 02 · VECTOR RAG
+heading: Vector RAG finds similar text.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="align-items: stretch; gap: 16px">
+    <div class="step"><p class="lbl">Chunk</p><p class="tx">Split documents into passages of a few hundred tokens.</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p class="lbl">Embed</p><p class="tx">Each chunk becomes a vector from an embedding model.</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p class="lbl">Index</p><p class="tx">Vectors go into an approximate nearest-neighbour index (HNSW, IVF).</p></div>
+    <p class="arrow">→</p>
+    <div class="step"><p class="lbl">Retrieve</p><p class="tx">Embed the question; take the top-k closest chunks.</p></div>
+    <p class="arrow">→</p>
+    <div class="step" style="border: 3px solid var(--accent); background: var(--ground)"><p class="lbl acc">Generate</p><p class="tx">The chunks are pasted into the prompt as context.</p></div>
+    </div>
+- type: html
+  html: |-
+    <div class="grid2" style="flex: 1">
+    <div class="card"><h3>What it is good at</h3><p class="tx">Fast, cheap to build, easy to update one document at a time. Strong when the answer sits inside one passage that is worded like the question.</p></div>
+    <div class="card"><h3>What it assumes</h3><p class="tx">That meaning lives in surface similarity, that one chunk holds the answer, and that the k nearest chunks are the k most useful. Each assumption breaks somewhere (next slide).</p></div>
+    </div>
+notes: 'The baseline everyone has built. Every retrieved chunk is prefill: it costs tokens and time on every call,
+  so retrieval precision is also an inference-cost lever.'

@@ -1,0 +1,17 @@
+id: map
+nav: Meaning lives in six places
+kicker: 01 · THE MAP
+heading: Meaning lives in six places.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card"><p class="cite">SLIDES 3–5</p><h3>Vectors</h3><p class="small">Concepts as directions, packed in superposition.</p></div>
+    <div class="card"><p class="cite">SLIDES 6–7</p><h3>Features</h3><p class="small">Sparse dictionaries split mixed neurons apart.</p></div>
+    <div class="card"><p class="cite">SLIDES 8–9</p><h3>Circuits</h3><p class="small">Features wired into lookups, plans and arithmetic.</p></div>
+    <div class="card"><p class="cite">SLIDE 10</p><h3>Weights as memory</h3><p class="small">Facts stored in MLP layers: editable, brittle.</p></div>
+    <div class="card"><p class="cite">SLIDES 11–12</p><h3>Geometry</h3><p class="small">Curves and hierarchies, partly shared across models.</p></div>
+    <div class="card-key"><p class="cite">SLIDES 13–14</p><h3>Self-report and weights</h3><p class="small">Models reporting their own states; tools reading weights.</p></div>
+    </div>
+notes: 'Walk the six boxes left to right, top to bottom. The last box is highlighted because it is where most of
+  the 2026 movement is: introspection results, the global-workspace paper, and weight-space methods.'

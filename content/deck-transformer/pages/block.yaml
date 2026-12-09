@@ -1,0 +1,37 @@
+id: block
+nav: One block, stacked L times
+kicker: 01 · THE BLOCK
+heading: One block, stacked L times.
+blocks:
+- type: html
+  html: |-
+    <div class="row grow">
+    <div class="flow" style="width:980px">
+    <div class="step o rise" style="--i:0"><p class="n">in</p><p class="t">Residual stream</p><p class="d">One vector per token, d_model wide</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:1"><p class="n">1</p><p class="t">RMSNorm</p><p class="d">Rescale the branch input</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:2"><p class="n">2</p><p class="t">Attention</p><p class="d">Mixes information across tokens</p></div>
+    <div class="stem"></div>
+    <div class="step g rise" style="--i:3"><p class="n">⊕</p><p class="t">Add back</p><p class="d">h = x + Attn(Norm(x))</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:4"><p class="n">3</p><p class="t">RMSNorm</p><p class="d">Rescale again</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:5"><p class="n">4</p><p class="t">FFN or MoE</p><p class="d">Transforms each token on its own</p></div>
+    <div class="stem"></div>
+    <div class="step g rise" style="--i:6"><p class="n">⊕</p><p class="t">Add back</p><p class="d">out = h + FFN(Norm(h))</p></div>
+    </div>
+    <div class="col grow">
+    <div class="panel">
+    <h3 class="ptitle">The residual stream is the spine</h3>
+    <p class="body">Sublayers never replace the token’s vector; they add to it. That keeps gradients healthy over 50–80 layers and lets each layer write a small update.</p>
+    </div>
+    <div class="panel">
+    <h3 class="ptitle">Norms differ by model</h3>
+    <p class="body">Llama 3.1 and DeepSeek-V3: RMSNorm before each sublayer. Beam: SandwichNorm around each sublayer, plus QK-norm inside attention.</p>
+    </div>
+    </div>
+    </div>
+notes: Pre-norm means the normalization sits before attention and before the feed-forward layer, on the branch,
+  so the residual path itself is never normalized. Sandwich norm adds a second norm after the sublayer’s output.
+  QK-norm normalizes queries and keys before the dot product, which keeps attention logits from blowing up.

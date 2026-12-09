@@ -1,0 +1,25 @@
+id: facts
+nav: Facts sit in MLP weights, and editing them is brittle
+kicker: 09 · WHERE FACTS LIVE
+heading: Facts sit in MLP weights, and editing them is brittle.
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap:16px; align-items:center; margin-bottom:40px">
+    <p class="node">“Eiffel Tower”</p><p class="arrow">→</p>
+    <p class="node-key">middle MLPs: key → value</p><p class="arrow">→</p>
+    <p class="node">“located in Paris”</p><p class="arrow">→</p>
+    <p class="node">attention → answer</p>
+    </div>
+- type: html
+  html: |-
+    <div class="grid3">
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>Key–value memory</h3><p class="small">MLP rows act as keys that match input patterns; their values push attributes into the stream.</p><p class="cite">Geva et al. 2021</p></div>
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>Locate and edit</h3><p class="small">ROME rewrites one fact with a rank-one weight update; MEMIT edits thousands at once.</p><p class="cite">Meng et al. 2022, 2023</p></div>
+    <div class="card-out"><p class="tag tag-con">LIMITS</p><h3>Edits don’t ripple</h3><p class="small">Related facts stay stale: editors score ~38–66% on consistency, and plain in-context editing beats them.</p><p class="cite">Cohen et al. 2023</p></div>
+    </div>
+notes: 'The picture since 2021: early layers recognise the subject, middle MLP layers retrieve attributes stored
+  as key-value associations, attention moves the result to where it is needed. ROME and MEMIT exploit this to edit
+  facts, but RippleEdits showed edits rarely propagate to logically related facts, and mass editing causes gradual
+  then catastrophic forgetting (Gupta et al., 2024). In at least 68% of failures, editing produced wrong changes
+  rather than no change.'

@@ -1,0 +1,25 @@
+id: deck-serving
+title: Inside a serving engine
+kind: slide
+style: deck.css
+head: wrap
+title_class: title
+footer: LLM inference internals · Serving engines
+pages:
+- cover
+- anatomy
+- step
+- batching
+- chunked
+- paged
+- prefix
+- preempt
+- disagg
+- parallel
+- graphs
+- quant
+- structured
+- spec
+- knobs
+- engines
+- sources

@@ -1,0 +1,27 @@
+id: sources
+nav: Sources and further reading
+kicker: 15 · SOURCES
+heading: Sources and further reading.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="flex: 1">
+    <div class="card">
+    <ul class="cap" style="padding-left: 28px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-soft)">
+    <li>Edge et al., “From Local to Global: A GraphRAG Approach to Query-Focused Summarization”, Microsoft Research, arXiv 2404.16130.</li>
+    <li>Microsoft Research blog, “Introducing DRIFT Search”, 2024.</li>
+    <li>Guo et al., “LightRAG: Simple and Fast Retrieval-Augmented Generation”, arXiv 2410.05779.</li>
+    <li>Gutiérrez et al., “From RAG to Memory: Non-Parametric Continual Learning for LLMs” (HippoRAG 2), arXiv 2502.14802.</li>
+    <li>Cormack, Clarke, Büttcher, “Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods”, SIGIR 2009.</li>
+    </ul></div>
+    <div class="card">
+    <ul class="cap" style="padding-left: 28px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-soft)">
+    <li>Microsoft Learn, “What is Fabric IQ (preview)?” and “Ontology overview”, 2026.</li>
+    <li>Gartner, “Microsoft’s Fabric IQ Updates Make Ontologies Operational”, FabCon Barcelona first take, 2026.</li>
+    <li>Unite.AI and Penn GRASP Lab news, “Graphon AI emerges from stealth with $8.3M”, May 2026.</li>
+    <li>Neo4j, “The Neo4j Ontology Graph Specification: a pragmatic, open, AI-first approach”, 2026.</li>
+    <li>W3C recommendations: RDF 1.1, OWL 2, SHACL, SPARQL 1.1; ISO/IEC 39075 (GQL), 2024.</li>
+    </ul></div>
+    </div>
+notes: Product facts were checked against vendor documentation and press in December 2026; preview status may have
+  changed since.

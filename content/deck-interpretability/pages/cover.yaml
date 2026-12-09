@@ -1,0 +1,26 @@
+id: cover
+nav: How meaning is stored inside an LLM
+layout: raw
+heading: How meaning is stored inside an LLM.
+foot: LLM inference internals · deep dive from board 10
+blocks:
+- type: html
+  html: <p class="kicker cover-anim">DEEP DIVE · INTERPRETABILITY · STATE OF THE ART, LATE 2026</p>
+- type: html
+  html: <h1 class="cover-title cover-anim d1">How meaning is stored inside an LLM.</h1>
+- type: html
+  html: '<p class="lead-xl cover-anim d2">Directions, features, circuits, geometry and weights: what the field has
+    established, what is still contested, and what engineers can already use.</p>'
+- type: html
+  html: <div class="spacer"></div>
+- type: html
+  html: |-
+    <div class="row cover-anim d3" style="gap:20px; align-items:center">
+    <p class="tag tag-est">ESTABLISHED</p>
+    <p class="tag tag-emg">EMERGING</p>
+    <p class="tag tag-con">CONTESTED</p>
+    <p class="cite" style="margin-left:16px">Every claim in this deck carries one of these three labels.</p>
+    </div>
+notes: 'This deck expands board 10 of the canvas. The three tags are the reading key: established means replicated
+  across labs and models; emerging means strong evidence from one or two groups, usually recent; contested means
+  published but disputed or only partly reproduced. Sources are cited on each slide and listed on the last one.'

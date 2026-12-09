@@ -20,6 +20,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sitegen import OUT, BuildError, content_hash, render_all  # noqa: E402
 
 SLIDE_W, SLIDE_H = 1920, 1080
+# How far the lowest piece of slide content reaches past the top of the footer (0 if clear).
+FOOT_CLASH = """(() => {
+  const foot = document.querySelector('main .foot, main .footer, main > footer');
+  if (!foot) return 0;
+  const top = foot.getBoundingClientRect().top;
+  let low = 0;
+  for (const el of document.querySelectorAll('main *')) {
+    if (foot.contains(el) || el.closest('.foot, .footer, footer')) continue;
+    if (!el.children.length || ['P', 'H1', 'H2', 'H3', 'TABLE', 'LI', 'svg'].includes(el.tagName)) {
+      const r = el.getBoundingClientRect();
+      if (r.height > 0) low = Math.max(low, r.bottom);
+    }
+  }
+  return Math.max(0, Math.round(low - top));
+})()"""
 BOARD_W = 1600
 
 
@@ -52,6 +67,9 @@ def export(only: str | None, formats: set[str]) -> dict:
                     over = page.evaluate("(() => { const m = document.querySelector('main'); return m.scrollHeight - m.clientHeight; })()")
                     if over > 1:
                         problems.append(f"{c.id}/{p['id']}: content overflows the slide by {over}px")
+                    clash = page.evaluate(FOOT_CLASH)
+                    if clash > 1:
+                        problems.append(f"{c.id}/{p['id']}: content runs {clash}px into the footer")
                     h = SLIDE_H
                 else:
                     h = page.evaluate("Math.ceil(document.querySelector('main').getBoundingClientRect().height)")

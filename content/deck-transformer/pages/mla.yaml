@@ -1,0 +1,36 @@
+id: mla
+nav: 'MLA: cache a latent, rebuild K and V'
+kicker: 05 · MULTI-HEAD LATENT ATTENTION
+heading: 'MLA: cache a latent, rebuild K and V.'
+blocks:
+- type: html
+  html: |-
+    <div class="row grow">
+    <div class="flow" style="width:940px">
+    <div class="step o rise" style="--i:0"><p class="n">in</p><p class="t">Hidden state</p><p class="d">7168 dims per token</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:1"><p class="n">↓</p><p class="t">Down-project</p><p class="d">W_DKV: 7168 → 512</p></div>
+    <div class="stem"></div>
+    <div class="step g rise" style="--i:2"><p class="n">C</p><p class="t">Latent c_KV</p><p class="d">512 values, cached</p></div>
+    <div class="stem"></div>
+    <div class="step g rise" style="--i:3"><p class="n">C</p><p class="t">RoPE key k_R</p><p class="d">64 values, cached, shared</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:4"><p class="n">↑</p><p class="t">Up-project</p><p class="d">128 heads × 128, for K and V</p></div>
+    <div class="stem"></div>
+    <div class="step rise" style="--i:5"><p class="n">=</p><p class="t">Attention</p><p class="d">as usual, 128 heads</p></div>
+    </div>
+    <div class="col grow">
+    <div class="panel">
+    <h3 class="ptitle">The trick at inference</h3>
+    <p class="body">The up-projections fold into W_Q and W_O, so per-head K and V are never written out.</p>
+    </div>
+    <div class="panel">
+    <h3 class="ptitle">Why a separate RoPE key</h3>
+    <p class="body">RoPE depends on position, so it can’t fold into a fixed matrix: a small extra key carries it.</p>
+    </div>
+    <p class="cap">DeepSeek-V3 config: kv_lora_rank 512, qk_rope_head_dim 64, 128 heads, queries also low-rank (1536).</p>
+    </div>
+    </div>
+notes: 'MLA trades a little extra compute for a much smaller cache, which is the right trade for decode, where the
+  GPU waits on memory, not arithmetic. Cached per token per layer: 512 + 64 = 576 values, 1,152 bytes in BF16. The
+  C marks the two things that are actually stored.'

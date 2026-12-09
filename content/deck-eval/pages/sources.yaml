@@ -1,0 +1,23 @@
+id: sources
+nav: Sources
+kicker: 17 · SOURCES
+heading: Sources.
+foot: Evaluating LLM systems · Sources
+blocks:
+- type: html
+  html: |-
+    <ul class="list" style="font-size: 24px">
+    <li>Chen et al., “Evaluating Large Language Models Trained on Code” (pass@k estimator), 2021 · <a href="https://arxiv.org/abs/2107.03374">arxiv.org/abs/2107.03374</a></li>
+    <li>Yao et al., “τ-bench” (pass^k for agents), Sierra, 2024 · <a href="https://arxiv.org/abs/2406.12045">arxiv.org/abs/2406.12045</a></li>
+    <li>Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena”, 2023 · <a href="https://arxiv.org/abs/2306.05685">arxiv.org/abs/2306.05685</a></li>
+    <li>Landis &amp; Koch, “The Measurement of Observer Agreement for Categorical Data”, Biometrics, 1977</li>
+    <li>OpenAI moves beyond SWE-bench Verified, Tessl, February 2026 · <a href="https://tessl.io/blog/openai-moves-beyond-swe-bench-verified-as-coding-benchmarks-saturate/">tessl.io</a></li>
+    <li>SWE-bench Pro, Scale AI, 2025 · <a href="https://arxiv.org/abs/2509.16941">arxiv.org/abs/2509.16941</a></li>
+    <li>Terminal-Bench, ICLR 2026 · <a href="https://arxiv.org/abs/2601.11868">arxiv.org/abs/2601.11868</a></li>
+    <li>OpenTelemetry GenAI semantic conventions · <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">opentelemetry.io</a>; 2026 status summary on dev.to</li>
+    <li>Best LLM evaluation tools (incl. 2026 ownership changes), Pydantic · <a href="https://pydantic.dev/articles/best-llm-evaluation-tools">pydantic.dev</a></li>
+    <li>AI benchmark saturation in 2026 (secondary overview) · <a href="https://www.buildmvpfast.com/blog/ai-benchmark-saturation-2026">buildmvpfast.com</a></li>
+    </ul>
+notes: Numbers on the pass^k and statistics slides are computed from the formulas shown, not taken from a source.
+  The benchmark-landscape claims on the public benchmarks slide combine the Tessl report on SWE-bench Verified with
+  a secondary 2026 overview; check primary announcements before quoting specific scores.

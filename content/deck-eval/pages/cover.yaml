@@ -1,0 +1,28 @@
+id: cover
+nav: Evaluating LLM systems, in depth
+layout: raw
+heading: Evaluating LLM systems, in depth.
+section_class: cover
+foot: Expands board 12 of the field guide
+blocks:
+- type: html
+  html: |-
+    <div>
+    <p class="kicker">LLM INFERENCE INTERNALS · DEEP DIVE 06</p>
+    <h1 class="cover-title">Evaluating LLM systems, in depth.</h1>
+    <p class="lead" style="max-width: 1300px">From benchmarks to production traces: how to know a model, a prompt or an inference change made things better, and how sure you can be.</p>
+    </div>
+- type: html
+  html: |-
+    <div class="chips">
+    <p class="chip">spec</p>
+    <p class="chip dim">golden set</p>
+    <p class="chip dim">metrics</p>
+    <p class="chip dim">judges</p>
+    <p class="chip dim">statistics</p>
+    <p class="chip dim">agents · RAG</p>
+    <p class="chip dim">online</p>
+    </div>
+notes: 'This deck expands board 12 of the LLM inference internals canvas. It is built for engineers who already
+  ship LLM features and need a rigorous way to decide whether a change is an improvement. Thread through the whole
+  deck: an eval suite is the executable specification of the system.'

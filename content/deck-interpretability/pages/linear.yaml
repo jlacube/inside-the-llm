@@ -1,0 +1,20 @@
+id: linear
+nav: Many concepts are directions you can read and push
+kicker: 03 · THE LINEAR REPRESENTATION HYPOTHESIS
+heading: Many concepts are directions you can read and push.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr)">
+    <div class="card"><p class="tag tag-est">ESTABLISHED</p><h3>What works</h3>
+    <ul class="small" style="margin:0; padding-left:28px">
+    <li>A linear probe on activations detects truth, sentiment, harmful intent.</li>
+    <li>Refusal is mediated by one direction: remove it and the model stops refusing.</li>
+    <li>Adding a direction steers behaviour: honesty, sycophancy, personas.</li>
+    </ul>
+    <p class="cite">Park et al. 2024 · Arditi et al. 2024 · Turner et al. 2024 · Chen et al. 2025</p></div>
+    <div class="card-out"><p class="tag tag-con">CONTESTED</p><h3>Not a law</h3><p class="small">Some concepts are not one direction: days of the week sit on a circle, counts on curved manifolds (slide 11). Treat linearity as a strong default, not a guarantee.</p><p class="cite">Engels et al. 2024 · Gurnee et al. 2026</p></div>
+    </div>
+notes: 'The hypothesis: high-level concepts correspond to directions in the residual stream, and their strength
+  to the projection onto that direction. It is why cheap tools such as probes and steering vectors work so well.
+  The 2026 survey by Barez et al. describes it as a useful approximation rather than a universal law.'

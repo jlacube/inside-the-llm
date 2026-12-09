@@ -1,0 +1,32 @@
+id: cost
+nav: Owning and renting differ by about four times
+kicker: 10 · COST PER MILLION TOKENS
+heading: Owning and renting differ by about four times.
+blocks:
+- type: html
+  html: <p class="fsmall">$ per 1M tokens = $ per GPU-hour × GPUs ÷ (tokens/s × 3,600) × 1,000,000</p>
+- type: html
+  html: |-
+    <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:16px">
+    <p class="cap">Price per GPU-hour</p>
+    <table>
+    <tr><th style="width:28%">GPU</th><th style="width:36%;text-align:right">Owned, hyperscale TCO</th><th style="width:36%;text-align:right">Rented, on demand</th></tr>
+    <tr><td>H100</td><td style="text-align:right">$1.17</td><td style="text-align:right">$4.59</td></tr>
+    <tr><td>H200</td><td style="text-align:right">$1.22</td><td style="text-align:right">not listed</td></tr>
+    <tr><td>B200</td><td style="text-align:right">$1.73</td><td style="text-align:right">$7.69</td></tr>
+    <tr><td>B300</td><td style="text-align:right">$2.26</td><td style="text-align:right">not listed</td></tr>
+    </table>
+    </div>
+    <div class="card gate">
+    <h3>Llama 3.1 70B on 8×H100</h3>
+    <p class="body">Batch 256, 4K contexts: ≈ 16.6K tok/s ideal.</p>
+    <p class="body"><span class="ink">Owned</span> ≈ <span class="acc">$0.16</span> per 1M · <span class="ink">retail TCO</span> ($2.00) ≈ $0.27 · <span class="ink">rented</span> ≈ $0.61</p>
+    <p class="cap">Ideal throughput. Divide by the share you really achieve: at 40% every price is 2.5× higher.</p>
+    </div>
+    </div>
+notes: 'Owned rates: SemiAnalysis AI Cloud TCO model as shown on InferenceX chip pages, "owning at large hyperscaler
+  volume" (server capex, power, colocation, cost of capital); H100 retail tier $2.00. Rented: Lambda on-demand list
+  prices for HGX H100 and B200. Throughput is my arithmetic from the batching formula on 8×H100 (26.8 TB/s): (70
+  + 256 × 1.34 GB) ÷ 26.8 TB/s ≈ 15.4 ms per step. Illustrative only: real utilization, idle time and egress change
+  the result.'

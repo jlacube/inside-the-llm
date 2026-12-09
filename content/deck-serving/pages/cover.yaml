@@ -1,0 +1,24 @@
+id: cover
+nav: Inside a serving engine
+layout: raw
+heading: Inside a serving engine.
+blocks:
+- type: html
+  html: |-
+    <div class="head" style="gap: 56px;">
+    <p class="kicker">LLM INFERENCE INTERNALS · DEEP DIVE 05</p>
+    <h1 class="cover-title">Inside a serving engine.</h1>
+    <p class="lead">The scheduler, the KV-cache manager and the kernels that turn one GPU and a queue of requests into thousands of tokens per second.</p>
+    </div>
+- type: html
+  html: |-
+    <div class="row" style="gap: 20px; flex-wrap: wrap;">
+    <p class="chip fadein" style="--i: 0;">API server</p>
+    <p class="chip gate fadein" style="--i: 1;">Scheduler</p>
+    <p class="chip fadein" style="--i: 2;">KV-cache manager</p>
+    <p class="chip fadein" style="--i: 3;">Model runner</p>
+    <p class="chip fadein" style="--i: 4;">Sampler</p>
+    </div>
+notes: This deck expands board 5 of the field guide. It follows one request through a modern engine (vLLM, SGLang,
+  TensorRT-LLM, llama.cpp share the same skeleton), then covers the features layered on the decode loop and how
+  to tune it.

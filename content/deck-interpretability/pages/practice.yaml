@@ -1,0 +1,24 @@
+id: practice
+nav: What engineers can use today
+kicker: 14 · IN PRACTICE
+heading: What engineers can use today.
+blocks:
+- type: html
+  html: |-
+    <table class="tbl" style="font-size:24px">
+    <tr><th style="width:22%">Use</th><th style="width:24%">Method</th><th style="width:40%">Evidence</th><th style="width:14%">Status</th></tr>
+    <tr><td>Catch harmful intent</td><td>Linear probes</td><td>Beat SAEs out of distribution (GDM, 2025)</td><td>Established</td></tr>
+    <tr><td>Spot backdoors</td><td>Probes on the trigger</td><td>Trigger detected at &gt;99% AUROC; not removed</td><td>Emerging</td></tr>
+    <tr><td>Hold the persona</td><td>Persona vectors · axis</td><td>Axis capping: ~50% fewer harmful jailbreak replies</td><td>Emerging</td></tr>
+    <tr><td>Watch the reasoning</td><td>Chain-of-thought monitors</td><td>Caught reward hacking; may fade under RL</td><td>Emerging</td></tr>
+    <tr><td>Debug a failure</td><td>Attribution graphs, weight edits</td><td>Loops and hallucinations located case by case</td><td>Early</td></tr>
+    </table>
+- type: html
+  html: '<p class="cite" style="margin-top:24px">Counterpoint: activation-reading tools gave agents no uplift over
+    transcript-only baselines in one 2026 test (Karvonen et al., 2026).</p>'
+notes: 'The pattern in practice: simple tools (probes, steering and persona vectors) are already deployable; heavy
+  tools (attribution graphs, weight edits) are for investigations, one case at a time. Sources: DeepMind mechanistic
+  interpretability progress update (March 2025); MacDiarmid et al. 2024 on sleeper-agent probes; Chen et al. 2025
+  persona vectors; Anthropic Assistant Axis (January 2026); Korbak et al. 2025 and OpenAI on chain-of-thought monitoring;
+  Lindsey et al. 2025 and Takehi et al. 2026 for debugging. The Karvonen result is a reminder to always compare
+  against a strong non-interpretability baseline.'

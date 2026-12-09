@@ -1,0 +1,17 @@
+id: gr-query
+nav: Three ways to ask the graph
+kicker: 06 · GRAPHRAG, QUERYING
+heading: Three ways to ask the graph.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3" style="flex: 1">
+    <div class="card"><p class="num">LOCAL SEARCH</p><h3>About a thing</h3><p class="tx">Find the entities the question names, then pull their neighbourhood: related entities, relations, claims, source chunks and their community reports.</p><p class="cap">“What do we know about supplier X?”</p></div>
+    <div class="card"><p class="num">GLOBAL SEARCH</p><h3>About everything</h3><p class="tx">Map-reduce over community reports at one level: each report yields partial answers with scores; the best are reduced into one answer.</p><p class="cap">“What are the recurring root causes?”</p></div>
+    <div class="card gate"><p class="num">DRIFT SEARCH</p><h3>Both, adaptively</h3><p class="tx">Start from the community reports most relevant to the question, draft an answer and follow-up questions, then refine each with local search.</p><p class="cap">Broad questions that still need detail.</p></div>
+    </div>
+- type: html
+  html: '<p class="body">Global search is the expensive one: it reads many reports per question. DRIFT spends less
+    by going wide first, then deep only where it matters.</p>'
+notes: DRIFT (Dynamic Reasoning and Inference with Flexible Traversal) was introduced by Microsoft Research in late
+  2024. Its point is cost and comprehensiveness between local and global.

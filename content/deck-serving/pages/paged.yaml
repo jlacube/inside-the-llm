@@ -1,0 +1,25 @@
+id: paged
+nav: 'PagedAttention: KV cache in blocks'
+kicker: 06 · PAGEDATTENTION
+heading: 'PagedAttention: KV cache in blocks.'
+blocks:
+- type: html
+  html: |-
+    <div class="row" style="gap: 24px;">
+    <div class="panel fadein" style="--i: 0; flex: 3; gap: 20px;">
+    <p class="num">REQUEST A · LOGICAL BLOCKS (16 TOKENS EACH)</p>
+    <div class="row" style="gap: 10px;"><p class="chip">L0</p><p class="chip">L1</p><p class="chip">L2</p><p class="chip">L3</p></div>
+    <p class="num">BLOCK TABLE</p>
+    <div class="row" style="gap: 10px;"><p class="chip">L0 → P7</p><p class="chip">L1 → P2</p><p class="chip">L2 → P11</p><p class="chip">L3 → P5</p></div>
+    <p class="num">GPU BLOCK POOL</p>
+    <div class="row" style="gap: 8px; flex-wrap: wrap;"><p class="chip">P0</p><p class="chip">P1</p><p class="chip gate">P2</p><p class="chip">P3</p><p class="chip">P4</p><p class="chip gate">P5</p><p class="chip">P6</p><p class="chip gate">P7</p><p class="chip">P8</p><p class="chip">P9</p><p class="chip">P10</p><p class="chip gate">P11</p></div>
+    <p>Contiguous for the model, scattered in memory, like OS virtual memory pages.</p>
+    </div>
+    <div class="col" style="flex: 2; gap: 24px;">
+    <div class="panel fadein" style="--i: 1;"><h3>Size of a block</h3><p class="mono acc">2 × block_size × kv_heads × head_dim × bytes</p><p>Per layer. Llama-3-70B-class, BF16: 2 × 16 × 8 × 128 × 2 B = 64 KiB, × 80 layers = 5 MiB per block.</p></div>
+    <div class="panel fadein" style="--i: 2;"><h3>What it buys</h3><p>Waste under one block per request. Blocks shared by reference count: prefixes, parallel samples. Free blocks go back to one pool.</p></div>
+    </div>
+    </div>
+notes: Before PagedAttention (vLLM, 2023) engines reserved a contiguous KV region per request sized for the maximum
+  length, wasting most of it. vLLM's default block size is 16 tokens; at startup it profiles memory, then carves
+  everything left after weights and activations into blocks held in a free-block queue.

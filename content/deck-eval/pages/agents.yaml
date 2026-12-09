@@ -1,0 +1,34 @@
+id: agents
+nav: 'Agents: grade the outcome, inspect the path'
+kicker: 10 · AGENTS
+heading: 'Agents: grade the outcome, inspect the path.'
+foot: Evaluating LLM systems · Agents, RAG, inference
+blocks:
+- type: html
+  html: |-
+    <div class="grid3" style="margin-bottom: 36px">
+    <div class="card gate">
+    <h3>Outcome</h3>
+    <p class="text">Check the end state in a sandbox: tests pass, the record changed, the ticket closed. This is the score.</p>
+    <p class="note">Report pass^k across repeated runs.</p>
+    </div>
+    <div class="card">
+    <h3>Trajectory</h3>
+    <p class="text">Right tool, valid arguments, sensible order, no unsafe or wasted calls.</p>
+    <p class="note">For debugging and guardrails, not the only score: many paths are valid.</p>
+    </div>
+    <div class="card">
+    <h3>Efficiency</h3>
+    <p class="text">Turns, tokens, wall time and cost per resolved task; hand-offs to a human.</p>
+    <p class="note">Two agents with equal success can differ 5× in cost.</p>
+    </div>
+    </div>
+- type: html
+  html: |-
+    <div class="card dash">
+    <p class="text"><b class="ink">Environment-based evals:</b> reset a sandbox per run, let the agent act, check the end state. Public examples: τ²-bench, Terminal-Bench, SWE-bench Pro, OSWorld.</p>
+    </div>
+notes: For agents the final state is the ground truth; the trajectory explains it. Grading only the trajectory punishes
+  creative but correct solutions; grading only the outcome hides dangerous steps that happened to work. Measure
+  both, with outcome as the headline. Cost per resolved task matters as much as the success rate, because agents
+  can loop.

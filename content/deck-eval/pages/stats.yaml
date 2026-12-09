@@ -1,0 +1,18 @@
+id: stats
+nav: A 2-point gain on 200 items is usually noise
+kicker: 09 · STATISTICS
+heading: A 2-point gain on 200 items is usually noise.
+blocks:
+- type: html
+  html: |-
+    <div class="grid4" style="flex: 1">
+    <div class="card"><p class="num">CONFIDENCE INTERVAL</p><p class="bign">±5.5</p><p class="text">points: the 95% interval at 80% accuracy on 200 items. SE = √(p(1−p)/n).</p></div>
+    <div class="card"><p class="num">SAMPLE SIZE</p><p class="bign">6,300</p><p class="text">items per version to detect +2 points at 80% (power 0.8, α 0.05, independent samples).</p></div>
+    <div class="card gate"><p class="num">PAIRED DESIGN</p><h3>Same items, both versions</h3><p class="text">Only items that flip carry signal. Use McNemar’s test or a paired bootstrap: far fewer items needed.</p></div>
+    <div class="card"><p class="num">VARIANCE</p><h3>Seeds and runs</h3><p class="text">Run 3+ seeds and report mean ± spread. Temperature 0 is not deterministic across batch sizes or engines.</p></div>
+    </div>
+notes: 'Arithmetic: standard error of a proportion is the square root of p times one minus p over n. At p 0.8 and
+  n 200 that is 0.028, so the 95 percent interval is about plus or minus 5.5 points. To detect a 2 point difference
+  between two independent runs at 80 percent power you need roughly 2.8 squared times 2 times 0.16 over 0.02 squared,
+  about 6,300 items per arm. Pairing on the same items removes most of that variance, which is why every eval comparison
+  should be paired.'

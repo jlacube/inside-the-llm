@@ -1,0 +1,23 @@
+id: roofline
+nav: Each GPU generation raises the ridge
+kicker: 06 · THE ROOFLINE
+heading: Each GPU generation raises the ridge.
+blocks:
+- type: html
+  html: |-
+    <table>
+    <tr><th style="width:16%">GPU</th><th style="width:14%;text-align:right">HBM</th><th style="width:16%;text-align:right">Bandwidth</th><th style="width:16%;text-align:right">FP8 dense</th><th style="width:16%;text-align:right">FP4 dense</th><th style="width:22%;text-align:right">FP8 ridge (FLOP/byte)</th></tr>
+    <tr><td>H100</td><td style="text-align:right">80 GB</td><td style="text-align:right">3.35 TB/s</td><td style="text-align:right">1,979 TF/s</td><td style="text-align:right">not supported</td><td style="text-align:right">≈ 590</td></tr>
+    <tr><td>H200</td><td style="text-align:right">141 GB</td><td style="text-align:right">4.8 TB/s</td><td style="text-align:right">1,979 TF/s</td><td style="text-align:right">not supported</td><td style="text-align:right">≈ 412</td></tr>
+    <tr><td>B200</td><td style="text-align:right">180 GB</td><td style="text-align:right">8 TB/s</td><td style="text-align:right">4,500 TF/s</td><td style="text-align:right">9,000 TF/s</td><td style="text-align:right">≈ 563</td></tr>
+    <tr><td>B300</td><td style="text-align:right">268 GB</td><td style="text-align:right">8 TB/s</td><td style="text-align:right">4,500 TF/s</td><td style="text-align:right">13,500 TF/s</td><td style="text-align:right">≈ 563</td></tr>
+    </table>
+- type: html
+  html: |-
+    <div class="grid2">
+    <div class="card"><h3>Ridge point</h3><p class="body">Peak FLOP/s ÷ bandwidth. Below it a kernel waits on memory; above it, on arithmetic. Batch-1 decode sits near 2 FLOP/byte.</p></div>
+    <div class="card gate"><h3>The trend</h3><p class="body">Compute grows faster than bandwidth, so the ridge climbs: you need bigger batches, fewer bytes per weight or speculative decoding to use new GPUs well.</p></div>
+    </div>
+notes: 'Specs: SemiAnalysis InferenceX chip pages (memory, bandwidth, dense FP8 and FP4). Ridge points are my arithmetic.
+  B300 brings more memory and FP4 compute but the same 8 TB/s, so for batch-1 decode it is no faster than B200;
+  it lets you hold bigger batches and longer contexts.'

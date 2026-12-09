@@ -1,0 +1,25 @@
+id: ffn
+nav: The FFN is where most parameters live
+kicker: 09 · THE FEED-FORWARD LAYER
+heading: The FFN is where most parameters live.
+blocks:
+- type: html
+  html: <p class="formula">FFN(x) = W_down · ( SiLU(W_gate · x) ⊙ (W_up · x) )</p>
+- type: html
+  html: '<p class="body" style="margin-top:16px; width:1500px">SwiGLU: two up-projections, one gated by the other,
+    then one down-projection. In Llama 3.1 70B each is 8192 ↔ 28672, about 3.5× the model width.</p>'
+- type: html
+  html: |-
+    <div class="col" style="margin-top:48px; gap:22px">
+    <p class="label">Llama 3.1 70B parameters, by part (≈ 70.6B total)</p>
+    <div class="row" style="gap:24px; align-items:center"><p class="body" style="width:260px">FFN</p><div class="bar on" style="width:960px"></div><p class="body ink">56.4B · 80%</p></div>
+    <div class="row" style="gap:24px; align-items:center"><p class="body" style="width:260px">Attention</p><div class="bar" style="width:206px"></div><p class="body">12.1B · 17%</p></div>
+    <div class="row" style="gap:24px; align-items:center"><p class="body" style="width:260px">Embed + LM head</p><div class="bar" style="width:36px"></div><p class="body">2.1B · 3%</p></div>
+    </div>
+- type: html
+  html: '<p class="cap" style="margin-top:36px">Per layer: FFN 3 × 8192 × 28672 = 704.6M; attention 2 × 8192² +
+    2 × 8192 × 1024 = 151.0M; × 80 layers. Vocabulary 128,256, untied input and output matrices.</p>'
+notes: 'This is why mixture of experts targets the feed-forward layer: it is four fifths of the weights and of the
+  per-token arithmetic. Split it into many small experts and run only a few per token, and you get a model with
+  a large total size but a small per-token cost. Computed from the published config: hidden size 8192, intermediate
+  size 28672, 80 layers, 64 query heads, 8 KV heads.'

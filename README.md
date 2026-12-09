@@ -8,7 +8,7 @@ from the same content on every run, so they can never drift apart.
 |---|---|---|
 | `inference` | 19 boards | The life of a token, layers, speculative decoding, serving, maths, roofline, long context, RAG, multimodal… |
 | `interpretability` | 16 boards | How meaning is stored inside an LLM: directions, features, circuits, geometry, weights |
-| `deck-*` | 7 slide decks | Deep dives: sizing, decoding, transformer block, context layer, serving engines, evaluation, interpretability |
+| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval`, `deck-interpretability` | 7 slide decks (121 slides) | Deep dives that expand single boards |
 
 ## Build
 
@@ -36,7 +36,7 @@ out/manifest.json                    content hash, build time, page list, layout
 ```
 
 Boards are 1600 px wide and as tall as their content. Slides are 1920×1080; a slide whose content
-overflows fails the build.
+overflows its frame or runs into its footer fails the build (`problems` in `manifest.json`).
 
 ## Content format
 
@@ -74,6 +74,8 @@ computed. Never type a page number: link with `[[p:<id>]]`, which renders as "bo
 | `` `term` `` | a monospace term (names of methods, metrics, tools) |
 | `==text==` | the emerald accent — one idea per page, sparingly |
 | `[[p:geometry]]` | "board 10" — computed from the page order |
+| `[[P:geometry]]` | "Board 10", for the start of a sentence |
+| `[[p:stream..superposition]]` | "boards 2–4" |
 | `- item` | bullet list |
 
 ### Blocks
@@ -98,6 +100,31 @@ computed. Never type a page number: link with `[[p:<id>]]`, which renders as "bo
 
 Evidence tags (`tag:`): `established`, `emerging`, `contested`, `limits`, `early`, `available`.
 
+### Decks with their own stylesheet
+
+The seven decks keep the look they were designed with. Their `collection.yaml` names a stylesheet
+(`style: deck.css`, kept next to it), which switches the collection to `templates/deck.html.j2`:
+
+```yaml
+kind: slide
+style: deck.css          # the deck's own CSS
+head: wrap               # kicker + title wrapped in <div class="head"> (wrap) or not (flat)
+title_class: title       # class on the <h2> title, if the stylesheet uses one
+footer: LLM inference internals · Sizing
+```
+
+A deck page has `kicker` and `heading` (rendered as the slide header), optional `foot` (footer text
+when it differs from the collection's), `section_class`, `layout: raw` (no generated header: the
+cover slides), `notes` (speaker notes, kept but not rendered), and `blocks` — mostly `html` blocks,
+one per element of the original slide, using the classes of that deck's stylesheet. Page numbers are
+computed. Edit the words in place; reorder slides in `collection.yaml`.
+
+### `html` blocks
+
+`{type: html, html: "…"}` inserts markup as is. The field guides use it only for bespoke visuals
+(token rows, cell grids, bars, the expert grid) and the decks for their slide bodies. Prefer a
+typed block for anything new.
+
 ### Sources
 
 ```yaml
@@ -105,10 +132,11 @@ Evidence tags (`tag:`): `established`, `emerging`, `contested`, `limits`, `early
   short: Korznikov et al. 2026          # what cards show
   title: Sanity checks for sparse autoencoders
   url: https://arxiv.org/abs/…          # optional
-  status: secondary                     # verified | secondary | memory | unverified | derived
+  status: secondary                     # verified | secondary | memory | unverified | derived | cited
 ```
 
-Cards cite with `ref: korznikov2026` or `ref: [a, b]`. The build fails on an unknown id and on a
+`cited` marks references migrated from the original boards as written on the card and not yet
+re-checked. Cards cite with `ref: korznikov2026` or `ref: [a, b]`. The build fails on an unknown id and on a
 source nobody cites (set `listed_only: true` to keep one deliberately). Anything not `verified` is
 flagged on the sources page, so "check before quoting" is data, not a footnote.
 

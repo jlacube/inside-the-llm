@@ -1,0 +1,17 @@
+id: convergence
+nav: Models converge on similar maps
+kicker: 11 · CONVERGENCE ACROSS MODELS
+heading: Models converge on similar maps.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2" style="gap:24px">
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>The Platonic hypothesis</h3><p class="small">As models grow, their representations converge, even across architectures and modalities.</p><p class="cite">Huh et al. 2024</p></div>
+    <div class="card" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>Structure, not distance</h3><p class="small">What converges is which items are neighbours; the exact distances agree much less.</p><p class="cite">You et al. 2026</p></div>
+    <div class="card-key" style="gap:12px"><p class="tag tag-emg">EMERGING</p><h3>One “Assistant axis”</h3><p class="small">Same leading persona direction in Gemma 2, Qwen 3 and Llama 3.3, base models too.</p><p class="cite">Anthropic, Jan 2026</p></div>
+    <div class="card-out" style="gap:12px"><p class="tag tag-con">CONTESTED</p><h3>Agreement ≠ understanding</h3><p class="small">Models can share representations yet still disagree on how they reason over them.</p><p class="cite">arXiv 2605.23315</p></div>
+    </div>
+notes: If representations converge, interpretability results may transfer between models, and tools built on open
+  models tell us something about closed ones. The 2026 refinement by You, Jang, Mo and Jung separates relational
+  structure (converges at local and global scale) from metric geometry (converges far more weakly). Treat universality
+  as likely for coarse structure and unproven for specifics.

@@ -1,0 +1,20 @@
+id: quant
+nav: Quantization, as the engine sees it
+kicker: 12 · QUANTIZATION IN SERVING
+heading: Quantization, as the engine sees it.
+blocks:
+- type: html
+  html: |-
+    <table class="t fadein" style="--i: 0; font-size: 24px;">
+    <tr><th style="width: 22%;">Format</th><th style="width: 28%;">What shrinks</th><th style="width: 18%;">Hardware</th><th style="width: 32%;">Use it for</th></tr>
+    <tr><td class="mono">FP8 (W8A8)</td><td>weights and activations, half of BF16</td><td>Hopper and later</td><td>the default for large models; near-lossless</td></tr>
+    <tr><td class="mono">NVFP4</td><td>4-bit values, FP8 scale per 16 values</td><td>Blackwell</td><td>top throughput; needs a calibrated checkpoint</td></tr>
+    <tr><td class="mono">INT4 weight-only</td><td>weights only (AWQ, GPTQ)</td><td>any GPU</td><td>small-batch decode; fitting on fewer GPUs</td></tr>
+    <tr><td class="mono">FP8 KV cache</td><td>the KV cache</td><td>Hopper and later</td><td>about twice the context or batch for the same memory</td></tr>
+    </table>
+- type: html
+  html: '<div class="strip fadein" style="--i: 1;"><p><b class="ink">The engine’s view:</b> fewer bytes per weight
+    raise the decode ceiling; fewer bytes per KV entry raise the batch. Re-run evals after every format change.</p></div>'
+notes: Many open models now ship pre-quantized FP8 and NVFP4 checkpoints. Weight-only INT4 helps when you're memory-bound
+  (small batches) but its dequantization costs compute at large batches, where W8A8 or FP4 with native tensor-core
+  support win.

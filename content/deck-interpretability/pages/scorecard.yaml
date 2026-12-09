@@ -1,0 +1,36 @@
+id: scorecard
+nav: Where the evidence stands, December 2026
+kicker: 15 · THE SCORECARD
+heading: Where the evidence stands, December 2026.
+blocks:
+- type: html
+  html: |-
+    <div class="grid3" style="gap:24px">
+    <div class="card-key"><p class="tag tag-est">ESTABLISHED</p>
+    <ul class="small" style="margin:0; padding-left:28px">
+    <li>Residual stream as shared, additive memory</li>
+    <li>Many concepts readable and steerable as directions</li>
+    <li>Neurons are polysemantic</li>
+    <li>Facts retrieved from middle MLP layers</li>
+    <li>Probes as strong, cheap baselines</li>
+    </ul></div>
+    <div class="card"><p class="tag tag-emg">EMERGING</p>
+    <ul class="small" style="margin:0; padding-left:28px">
+    <li>Planning and hidden multi-step reasoning</li>
+    <li>Concepts on curves and in hierarchies</li>
+    <li>Convergent structure across models</li>
+    <li>Limited, real introspection</li>
+    <li>Weight-level methods: SPD, sparse training</li>
+    </ul></div>
+    <div class="card-out"><p class="tag tag-con">CONTESTED</p>
+    <ul class="small" style="margin:0; padding-left:28px">
+    <li>SAE features as the model’s true units</li>
+    <li>Superposition as the full story at scale</li>
+    <li>Written chain of thought as explanation</li>
+    <li>Knowledge editing as reliable updating</li>
+    <li>Frontier models editing weights at scale</li>
+    </ul></div>
+    </div>
+notes: 'Established: replicated across several labs and model families. Emerging: strong evidence, mostly from one
+  or two labs, often on Claude or a few open models. Contested: published claims with significant counter-evidence
+  or unresolved validity questions. This is a snapshot; the emerging column is moving fastest.'

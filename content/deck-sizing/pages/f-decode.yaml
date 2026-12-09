@@ -1,0 +1,27 @@
+id: f-decode
+nav: Decode is a bandwidth problem
+kicker: 05 · FORMULA 4 · DECODE CEILING
+heading: Decode is a bandwidth problem.
+blocks:
+- type: html
+  html: |-
+    <div class="grid2">
+    <div class="card gate">
+    <p class="f">tokens/s ≤ HBM bandwidth ÷ bytes read per step</p>
+    <p class="body">Each step produces one token per sequence but must stream the active weights, plus every sequence’s KV cache, from HBM. At batch 1 the arithmetic units mostly wait.</p>
+    <p class="fsmall">bytes/step = active weights + Σ KV of the batch</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+    <p class="cap">Batch 1, FP8 weights, KV ignored, as if one GPU held the active weights</p>
+    <table>
+    <tr><th style="width:40%">Model</th><th style="width:30%;text-align:right">H200 · 4.8 TB/s</th><th style="width:30%;text-align:right">B200 · 8 TB/s</th></tr>
+    <tr><td>Llama 3.1 70B</td><td style="text-align:right">≤ 69 tok/s</td><td style="text-align:right">≤ 114 tok/s</td></tr>
+    <tr><td>DeepSeek-V3</td><td style="text-align:right">≤ 130 tok/s</td><td style="text-align:right">≤ 216 tok/s</td></tr>
+    <tr><td>Beam</td><td style="text-align:right">≤ 205 tok/s</td><td style="text-align:right">≤ 342 tok/s</td></tr>
+    </table>
+    <p class="cap">Halve the bytes per weight and the ceiling roughly doubles.</p>
+    </div>
+    </div>
+notes: 'Arithmetic: 70, 37 and 23.4 GB of active FP8 weights divided by 4.8 or 8 TB/s. These are ceilings: real
+  engines reach a fraction because of kernel overheads, communication between GPUs and KV reads. The batching slide
+  shows why the KV term quickly dominates.'

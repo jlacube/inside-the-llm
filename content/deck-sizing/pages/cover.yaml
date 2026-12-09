@@ -1,0 +1,16 @@
+id: cover
+nav: Sizing and performance engineering
+layout: raw
+heading: Sizing and performance engineering.
+section_class: cover
+blocks:
+- type: html
+  html: <p class="kicker">LLM INFERENCE INTERNALS · DECK 1</p>
+- type: html
+  html: <h1>Sizing and performance engineering.</h1>
+- type: html
+  html: <p class="lead">Four formulas and one roofline predict most of what you will see in production. We derive
+    them, apply them to three real architectures, and turn them into a deployment and a price.</p>
+notes: 'Goal of the session: by the end, everyone can estimate memory, latency, throughput and cost for a model
+  on given GPUs with a pencil, before running a single benchmark. All numbers in this deck are derived arithmetic
+  unless a source is named; the sources slide lists them.'
