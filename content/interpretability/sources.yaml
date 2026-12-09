@@ -1,0 +1,26 @@
+# One entry per source. Cards cite by id (ref: korznikov2026). The build fails on an unknown or
+# unused id. status: verified | secondary | memory | unverified | derived
+- id: korznikov2026
+  short: Korznikov et al. 2026
+  title: Sanity checks for sparse autoencoders
+  status: secondary
+- id: gdm2025
+  short: Google DeepMind, Mar 2025
+  title: Mechanistic interpretability progress update (SAEs vs linear probes)
+  status: secondary
+- id: engels2024
+  short: Engels et al. 2024
+  title: Not all language model features are linear
+  status: memory
+- id: gurnee2026
+  short: Gurnee et al. 2026
+  title: When models manipulate manifolds
+  status: secondary
+- id: park2025
+  short: Park et al. 2025
+  title: The geometry of categorical and hierarchical concepts
+  status: memory
+- id: barez2026
+  short: Barez et al. 2026
+  title: Understanding AI from the inside (survey)
+  status: secondary

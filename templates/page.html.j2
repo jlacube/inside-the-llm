@@ -1,0 +1,22 @@
+{% from 'blocks.j2' import block with context %}<!doctype html>
+<html lang="{{ collection.lang or 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{{ page.nav }} · {{ collection.title }}</title>
+<link rel="stylesheet" href="{{ root }}assets/fonts.css">
+<link rel="stylesheet" href="{{ root }}assets/base.css">
+</head>
+<body>
+<main class="page {{ collection.kind }}{% if page.layout == 'cover' %} cover{% endif %}" data-page="{{ page.id }}">
+<header>
+<p class="kicker">{{ page.kicker or ('%02d · %s' % (page.n, collection.kicker)) }}</p>
+<h1>{{ page.heading | mdi }}</h1>
+{%- if page.sub %}<p class="sub">{{ page.sub | mdi }}</p>{% endif %}
+</header>
+{% for b in page.blocks or [] %}{{ block(b) }}
+{% endfor %}
+<footer class="footer"><span>{{ collection.footer or collection.title }} · {{ page.nav }}</span><span>{{ page.n }} / {{ collection_pages | length }}</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+id: overview
+nav: Overview
+heading: How meaning is stored inside an LLM.
+sub: "Directions, features, circuits, geometry and weights: what interpretability research has established, what is still contested, and what engineers can already use."
+blocks:
+  - type: card
+    title: How to read the evidence
+    blocks:
+      - type: grid
+        cols: 3
+        gap: 20
+        items:
+          - { type: card, tag: established, body: "Replicated across several labs and model families. Safe to teach as fact." }
+          - { type: card, tag: emerging, body: "Strong evidence, mostly from one or two groups, often on Claude or a few open models. Recent." }
+          - { type: card, tag: contested, body: "Published, but disputed, only partly reproduced, or not peer-reviewed." }
+  - type: card
+    title: The rest of the guide
+    blocks:
+      - { type: index, cols: 3 }
+  - type: strip
+    md: "**Where this comes from.** This guide expands board 10 of *LLM inference internals*. It reflects the field as of December 2026; the emerging column moves fastest."

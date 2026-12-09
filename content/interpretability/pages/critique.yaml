@@ -1,0 +1,42 @@
+id: critique
+nav: The critique
+heading: Features are a lens, not ground truth.
+sub: Sparse dictionaries produced the field's most striking pictures. 2025–2026 work asks how much of that is real.
+blocks:
+  - type: grid
+    cols: 3
+    items:
+      - type: stat
+        big: "7–9%"
+        body: of planted ground-truth features recovered by three common SAE designs in a synthetic test.
+        ref: korznikov2026
+      - type: stat
+        big: "0.72 · 0.69"
+        body: "sparse-probing scores of trained SAEs vs frozen random baselines (Gemma 2, Llama 3): almost no gap."
+        ref: korznikov2026
+      - type: stat
+        big: Probes win
+        body: Simple linear probes beat SAE-based detectors at catching harmful intent out of distribution; DeepMind deprioritized SAE research.
+        ref: gdm2025
+  - type: grid
+    cols: 2
+    items:
+      - type: card
+        title: Known failure modes
+        body: |
+          - `Dead or duplicated features` — capacity wasted or split.
+          - `Absorption` — a general feature ("starts with S") swallowed by specific ones ("snake").
+          - `Instability` — features shift with seed and dictionary size.
+          - `Dark matter` — reconstruction error that no feature explains.
+          - `Interpretable ≠ causal` — a feature can look meaningful and not drive behaviour.
+      - type: card
+        accent: true
+        title: What the critique does and does not say
+        body: |
+          The 2026 sanity-check paper compared trained SAEs with baselines whose encoder or decoder is frozen at random. The baselines score close on standard metrics, so **those metrics cannot certify** that SAEs found real features.
+
+          It critiques the evaluation, not the paradigm, and it did not test transcoders or crosscoders.
+  - type: strip
+    md: "**Current consensus.** Use dictionaries to **discover** concepts you did not know to look for; use simple probes to **act** on concepts you already know. Always compare against a non-interpretability baseline."
+notes: |
+  Speaker notes live here. They are kept as data and not rendered for now.

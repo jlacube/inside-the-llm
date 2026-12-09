@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Inside the LLM</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/base.css">
+<style>.page{width:auto;max-width:1240px;margin:0 auto}.coll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}</style>
+</head>
+<body>
+<main class="page">
+<header>
+<p class="kicker">Field guides and decks</p>
+<h1>Inside the LLM.</h1>
+<p class="sub">Generated from YAML content in this repository. Each collection is available as HTML pages, PDFs (one per page and one combined), PNG images and the standalone diagrams as SVG.</p>
+</header>
+{% for c in collections %}
+<section class="card">
+<h2>{{ c.title }}</h2>
+<p class="d">{{ c.pages | length }} {{ 'boards' if c.kind == 'board' else 'slides' }} · <a href="pdf/{{ c.id }}/{{ c.id }}.pdf">combined PDF</a></p>
+<div class="coll">
+{% for p in c.pages %}<p><span class="k">{{ '%02d' % p.n }}</span> · <a href="html/{{ c.id }}/{{ p.file }}.html">{{ p.nav }}</a></p>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

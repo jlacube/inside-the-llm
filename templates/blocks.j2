@@ -1,0 +1,110 @@
+{#- One macro per block type. Content comes from YAML; text fields are Markdown (see README). -#}
+{% macro refs(b) -%}
+{%- if b.ref %}<p class="ref">{{ b.ref | cite }}</p>{% endif -%}
+{%- endmacro %}
+
+{% macro tag(t) -%}
+{%- if t %}<span class="tag {{ t }}">{{ t }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro block(b) -%}
+{%- set t = b.type -%}
+{%- if t == 'text' -%}
+<div class="body">{{ b.md | md }}</div>
+{%- elif t == 'cap' -%}
+<p class="cap">{{ b.text }}</p>
+{%- elif t == 'card' -%}
+<div class="card{% if b.accent %} accent{% endif %}{% if b.style %} {{ b.style }}{% endif %}">
+{%- if b.cap %}<p class="cap">{{ b.cap }}</p>{% endif -%}
+{{ tag(b.tag) }}
+{%- if b.title %}<h2>{{ b.title | mdi }}</h2>{% endif -%}
+{%- if b.formula %}<p class="formula">{{ b.formula | mdi }}</p>{% endif -%}
+{%- if b.body %}<div class="body{% if b.small %} small{% endif %}">{{ b.body | md }}</div>{% endif -%}
+{%- for c in b.blocks or [] %}{{ block(c) }}{% endfor -%}
+{%- if b.after %}<div class="body{% if b.small %} small{% endif %}">{{ b.after | md }}</div>{% endif -%}
+{{ refs(b) }}
+</div>
+{%- elif t == 'stat' -%}
+<div class="card stat{% if b.accent %} accent{% endif %}">
+<p class="big">{{ b.big }}</p>
+<div class="body">{{ b.body | md }}</div>
+{{ refs(b) }}
+</div>
+{%- elif t == 'flow' -%}
+<div class="flow">
+{%- for n in b.nodes -%}
+{%- if not loop.first %}<span class="chev">›</span>{% endif -%}
+<div class="node{% if n.accent %} accent{% endif %}"{% if n.grow %} style="flex: {{ n.grow }}"{% endif %}><p class="t">{{ n.t | mdi }}</p>{% if n.x %}<p class="x">{{ n.x | mdi }}</p>{% endif %}</div>
+{%- endfor -%}
+</div>
+{%- elif t == 'grid' -%}
+<div class="grid" style="grid-template-columns: {{ b.template or ('repeat(%d, minmax(0, 1fr))' % (b.cols or 2)) }};{% if b.gap is defined %} gap: {{ b.gap }}px;{% endif %}">
+{%- for c in b['items'] %}{{ block(c) }}{% endfor -%}
+</div>
+{%- elif t == 'stack' -%}
+<div style="display: flex; flex-direction: column; gap: {{ b.gap if b.gap is defined else 24 }}px; min-width: 0">
+{%- for c in b['items'] %}{{ block(c) }}{% endfor -%}
+</div>
+{%- elif t == 'strip' -%}
+<div class="strip"><div class="body">{{ b.md | md }}</div></div>
+{%- elif t == 'table' -%}
+<table>
+{%- if b.columns %}<thead><tr>{% for c in b.columns %}<th{% if c is mapping and c.n %} class="n"{% endif %}>{{ (c.label if c is mapping else c) | mdi }}</th>{% endfor %}</tr></thead>{% endif -%}
+<tbody>
+{%- for r in b.rows -%}
+<tr>{% for c in r %}{% set col = b.columns[loop.index0] if b.columns else none %}<td{% if col is mapping and col.n %} class="n"{% endif %}>{% if c is mapping and c.tag %}{{ tag(c.tag) }}{% else %}{{ c | string | mdi }}{% endif %}</td>{% endfor %}</tr>
+{%- endfor -%}
+</tbody></table>
+{%- if b.caption %}<p class="ref">{{ b.caption | mdi }}</p>{% endif -%}
+{%- elif t == 'lanes' -%}
+<div class="lanes">
+{%- for l in b.lanes -%}
+<div class="lane"><div class="node{% if l.accent %} accent{% endif %}"><p class="t">{{ l.label | mdi }}</p></div>
+{%- for s in l.steps %}{% if not loop.first %}<span class="chev">›</span>{% endif %}<div class="node"><p class="x">{{ s | mdi }}</p></div>{% endfor -%}
+</div>
+{%- endfor -%}
+</div>
+{%- elif t == 'cells' -%}
+<div style="display: flex; flex-direction: column; gap: 12px">
+{%- if b.caption %}<p class="ref">{{ b.caption | mdi }}</p>{% endif -%}
+{%- for r in b.rows -%}
+<div class="cells-row"><span class="label">{{ r.label | mdi }}</span><div class="cells">{% for ch in r.cells %}<span class="cell{{ {'1': ' on', 'q': ' cur', 's': ' soft', 'h': ' dim'}.get(ch, '') }}"></span>{% endfor %}</div>{% if r.note %}<span class="d" style="font-size: 13px">{{ r.note | mdi }}</span>{% endif %}</div>
+{%- endfor -%}
+</div>
+{%- elif t == 'tokens' -%}
+<div style="display: flex; flex-direction: column; gap: 14px">
+{%- for r in b.rows -%}
+<div class="toks"><span class="label">{{ r.label }}</span>{% for k in r.toks %}{% if k.chev %}<span class="chev">›</span>{% endif %}<span class="tok {{ k.kind or '' }}">{{ k.t }}</span>{% endfor %}</div>
+{%- endfor -%}
+</div>
+{%- elif t == 'bars' -%}
+<div class="bars">
+{%- for r in b.rows -%}
+<div class="bar-row"><span class="label">{{ r.label | mdi }}</span><div class="track"><div class="bar{% if r.accent %} accent{% endif %}" style="width: {{ r.pct }}%"></div></div><span class="val">{{ r.val | mdi }}</span></div>
+{%- endfor -%}
+</div>
+{%- elif t == 'diagram' -%}
+<div class="diagram"{% if b.align %} style="align-items: {{ b.align }}"{% endif %}>{{ b.src | svg }}</div>
+{%- if b.caption %}<div class="body">{{ b.caption | md }}</div>{% endif -%}
+{%- elif t == 'index' -%}
+<div class="index-list" style="grid-template-columns: repeat({{ b.cols or 2 }}, minmax(0, 1fr))">
+{%- for p in collection_pages if p.n > page.n or b.all -%}
+<p><span class="k">{{ '%02d' % p.n }}</span> · {{ p.nav }}</p>
+{%- endfor -%}
+</div>
+{%- elif t == 'glossary' -%}
+<div class="card"><div class="gloss">
+{%- for g in glossary -%}
+<p><span class="k">{{ g.term }}</span>{% for n in g.boards %}<span class="n">{{ n }}</span>{% endfor %}<br>{{ g.def | mdi }}</p>
+{%- endfor -%}
+</div></div>
+{%- elif t == 'sources' -%}
+<div class="card"><div class="sources">
+{%- for s in sources_list -%}
+<p>{{ s.short }}{% if s.title %} · {% if s.url %}<a href="{{ s.url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% endif %}{% if s.status and s.status != 'verified' %}<span class="status">[{{ s.status }}]</span>{% endif %}</p>
+{%- endfor -%}
+</div></div>
+{%- elif t == 'html' -%}
+{{ b.html | safe }}
+{%- endif -%}
+{%- endmacro %}

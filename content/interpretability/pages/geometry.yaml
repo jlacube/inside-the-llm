@@ -1,0 +1,29 @@
+id: geometry
+nav: The geometry of concepts
+heading: Some concepts are curves.
+sub: Linearity is a strong default, not the whole story. Cyclic, ordered and hierarchical concepts have shapes, and those shapes do the computing.
+blocks:
+  - type: grid
+    cols: 2
+    items:
+      - type: card
+        title: Days and months sit on a circle
+        blocks:
+          - { type: diagram, src: days-circle.svg }
+        after: Cyclic concepts are represented as points on a circle, so "two days after Saturday" is a rotation. No single direction captures them.
+        small: true
+        ref: engels2024
+      - type: card
+        accent: true
+        title: Counts lie along a curve
+        blocks:
+          - { type: diagram, src: count-curve.svg }
+        after: Claude 3.5 Haiku tracks characters per line on a curved 1-D manifold. Sparse features each cover one stretch, like place cells; attention heads rotate the curve to compare it with the line width.
+        small: true
+        ref: gurnee2026
+  - type: grid
+    cols: 3
+    items:
+      - { type: card, tag: emerging, title: Hierarchies, body: "Broad and narrow categories (animal → mammal → dog) sit in orthogonal subspaces: the specific adds a component to the general.", ref: park2025 }
+      - { type: card, tag: emerging, title: The complexity tax, body: "A list of sparse features can describe a manifold computation faithfully, but the same mechanism is far simpler as a geometric rotation.", ref: gurnee2026 }
+      - { type: card, tag: emerging, title: Where the field is heading, body: "From a bag of independent directions toward structured geometry, with methods that find manifolds automatically. See [[p:critique]].", ref: barez2026 }

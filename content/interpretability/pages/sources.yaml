@@ -1,0 +1,6 @@
+id: sources
+nav: Sources
+heading: Sources.
+sub: Everything this guide relies on. Entries not marked are verified; others show how they were sourced.
+blocks:
+  - type: sources
