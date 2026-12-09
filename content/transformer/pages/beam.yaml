@@ -1,0 +1,46 @@
+id: beam
+nav: Beam
+heading: 'Beam: MoE plus hybrid attention.'
+sub: 'The opposite route to DeepSeek-V3 on memory: instead of making every KV entry smaller, most layers keep only
+  a fixed window.'
+blocks:
+- type: grid
+  template: 1.4fr 1fr
+  items:
+  - type: table
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Parameters
+      - 501.3B total · 23.4B active
+    - - Layers · width
+      - 52 (3 dense + 49 MoE) · 5,120
+    - - Attention
+      - 'GQA 48 / 8, dim 128; 5 local (512) : 1 global'
+    - - Experts
+      - 256, top-8, no shared, sigmoid, 2,560 wide
+    - - Position
+      - RoPE local · NoPE global · scalable softmax
+    - - Norms · extras
+      - Sandwich + QK-norm, gated attention, soft-cap 30
+    - - Context
+      - 1M (claimed)
+    caption: Source — Beam Model Technical Report (arXiv 2611.26358), Table 1. Vocabulary about 152K, embeddings
+      untied.
+  - type: stack
+    items:
+    - type: card
+      accent: true
+      title: What to notice
+      body: The cache grows only in about one layer in six, so long context is cheap without compressing K and V.
+      ref: beam
+    - type: card
+      title: Stabilizers
+      body: Sandwich normalization, QK normalization, an elementwise attention gate and logit soft-capping at 30.
+      ref: beam
+    - type: card
+      tag: limits
+      title: Context length
+      body: The 1M figure comes from the abstract; the mid-training section describes extension to 512K.
+      ref: beam

@@ -1,0 +1,61 @@
+id: block
+nav: The block
+heading: One block, stacked L times.
+sub: Two sublayers, each wrapped in a norm and a residual add. The token's vector is never replaced, only updated.
+blocks:
+- type: flow
+  nodes:
+  - t: Residual stream
+    x: One vector per token, d_model wide
+  - t: RMSNorm
+    x: Rescale the branch input
+  - t: Attention
+    x: Mixes information across tokens
+    grow: 1.2
+  - t: ⊕ add back
+    x: h = x + Attn(Norm(x))
+    accent: true
+  - t: RMSNorm
+    x: Rescale again
+  - t: FFN or MoE
+    x: Transforms each token on its own
+    grow: 1.2
+  - t: ⊕ add back
+    x: out = h + FFN(Norm(h))
+    accent: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: The residual stream is the spine
+    body: Sublayers never replace the token's vector; they add to it. That keeps gradients healthy over 50–80 layers
+      and lets each layer write a small update.
+  - type: card
+    title: Pre-norm
+    body: The normalization sits before attention and before the feed-forward layer, on the branch, so the residual
+      path itself is never normalized.
+  - type: card
+    title: Norms differ by model
+    body: |
+      - **Llama 3.1, DeepSeek-V3:** RMSNorm before each sublayer.
+      - **Beam:** SandwichNorm around each sublayer (a second norm after the output), plus **QK-norm** inside attention, which keeps attention logits from blowing up.
+    ref:
+    - llama31
+    - deepseekv3
+    - beam
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: '80'
+    body: layers, 8,192 wide — Llama 3.1 70B.
+    ref: llama31
+  - type: stat
+    big: '61'
+    body: layers (3 dense + 58 MoE), 7,168 wide — DeepSeek-V3.
+    ref: deepseekv3
+  - type: stat
+    big: '52'
+    body: layers (3 dense + 49 MoE), 5,120 wide — Beam.
+    ref: beam

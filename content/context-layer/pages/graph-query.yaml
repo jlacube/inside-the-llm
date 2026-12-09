@@ -1,0 +1,42 @@
+id: graph-query
+nav: GraphRAG — querying
+heading: Three ways to ask the graph.
+sub: Local search for a thing, global search for everything, DRIFT for broad questions that still need detail.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: Local search
+    title: About a thing
+    body: Find the entities the question names, then pull their neighbourhood — related entities, relations, claims,
+      source chunks and their community reports.
+    after: '*"What do we know about supplier X?"*'
+    ref: graphrag
+  - type: card
+    cap: Global search
+    title: About everything
+    body: Map-reduce over community reports at one level. Each report yields partial answers with scores; the best
+      are reduced into one answer.
+    after: '*"What are the recurring root causes?"*'
+    ref: graphrag
+  - type: card
+    accent: true
+    cap: DRIFT search
+    title: Both, adaptively
+    body: Start from the community reports most relevant to the question, draft an answer and follow-up questions,
+      then refine each with local search.
+    after: '*Broad questions that still need detail.*'
+    ref: drift
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Cost per question
+    body: Global search is the expensive one — it reads many reports per question. DRIFT spends less by going wide
+      first, then deep only where it matters.
+  - type: card
+    title: DRIFT
+    body: Dynamic Reasoning and Inference with Flexible Traversal, introduced by Microsoft Research in late 2024
+      to sit between local and global on cost and comprehensiveness.
+    ref: drift

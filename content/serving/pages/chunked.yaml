@@ -1,0 +1,40 @@
+id: chunked
+nav: Chunked prefill
+heading: Chunked prefill shares the token budget.
+sub: Without chunking, one 100K-token prompt would monopolize the GPU for seconds and freeze every other user's
+  stream.
+blocks:
+- type: card
+  title: One example step, budget = 8,192 tokens (`max_num_batched_tokens`)
+  blocks:
+  - type: bars
+    rows:
+    - label: Decode, 1 per request
+      pct: 1.5
+      val: '120'
+    - label: 32K prompt, chunk 1
+      pct: 50
+      val: 4,096
+      accent: true
+    - label: Next prompt, start
+      pct: 48.5
+      val: 3,976
+  after: An illustration, not a benchmark.
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: Decode first
+    body: Running requests are served before new ones, so streams keep flowing while a long prompt is being read.
+  - type: card
+    title: Prompts in slices
+    body: A 32K-token prompt is spread over several steps. `long_prefill_token_threshold` caps one request's share.
+  - type: card
+    title: The trade-off
+    body: 'Smaller budget: steadier inter-token latency, slower time to first token. Bigger budget: the reverse,
+      and more throughput.'
+- type: strip
+  md: '**On by default** in vLLM V1 and standard in SGLang and TensorRT-LLM. The budget is the single most important
+    knob for the TTFT versus ITL trade ([[p:knobs]]).'

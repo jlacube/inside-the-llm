@@ -1,0 +1,48 @@
+id: benchmarks
+nav: Public benchmarks
+heading: Public benchmarks saturate, then leak.
+sub: Benchmarks have a life cycle — published, climbed, saturated, contaminated, replaced. Use them to shortlist;
+  decide with your own evals.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Why scores stop meaning much
+    body: |
+      - **Saturation** — top models cluster near the ceiling on MMLU, GSM8K or GPQA Diamond; the gaps sit inside the noise.
+      - **Contamination** — test items or their solutions reach training data; n-gram filters miss paraphrases and translations.
+      - **Scaffolding** — the agent harness, prompt and tools can move a coding score by many points.
+      - **Selective reporting** — each release shows the settings it wins.
+    ref: saturation
+  - type: card
+    accent: true
+    title: 'Case: SWE-bench Verified'
+    body: |
+      In February 2026 OpenAI stopped reporting it, citing saturation and the risk of training on its public repositories.
+
+      **Successor:** SWE-bench Pro (Scale AI), 1,865 long-horizon tasks from public, held-out and commercial codebases.
+
+      Harder suites still separate frontier models in 2026, such as ARC-AGI-3 and Terminal-Bench.
+    ref:
+    - tessl
+    - swebenchpro
+    - terminalbench
+- type: card
+  title: Four questions for any vendor chart
+  blocks:
+  - type: grid
+    cols: 4
+    gap: 20
+    items:
+    - type: text
+      md: '**Which harness?** Agent scaffold, tools and prompt.'
+    - type: text
+      md: '**How many attempts?** pass@1 or pass@k — see [[p:passk]].'
+    - type: text
+      md: '**Which settings?** Reasoning effort, context, temperature.'
+    - type: text
+      md: '**Was the test set public** before the training cutoff?'
+- type: strip
+  md: '**Check primary announcements** before quoting a specific score: the landscape claims here combine the Tessl
+    report on SWE-bench Verified with a secondary 2026 overview.'

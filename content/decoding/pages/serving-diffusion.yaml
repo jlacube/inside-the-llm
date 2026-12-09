@@ -1,0 +1,45 @@
+id: serving-diffusion
+nav: Serving a diffusion LM
+heading: Serving a diffusion LM is a different job.
+sub: Bidirectional attention changes every assumption a serving engine makes about caching, bottlenecks and output
+  length.
+blocks:
+- type: table
+  columns:
+  - ''
+  - Autoregressive
+  - Diffusion (masked)
+  rows:
+  - - Tokens per pass
+    - 1, or a few with speculation
+    - Many, over T refinement steps
+  - - Attention
+    - Causal
+    - Bidirectional
+  - - KV cache
+    - Grows token by token, reused
+    - 'No standard cache: each step re-reads the sequence'
+  - - Bottleneck
+    - Memory bandwidth
+    - Compute
+  - - Quality dial
+    - Sampling settings
+    - Number of steps T
+  - - Output length
+    - Open-ended
+    - Fixed in advance (pure diffusion)
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Why the KV cache breaks
+    body: Every position attends to every other, so activations change at each refinement step and cached keys and
+      values go stale. Approximate caches exist in research.
+  - type: card
+    accent: true
+    tag: emerging
+    title: Block diffusion bridges the two
+    body: 'Split the answer into blocks: diffusion inside a block, blocks left to right. Finished blocks are cached
+      like autoregressive tokens, and output length is no longer fixed. It is also the design DFlash uses for its
+      drafter ([[p:dflash]]).'
+    ref: blockdiff

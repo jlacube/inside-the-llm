@@ -1,0 +1,7 @@
+id: sources
+nav: Sources
+heading: Sources.
+sub: Numbers on [[p:passk]] and [[p:stats]] are computed from the formulas shown. Check primary announcements before
+  quoting specific benchmark scores.
+blocks:
+- type: sources

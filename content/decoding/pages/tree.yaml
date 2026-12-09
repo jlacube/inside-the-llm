@@ -1,0 +1,34 @@
+id: tree
+nav: Tree drafting
+heading: Verify many guesses in the same pass.
+sub: 'A chain of k draft tokens fails at the first wrong guess. A tree hedges: if the top candidate is wrong, a
+  second-ranked branch may be right.'
+blocks:
+- type: grid
+  template: 1fr 1.1fr
+  items:
+  - type: card
+    title: One target pass, one tree
+    blocks:
+    - type: diagram
+      src: tree.svg
+    after: The drafter keeps its top candidates at each position. The longest accepted path wins.
+    small: true
+  - type: stack
+    items:
+    - type: card
+      title: The tree attention mask
+      body: All branches go into one target pass as one flat sequence. A sparse causal mask lets each node attend
+        to the prompt and its own ancestors only, so branches cannot see each other.
+    - type: card
+      title: What it buys and what it costs
+      body: More branches raise acceptance length, but every node is an extra token in the verify batch. Worth it
+        at small batch sizes, where compute is idle; harmful when the GPU is already compute-bound.
+    - type: card
+      accent: true
+      title: Static and dynamic trees
+      body: '**Medusa** uses a fixed tree shape. **EAGLE-2** shapes the tree on the fly from the drafter''s confidence,
+        spending branches where the guess is uncertain.'
+      ref:
+      - medusa
+      - eagle2

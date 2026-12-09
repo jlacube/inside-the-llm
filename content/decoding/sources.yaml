@@ -1,0 +1,64 @@
+- id: leviathan2023
+  short: Leviathan et al. 2023
+  title: Fast Inference from Transformers via Speculative Decoding
+  status: secondary
+- id: chen2023
+  short: Chen et al. 2023
+  title: Accelerating Large Language Model Decoding with Speculative Sampling
+  status: memory
+- id: medusa
+  short: Cai et al. 2024
+  title: 'Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads, arXiv 2401.10774'
+  status: secondary
+- id: eagle2
+  short: Li et al. 2024
+  title: 'EAGLE-2: dynamic draft trees'
+  status: memory
+- id: eagle3
+  short: Li et al. 2025
+  title: 'EAGLE-3: Scaling up Inference Acceleration via Training-Time Test, arXiv 2503.01840'
+  status: secondary
+- id: deepseekv3
+  short: DeepSeek-V3 technical report
+  title: DeepSeek-V3 Technical Report (multi-token prediction module), arXiv 2412.19437
+  status: secondary
+- id: layerskip
+  short: Elhoushi et al. 2024
+  title: 'LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding'
+  status: secondary
+- id: dflash
+  short: DFlash, arXiv 2602.06036
+  title: 'DFlash: Block Diffusion for Flash Speculative Decoding'
+  status: secondary
+- id: beam
+  short: Beam technical report
+  title: Reflection AI — Beam Model Technical Report, arXiv 2611.26358
+  status: secondary
+- id: magicdec
+  short: MagicDec, arXiv 2408.11049
+  title: 'MagicDec: Breaking the Latency-Throughput Tradeoff for Long Context Generation with Speculative Decoding'
+  status: secondary
+- id: llada
+  short: Nie et al. 2025
+  title: Large Language Diffusion Models (LLaDA), arXiv 2502.09992
+  status: secondary
+- id: mercury
+  short: Inception Labs 2025
+  title: 'Mercury: Ultra-Fast Language Models Based on Diffusion, arXiv 2506.17298'
+  status: secondary
+- id: blockdiff
+  short: Arriola et al., ICLR 2025
+  title: 'Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models'
+  status: secondary
+- id: ncm
+  short: Hazy Research / Together AI 2026
+  title: 'Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation, arXiv 2610.14162'
+  status: secondary
+- id: inferencex
+  short: SemiAnalysis InferenceX
+  title: H200 memory bandwidth and dense FP8 compute
+  status: secondary
+- id: derived
+  short: Derived arithmetic
+  title: Values computed from the formulas on these boards
+  status: derived

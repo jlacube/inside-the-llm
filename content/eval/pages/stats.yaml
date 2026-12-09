@@ -1,0 +1,37 @@
+id: stats
+nav: Statistics
+heading: A 2-point gain on 200 items is usually noise.
+sub: Every comparison needs an interval, and every interval shrinks faster when both versions run on the same items.
+blocks:
+- type: grid
+  cols: 4
+  items:
+  - type: stat
+    big: ±5.5
+    body: 'points: the 95% interval at 80% accuracy on 200 items. SE = √(p(1−p)/n) = 0.028.'
+    ref: derived
+  - type: stat
+    big: 6,300
+    body: items per version to detect +2 points at 80% (power 0.8, α 0.05, independent samples).
+    ref: derived
+  - type: card
+    accent: true
+    cap: Paired design
+    title: Same items, both versions
+    body: Only items that flip carry signal. Use McNemar's test or a paired bootstrap — far fewer items needed.
+  - type: card
+    cap: Variance
+    title: Seeds and runs
+    body: Run 3+ seeds and report mean ± spread. Temperature 0 is not deterministic across batch sizes or engines.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The arithmetic
+    formula: n ≈ (z_α/2 + z_β)² × 2p(1−p) ÷ Δ²  ≈  2.8² × 2 × 0.16 ÷ 0.02²
+    body: Two independent runs at p = 0.80, a difference Δ of 2 points, 80% power — about 6,300 items per arm.
+    ref: derived
+  - type: card
+    title: Why pairing wins
+    body: Most items are answered the same way by both versions. Pairing removes that shared variance, so every
+      comparison between versions should be paired.

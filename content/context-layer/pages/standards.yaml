@@ -1,0 +1,41 @@
+id: standards
+nav: Standards in plain terms
+heading: RDF, OWL and SHACL without the jargon.
+sub: Most enterprise ontology products sit on property graphs or their own models and borrow the ideas, not the
+  full W3C stack.
+blocks:
+- type: table
+  columns:
+  - Standard
+  - What it is, in one line
+  - Think of it as
+  rows:
+  - - RDF
+    - 'Every fact is a triple: subject, predicate, object, each named by a URI.'
+    - The sentence grammar
+  - - RDFS / OWL
+    - Declare classes, sub-classes and property rules so a reasoner can infer new facts.
+    - The dictionary and its logic
+  - - SHACL
+    - 'Shapes that data must satisfy: required fields, cardinality, allowed values.'
+    - The validation schema
+  - - SPARQL
+    - Query language for RDF graphs.
+    - SQL for triples
+  - - Property graphs
+    - Nodes and edges carrying key–value properties; queried with Cypher or ISO GQL.
+    - The pragmatic alternative
+  caption: RDF, RDFS, OWL, SHACL and SPARQL are W3C standards. GQL became an ISO standard in 2024.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: What matters is the discipline
+    body: Named types, explicit relations, checkable rules. Any of these stacks gives you that; none of them gives
+      it to you for free.
+    ref: w3c
+  - type: card
+    title: Avoid the religious debate
+    body: Pick what your platform supports and keep the ontology portable — exportable as a schema other tools can
+      read.

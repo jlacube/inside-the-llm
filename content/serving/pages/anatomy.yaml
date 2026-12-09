@@ -1,0 +1,37 @@
+id: anatomy
+nav: Anatomy
+heading: Six parts, one loop.
+sub: Every production engine has these parts, whatever it calls them. The scheduler is the brain — everything else
+  follows its decision for the step.
+blocks:
+- type: table
+  columns:
+  - Part
+  - What it does
+  rows:
+  - - API server
+    - OpenAI-style endpoints; applies the chat template, tokenizes, streams back.
+  - - '**Scheduler**'
+    - 'Each step: which requests run, and how many tokens each, within a budget.'
+  - - KV-cache manager
+    - Hands out fixed-size KV blocks, tracks prefix hashes, frees finished ones.
+  - - Model runner
+    - 'One worker per GPU: builds the batch, runs the forward pass, CUDA graphs.'
+  - - Sampler
+    - 'Logits to next token: penalties, grammar masks, top-k/top-p, accept/reject.'
+  - - Router (outside)
+    - 'Above the replicas: prefix-aware routing, autoscaling (e.g. llm-d, Dynamo).'
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: In vLLM
+    body: The engine core holds the scheduler, the KV-cache manager and the executor; each GPU worker owns a model
+      runner and the sampler.
+    ref: vllm-anatomy
+  - type: card
+    accent: true
+    title: Above the engine
+    body: A router spreads requests over replicas. Done well, it sends each request where its prefix is already
+      cached ([[p:prefix]]) and to the pool that suits its phase ([[p:disagg]]).
+    ref: llmd

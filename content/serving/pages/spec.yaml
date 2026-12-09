@@ -1,0 +1,35 @@
+id: spec
+nav: Speculative decoding
+heading: Speculative decoding inside the loop.
+sub: Lossless by construction, but it changes scheduling (more than one token per request per step) and KV accounting
+  (slots for guesses that may be thrown away).
+blocks:
+- type: flow
+  nodes:
+  - t: 01 · Propose
+    x: A drafter guesses k tokens per running request.
+  - t: 02 · Reserve
+    x: The scheduler allots k+1 token slots and KV space.
+  - t: 03 · Verify
+    x: One target pass scores all k+1 positions.
+    accent: true
+  - t: 04 · Accept
+    x: Rejection sampler keeps a prefix; rejected slots are freed.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: What engines ship
+    body: N-gram / prompt lookup, EAGLE heads, MTP modules, Medusa. SGLang added DFlash block-diffusion drafting
+      in 2026; llama.cpp uses a small draft model.
+    ref: sglang
+  - type: card
+    accent: true
+    title: When it stops paying
+    body: At large batches the GPU is already compute-bound, so verifying rejected guesses costs real FLOPs. Lower
+      k, or switch it off, as load rises.
+  - type: card
+    title: Measure per workload
+    body: Code and structured output accept far more than open chat. Track acceptance length next to TPOT.
+- type: strip
+  md: '*Decoding beyond one token* covers the maths, the drafter families and where speculation stops paying.'

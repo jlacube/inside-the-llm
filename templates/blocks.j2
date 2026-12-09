@@ -50,14 +50,14 @@
 {%- elif t == 'strip' -%}
 <div class="strip"><div class="body">{{ b.md | md }}</div></div>
 {%- elif t == 'table' -%}
-<table>
+<div class="tbl"><table>
 {%- if b.columns %}<thead><tr>{% for c in b.columns %}<th{% if c is mapping and c.n %} class="n"{% endif %}>{{ (c.label if c is mapping else c) | mdi }}</th>{% endfor %}</tr></thead>{% endif -%}
 <tbody>
 {%- for r in b.rows -%}
 <tr>{% for c in r %}{% set col = b.columns[loop.index0] if b.columns else none %}<td{% if col is mapping and col.n %} class="n"{% endif %}>{% if c is mapping and c.tag %}{{ tag(c.tag) }}{% else %}{{ c | string | mdi }}{% endif %}</td>{% endfor %}</tr>
 {%- endfor -%}
 </tbody></table>
-{%- if b.caption %}<p class="ref">{{ b.caption | mdi }}</p>{% endif -%}
+{%- if b.caption %}<p class="ref">{{ b.caption | mdi }}</p>{% endif -%}</div>
 {%- elif t == 'lanes' -%}
 <div class="lanes">
 {%- for l in b.lanes -%}

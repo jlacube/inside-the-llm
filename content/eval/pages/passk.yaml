@@ -1,0 +1,58 @@
+id: passk
+nav: pass@k vs pass^k
+heading: pass@k flatters; pass^k measures reliability.
+sub: Same model, same per-attempt success rate of 80%. One number says solved; the other says half your repeat users
+  hit a failure.
+blocks:
+- type: grid
+  template: 1.2fr 1fr 1fr
+  items:
+  - type: card
+    title: Two questions
+    body: |
+      **pass@k = 1 − (1 − p)^k** — at least one of k attempts succeeds.
+
+      **pass^k = p^k** — all k attempts succeed: what a user who comes back k times sees.
+    after: p = chance one attempt succeeds. From n samples with c correct, pass@k = 1 − C(n−c, k) ÷ C(n, k).
+    small: true
+    ref:
+    - chen2021
+    - taubench
+  - type: stat
+    big: 99.2%
+    body: pass@3 at p = 0.80. Looks solved.
+    ref: derived
+  - type: stat
+    accent: true
+    big: 51.2%
+    body: pass^3 at p = 0.80. Half of the users who ask three times hit a failure.
+    ref: derived
+- type: card
+  title: How the two diverge as k grows (p = 0.80)
+  blocks:
+  - type: table
+    columns:
+    - k
+    - label: pass@k
+      n: true
+    - label: pass^k
+      n: true
+    rows:
+    - - '1'
+      - 80.0%
+      - 80.0%
+    - - '2'
+      - 96.0%
+      - 64.0%
+    - - '3'
+      - 99.2%
+      - 51.2%
+    - - '5'
+      - 99.97%
+      - 32.8%
+    - - '8'
+      - '> 99.99%'
+      - 16.8%
+  ref: derived
+- type: strip
+  md: '**For customer-facing agents, pass^k is the honest number.** Always ask which one a chart shows.'

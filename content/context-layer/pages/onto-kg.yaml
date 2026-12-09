@@ -1,0 +1,38 @@
+id: onto-kg
+nav: Ontology vs knowledge graph
+heading: Ontology is schema; the graph is data.
+sub: An ontology is not a bigger graph. It is the agreed meaning that every agent, report and query shares.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    cap: Ontology · meaning
+    title: What kinds of things exist
+    formula: Customer ─places→ Order · Order ─contains→ Product · Customer.segment ∈ {Retail, Corporate} · rule
+      — an Order needs ≥ 1 Product
+    body: Classes, relations, properties and rules. Small, slow-changing, owned by the business.
+  - type: card
+    cap: Knowledge graph · facts
+    title: Which things exist now
+    formula: ACME ─places→ Order 8812 · Order 8812 ─contains→ Pump P-40 · ACME.segment = Corporate · … millions
+      more
+    body: Instances shaped by the ontology, bound to live sources. Large, changes all the time.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Without an ontology
+    body: GraphRAG can build a graph from whatever the LLM extracts. Types drift between documents and runs, and
+      nobody owns what an edge means.
+  - type: card
+    accent: true
+    title: With an ontology
+    body: Extraction is constrained to the business's own types, rules can be checked, and the graph becomes governable.
+  - type: card
+    title: Who owns what
+    body: The business owns the ontology — definitions, rules, metrics. Engineering owns the pipelines that keep
+      the graph faithful to the sources.
+- type: strip
+  md: '**The examples are illustrative.** The point is the split: meaning changes by decision, facts change by event.'

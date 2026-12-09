@@ -1,0 +1,45 @@
+id: quant
+nav: Quantization in serving
+heading: Quantization, as the engine sees it.
+sub: Fewer bytes per weight raise the decode ceiling; fewer bytes per KV entry raise the batch. Re-run evals after
+  every format change.
+blocks:
+- type: table
+  columns:
+  - Format
+  - What shrinks
+  - Hardware
+  - Use it for
+  rows:
+  - - FP8 (W8A8)
+    - weights and activations, half of BF16
+    - Hopper and later
+    - the default for large models; near-lossless
+  - - NVFP4
+    - 4-bit values, FP8 scale per 16 values
+    - Blackwell
+    - top throughput; needs a calibrated checkpoint
+  - - INT4 weight-only
+    - weights only (AWQ, GPTQ)
+    - any GPU
+    - small-batch decode; fitting on fewer GPUs
+  - - FP8 KV cache
+    - the KV cache
+    - Hopper and later
+    - about twice the context or batch for the same memory
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Weight-only INT4
+    body: Helps when memory-bound (small batches). Its dequantization costs compute at large batches, where W8A8
+      or FP4 with native tensor-core support win.
+  - type: card
+    accent: true
+    title: Pre-quantized checkpoints
+    body: Many open models now ship FP8 and NVFP4 checkpoints. Prefer the publisher's calibration to quantizing
+      yourself.
+  - type: card
+    title: KV is a separate decision
+    body: FP8 KV doubles the batch or context the pool can hold. It is set per deployment (`kv_cache_dtype`), independent
+      of the weight format.

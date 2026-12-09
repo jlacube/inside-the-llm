@@ -1,0 +1,42 @@
+id: graphs
+nav: Kernels and CUDA graphs
+heading: CUDA graphs hide the CPU.
+sub: A decode step at small batch is hundreds of tiny kernels. Launching them from Python can take longer than running
+  them.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    cap: The problem
+    title: Launch overhead
+    body: Hundreds of small kernels per step, each launched from Python. At small batch the GPU finishes each one
+      before the CPU has launched the next.
+  - type: card
+    accent: true
+    cap: The fix
+    title: Capture, then replay
+    body: Record the step once per batch-size bucket, replay it with one launch. Batches pad up to a bucket; costs
+      memory and startup time.
+  - type: card
+    cap: The kernels
+    title: Where the time goes
+    body: Attention backends (FlashAttention, FlashInfer), fused MoE GEMMs, FP8/FP4 matrix kernels; `torch.compile`
+      fuses the rest.
+  - type: card
+    cap: The overlap
+    title: Keep the GPU fed
+    body: Prepare step n+1 on the CPU while the GPU runs step n (SGLang's "zero-overhead" scheduler), so the GPU
+      never waits.
+    ref: sglang
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Graphs matter most for decode
+    body: Prefill steps are large enough that launch overhead is lost in the compute. Eager mode (no graphs) is
+      useful for debugging and fast startup.
+  - type: card
+    title: Choosing an attention backend
+    body: It depends on the GPU generation and on features like FP8 KV or sliding windows. Engines pick a default;
+      override it only with a benchmark.

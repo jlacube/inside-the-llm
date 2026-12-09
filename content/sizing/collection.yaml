@@ -1,0 +1,24 @@
+id: sizing
+title: Sizing and performance engineering
+order: 3
+description: Four formulas and one roofline to estimate memory, latency, throughput and cost with a pencil before
+  running a benchmark, applied to a dense model and two large MoEs, with three worked exercises and their answers.
+kind: board
+kicker: Sizing field guide
+footer: Sizing and performance engineering
+pages:
+- overview
+- models
+- memory
+- compute
+- prefill
+- decode
+- roofline
+- batching
+- moe
+- checks
+- cost
+- ex-dense
+- ex-moe
+- ex-cost
+- sources

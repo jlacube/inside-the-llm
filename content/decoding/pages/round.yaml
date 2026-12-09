@@ -1,0 +1,70 @@
+id: round
+nav: One round of speculation
+heading: One round — draft cheaply, verify once.
+sub: A drafter proposes k tokens; the target scores them all in a single forward pass and keeps the longest prefix
+  it agrees with, plus one token of its own.
+blocks:
+- type: flow
+  nodes:
+  - t: 1 · Draft
+    x: A cheap drafter proposes k tokens.
+  - t: 2 · Verify
+    x: The target scores all k positions in one forward pass.
+  - t: 3 · Accept
+    x: Keep the longest prefix the target agrees with.
+  - t: 4 · Bonus
+    x: The target adds one token of its own.
+    accent: true
+- type: card
+  title: One round, token by token
+  blocks:
+  - type: tokens
+    rows:
+    - label: context
+      toks:
+      - t: The KV cache
+    - label: draft, k = 5
+      toks:
+      - t: grows
+        kind: draft
+      - t: with
+        kind: draft
+      - t: every
+        kind: draft
+      - t: new
+        kind: draft
+      - t: request
+        kind: draft
+    - label: verified
+      toks:
+      - t: grows ✓
+        kind: ok
+      - t: with ✓
+        kind: ok
+      - t: every ✓
+        kind: ok
+      - t: new ✗
+        kind: false
+      - t: request ✗
+        kind: false
+      - t: token ★ bonus
+        kind: bonus
+        chev: true
+  after: '**4 tokens for one target pass.** Everything after the first rejection is thrown away, with its KV entries.'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: The bonus is free
+    body: The target computed its distribution at the first rejected position anyway, so it samples the correct
+      token there at no extra cost.
+  - type: card
+    title: Best case
+    body: All k drafts are accepted and the bonus comes from position k+1, so one round yields **k + 1** tokens.
+  - type: card
+    title: Worst case
+    body: The first draft is rejected. The round still yields **one** token, the same as normal decoding, minus
+      the wasted draft work.
+- type: strip
+  md: '**Vocabulary.** *Draft length* k — tokens guessed per round. *Acceptance rate* α — chance a draft token is
+    kept. *Acceptance length* τ — tokens gained per target pass, the number papers report.'

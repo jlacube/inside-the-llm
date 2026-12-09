@@ -1,0 +1,49 @@
+id: mla
+nav: Multi-head latent attention
+heading: 'MLA: cache a latent, rebuild K and V.'
+sub: DeepSeek-V3 stores one 512-value latent and a 64-value position key per token per layer, and rebuilds 128 heads
+  of keys and values from them.
+blocks:
+- type: flow
+  nodes:
+  - t: Hidden state
+    x: 7168 dims per token
+  - t: Down-project
+    x: 'W_DKV: 7168 → 512'
+  - t: Latent c_KV
+    x: 512 values, cached
+    accent: true
+  - t: RoPE key k_R
+    x: 64 values, cached, shared
+    accent: true
+  - t: Up-project
+    x: 128 heads × 128, for K and V
+  - t: Attention
+    x: as usual, 128 heads
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: The trick at inference
+    body: The up-projections fold into W_Q and W_O, so per-head K and V are never written out. The cache holds only
+      the two green boxes.
+  - type: card
+    title: Why a separate RoPE key
+    body: RoPE depends on position, so it cannot fold into a fixed matrix. A small extra key carries it, shared
+      across heads.
+  - type: stat
+    big: 1,152 B
+    body: cached per token per layer — 512 + 64 = 576 values in BF16; ≈ 69 KiB across 61 layers.
+    ref: derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The trade
+    body: A little extra compute for a much smaller cache — the right trade for decode, where the GPU waits on memory,
+      not arithmetic.
+  - type: card
+    title: DeepSeek-V3 configuration
+    body: '`kv_lora_rank` 512, `qk_rope_head_dim` 64, 128 heads, queries also low-rank (1,536).'
+    ref: deepseekv3

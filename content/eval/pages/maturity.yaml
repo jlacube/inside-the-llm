@@ -1,0 +1,32 @@
+id: maturity
+nav: Maturity
+heading: Eval maturity, in five levels.
+sub: Use this as a self-assessment with the team. Most teams that ship LLM features sit at L1.
+blocks:
+- type: grid
+  cols: 5
+  items:
+  - type: card
+    cap: L0
+    title: Vibes
+    body: Hand spot-checks; decisions made on a demo.
+  - type: card
+    cap: L1
+    title: Golden set
+    body: Versioned cases from real traffic, run before each release.
+  - type: card
+    accent: true
+    cap: L2
+    title: Automated gate
+    body: Suite in CI, calibrated judges, paired comparisons with intervals.
+  - type: card
+    cap: L3
+    title: Closed loop
+    body: Shadow and canary; traces feed the golden set; cost per task tracked.
+  - type: card
+    cap: L4
+    title: Evals as spec
+    body: Every requirement has cases and a threshold; safety suite always on.
+- type: strip
+  md: '**The jump that pays most is L1 → L2.** Once the suite runs on every change, model upgrades, new quantizations,
+    speculative decoding, engine swaps and LoRA adapters become routine instead of risky.'

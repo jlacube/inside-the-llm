@@ -1,0 +1,56 @@
+id: overview
+nav: Overview
+heading: Size a deployment with a pencil.
+sub: 'Four formulas and one roofline predict most of what you will see in production: how many GPUs a model needs,
+  how fast it answers, how many users it serves and what a token costs.'
+blocks:
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: '[[P:memory]]'
+    title: Memory
+    formula: weights = params × bytes
+    body: Total parameters decide the minimum number of GPUs. Active ones do not.
+  - type: card
+    cap: '[[P:compute]]'
+    title: Compute
+    formula: FLOPs/token ≈ 2 × active
+    body: Active parameters decide the arithmetic per token.
+  - type: card
+    cap: '[[P:prefill]]'
+    title: Prefill
+    formula: tokens × FLOPs ÷ (peak × MFU)
+    body: The prompt is a compute problem. It sets time to first token.
+  - type: card
+    accent: true
+    cap: '[[P:decode]]'
+    title: Decode
+    formula: tokens/s ≤ bandwidth ÷ bytes
+    body: Each new token is a bandwidth problem. It sets time per output token.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Then put them to work
+    body: |
+      - [[P:roofline]] — which GPU generation moves which limit.
+      - [[P:batching..moe]] — how batch size trades latency for throughput, and why an MoE reads almost all its weights.
+      - [[P:checks]] — the four checks of a deployment, in order.
+      - [[P:cost]] — from tokens per second to dollars per million tokens.
+      - [[P:ex-dense..ex-cost]] — three exercises with full answers.
+  - type: card
+    title: How to read the numbers
+    body: |
+      Every figure on these boards is **derived arithmetic** from the formulas shown, unless a source is named.
+      Throughput figures are **ceilings**: no communication, kernel or scheduling losses. Real engines reach a
+      fraction of them, and [[p:cost]] shows how much that fraction moves the price.
+    ref: derived
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Goal.** By the end, anyone can estimate memory, latency, throughput and cost for a model on given GPUs
+    before running a single benchmark, and know which knob moves which number.'

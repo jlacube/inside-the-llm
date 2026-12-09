@@ -1,0 +1,77 @@
+id: diffusion
+nav: Diffusion language models
+heading: Diffusion LMs refine every position at once.
+sub: Instead of writing left to right, a masked diffusion model starts from an all-mask answer and, over T steps,
+  commits the positions it is most confident about.
+blocks:
+- type: card
+  title: Three refinement steps
+  blocks:
+  - type: tokens
+    rows:
+    - label: step 0
+      toks:
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+    - label: step 1
+      toks:
+      - t: The
+        kind: ok
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+      - t: grows
+        kind: ok
+      - t: '[M]'
+        kind: draft
+      - t: '[M]'
+        kind: draft
+    - label: step T
+      toks:
+      - t: The
+        kind: ok
+      - t: KV
+        kind: ok
+      - t: cache
+        kind: ok
+      - t: grows
+        kind: ok
+      - t: with
+        kind: ok
+      - t: length
+        kind: bonus
+  after: Many tokens are written per forward pass; the number of steps T is the quality dial.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: established
+    title: Masked diffusion
+    body: Trained to recover masked tokens at every masking ratio. At inference it starts fully masked and unmasks
+      the most confident positions at each step.
+  - type: card
+    tag: emerging
+    title: LLaDA 8B
+    body: An 8B masked diffusion model its authors report as competitive with LLaMA3 8B at in-context learning.
+    ref: llada
+  - type: card
+    accent: true
+    tag: emerging
+    title: Mercury Coder
+    body: A commercial diffusion LLM family. **1,109 tok/s** (Mini) and **737 tok/s** (Small) on an H100, per independent
+      Artificial Analysis measurements quoted in its paper.
+    ref: mercury
+- type: strip
+  md: '**The trade for engineers.** Diffusion LMs use the compute that autoregressive decode leaves idle, which
+    suits latency-critical, small-batch serving. They are new models: you trust their quality, not the target''s.'

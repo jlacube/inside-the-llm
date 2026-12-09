@@ -1,0 +1,63 @@
+id: cost
+nav: Cost per million tokens
+heading: Owning and renting differ by about four times.
+sub: Cost per token is a GPU-hour price divided by tokens per hour. The price spread is wide; the throughput you
+  really achieve moves it even more.
+blocks:
+- type: card
+  formula: $ per 1M tokens = $ per GPU-hour × GPUs ÷ (tokens/s × 3,600) × 1,000,000
+- type: grid
+  template: 1fr 1fr
+  items:
+  - type: card
+    title: Price per GPU-hour
+    blocks:
+    - type: table
+      columns:
+      - GPU
+      - label: Owned, hyperscale TCO
+        n: true
+      - label: Rented, on demand
+        n: true
+      rows:
+      - - H100
+        - $1.17
+        - $4.59
+      - - H200
+        - $1.22
+        - not listed
+      - - B200
+        - $1.73
+        - $7.69
+      - - B300
+        - $2.26
+        - not listed
+    after: 'Owned: SemiAnalysis AI Cloud TCO at large hyperscaler volume (server capex, power, colocation, cost
+      of capital); H100 retail tier $2.00. Rented: Lambda on-demand list prices.'
+    small: true
+    ref:
+    - inferencex
+    - lambda
+  - type: card
+    accent: true
+    title: Llama 3.1 70B on 8×H100
+    body: |
+      Batch 256, 4K contexts: (70 + 256 × 1.34 GB) ÷ 26.8 TB/s ≈ 15.4 ms per step ≈ **16.6K tok/s** ideal.
+
+      - Owned ≈ **$0.16** per 1M tokens
+      - Retail TCO ($2.00) ≈ **$0.27**
+      - Rented ≈ **$0.61**
+    ref: derived
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 2.5×
+    body: higher on every price at 40% of ideal throughput. Divide by the share you really achieve.
+    ref: derived
+  - type: card
+    title: What the ideal leaves out
+    body: Idle hours, uneven traffic, prefill work behind every output token, communication, retries and egress.
+  - type: card
+    title: Prices move
+    body: Rental prices change monthly and InferenceX data may change. Re-check before using a figure in a budget.

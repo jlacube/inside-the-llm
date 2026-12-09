@@ -1,0 +1,45 @@
+id: overview
+nav: Overview
+heading: One block, repeated dozens of times.
+sub: Attention mixes tokens, a feed-forward layer or a mixture of experts transforms each one, and the KV cache
+  is what attention leaves behind. Three real models show three ways to build it.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: '[[P:block..mask]]'
+    title: Attention
+    body: The block, attention with real tensor shapes, and the causal mask that makes the KV cache possible.
+  - type: card
+    accent: true
+    cap: '[[P:kv..flash]]'
+    title: Memory for context
+    body: Sharing or compressing K and V, stretching positions, windowing layers, and never writing the T × T matrix.
+  - type: card
+    cap: '[[P:ffn..params]]'
+    title: Compute per token
+    body: The feed-forward layer, mixture of experts, load balancing, and total versus active parameters.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: Dense
+    title: Llama 3.1 70B
+    body: Every weight works on every token. The baseline every trick is measured against ([[p:llama]]).
+  - type: card
+    cap: MoE + MLA
+    title: DeepSeek-V3
+    body: 671B total, 37B active; compresses K and V into a small latent ([[p:deepseek]]).
+  - type: card
+    cap: MoE + hybrid attention
+    title: Beam
+    body: 501.3B total, 23.4B active; five local layers for every global one ([[p:beam]]).
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Where this comes from.** This guide expands board 2 of *LLM inference internals*. Shapes and sizes come
+    from each model''s published configuration; KV sizes, parameter counts and FLOPs are derived from them.'

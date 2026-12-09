@@ -1,0 +1,90 @@
+id: batching
+nav: Batch size vs latency
+heading: Batching buys throughput with latency.
+sub: One step reads the weights once for the whole batch, plus each sequence's KV. Throughput grows with the batch;
+  each user's stream slows down.
+blocks:
+- type: card
+  formula: t_step(B) = max( (weights + B × KV per sequence) ÷ bandwidth ,  B × FLOPs/token ÷ (peak × MFU) )
+  blocks:
+  - type: grid
+    template: 1.3fr 1fr
+    items:
+    - type: table
+      columns:
+      - label: Batch
+        n: true
+      - label: Bytes / step
+        n: true
+      - label: TPOT
+        n: true
+      - label: Per user
+        n: true
+      - label: Total
+        n: true
+      rows:
+      - - '1'
+        - 71 GB
+        - 1.9 ms
+        - 538 tok/s
+        - 538 tok/s
+      - - '16'
+        - 91 GB
+        - 2.4 ms
+        - 420 tok/s
+        - 6.7K tok/s
+      - - '64'
+        - 156 GB
+        - 4.1 ms
+        - 246 tok/s
+        - 15.8K tok/s
+      - - '256'
+        - 414 GB
+        - 10.8 ms
+        - 93 tok/s
+        - 23.8K tok/s
+      - - '512'
+        - 757 GB
+        - 19.7 ms
+        - 51 tok/s
+        - 26.0K tok/s
+    - type: bars
+      rows:
+      - label: B = 1
+        pct: 2
+        val: 538 tok/s
+      - label: B = 16
+        pct: 26
+        val: 6.7K
+      - label: B = 64
+        pct: 61
+        val: 15.8K
+      - label: B = 256
+        pct: 92
+        val: 23.8K
+        accent: true
+      - label: B = 512
+        pct: 100
+        val: 26.0K
+  after: Llama 3.1 70B, FP8 weights, BF16 KV, 4K-token contexts, 8×H200 (38.4 TB/s, 50% MFU). Weights 70 GB, KV
+    per 4K-token sequence 1.34 GB, compute 140 GFLOP per token against 7.9 PFLOP/s effective.
+  ref: derived
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 48×
+    body: more total throughput from batch 1 to 512, while each user's stream gets 10× slower.
+    ref: derived
+  - type: stat
+    big: 4.5 vs 10.8 ms
+    body: compute versus memory time at batch 256. Compute never becomes the limit here.
+    ref: derived
+  - type: stat
+    accent: true
+    big: past ~64
+    body: the **KV reads** dominate the step, not the weights and not the compute. FP8 KV halves that term.
+    ref: derived
+- type: strip
+  md: '**The SLO decides where you stop.** Pick the largest batch whose TPOT still meets the per-token latency you
+    promised; everything past it is throughput you cannot sell. [[P:checks]] makes that the second check.'

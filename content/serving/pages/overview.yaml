@@ -1,0 +1,47 @@
+id: overview
+nav: Overview
+heading: One loop turns a queue into tokens.
+sub: vLLM, SGLang, TensorRT-LLM and llama.cpp share the same skeleton. Follow one request through it, then the features
+  layered on the decode loop, then how to tune it.
+blocks:
+- type: flow
+  nodes:
+  - t: API server
+    x: Template, tokenize, stream
+  - t: Scheduler
+    x: Who runs this step
+    accent: true
+  - t: KV-cache manager
+    x: Blocks in and out
+  - t: Model runner
+    x: One forward pass
+  - t: Sampler
+    x: Logits to tokens
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: '[[P:anatomy..step]]'
+    title: The loop
+    body: Six parts and the engine step they run tens of times per second.
+  - type: card
+    accent: true
+    cap: '[[P:batching..preempt]]'
+    title: Memory and batching
+    body: Continuous batching, chunked prefill, paged KV, prefix caching and what happens when memory runs out.
+  - type: card
+    cap: '[[P:disagg..spec]]'
+    title: Scale and speed
+    body: Disaggregation, parallelism, CUDA graphs, quantization, structured output and speculation.
+  - type: card
+    cap: '[[P:knobs..engines]]'
+    title: Operate
+    body: The knobs that matter, what to watch, and four engines compared.
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Where this comes from.** This guide expands board 5 of *LLM inference internals*. Knob names are vLLM''s;
+    the other engines expose equivalents. Feature lists were checked in December 2026; engines change monthly.'

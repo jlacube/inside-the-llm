@@ -1,0 +1,49 @@
+- id: chen2021
+  short: Chen et al. 2021
+  title: Evaluating Large Language Models Trained on Code (pass@k estimator)
+  url: https://arxiv.org/abs/2107.03374
+  status: secondary
+- id: taubench
+  short: Yao et al. 2024
+  title: τ-bench (pass^k for agents), Sierra
+  url: https://arxiv.org/abs/2406.12045
+  status: secondary
+- id: mtbench
+  short: Zheng et al. 2023
+  title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+  url: https://arxiv.org/abs/2306.05685
+  status: secondary
+- id: landis
+  short: Landis & Koch 1977
+  title: The Measurement of Observer Agreement for Categorical Data, Biometrics
+  status: secondary
+- id: tessl
+  short: Tessl, Feb 2026
+  title: OpenAI moves beyond SWE-bench Verified
+  status: secondary
+- id: swebenchpro
+  short: Scale AI 2025
+  title: SWE-bench Pro
+  url: https://arxiv.org/abs/2509.16941
+  status: secondary
+- id: terminalbench
+  short: Terminal-Bench, ICLR 2026
+  title: Terminal-Bench
+  url: https://arxiv.org/abs/2601.11868
+  status: secondary
+- id: saturation
+  short: Benchmark saturation overview 2026
+  title: AI benchmark saturation in 2026 (secondary overview, buildmvpfast.com)
+  status: unverified
+- id: otel
+  short: OpenTelemetry GenAI conventions
+  title: GenAI semantic conventions (opentelemetry.io); 2026 status summary on dev.to
+  status: secondary
+- id: pydantic
+  short: Pydantic 2026
+  title: Best LLM evaluation tools (incl. 2026 ownership changes)
+  status: secondary
+- id: derived
+  short: Derived arithmetic
+  title: Numbers on the pass^k and statistics boards, computed from the formulas shown
+  status: derived

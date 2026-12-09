@@ -1,0 +1,7 @@
+id: sources
+nav: Sources
+heading: Sources.
+sub: Derived figures (KV sizes, parameter breakdown, FLOPs per token, Beam's KV at 128K) are arithmetic from the
+  published values. MHA and MQA rows on [[p:kv]] are a what-if on Llama's shape.
+blocks:
+- type: sources

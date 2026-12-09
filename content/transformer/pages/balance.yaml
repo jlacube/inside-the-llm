@@ -1,0 +1,45 @@
+id: balance
+nav: Load balancing
+heading: Keeping 256 experts equally busy.
+sub: 'An unbalanced MoE wastes hardware: overloaded experts become stragglers and idle ones waste memory. Two families
+  of fixes, and modern models combine them.'
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Auxiliary loss
+    formula: L_bal = α · N · Σ f_i · P_i
+    body: f_i — share of tokens sent to expert i. P_i — its mean router probability. The loss pushes gradients into
+      the router to even out load; too much of it hurts quality. The original fix from Switch Transformer-era models.
+  - type: card
+    accent: true
+    title: Auxiliary-loss-free bias
+    formula: select by s_i + b_i  ·  weight by s_i
+    body: 'A per-expert bias b_i shifts only **which** experts are chosen. After each step it drops by γ if the
+      expert was overloaded and rises by γ if underloaded. No extra gradient: the gating weights still come from
+      the unbiased scores.'
+    ref: deepseekv3
+- type: table
+  columns:
+  - Model
+  - Balancing
+  - Shared experts
+  rows:
+  - - DeepSeek-V3
+    - bias + an "extremely small" sequence-wise loss
+    - 1, every token passes through it
+  - - Beam
+    - bias (rate 10⁻³, cosine schedule) + sequence loss 5×10⁻⁴ + router z-loss 10⁻⁵
+    - none
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Router z-loss
+    body: Penalizes large router logits so they cannot grow without bound, which keeps routing numerically stable.
+    ref: beam
+  - type: card
+    title: Why serving cares
+    body: Balance at training time is what lets expert parallelism work at serving time. A hot expert makes its
+      GPU the straggler in every all-to-all.

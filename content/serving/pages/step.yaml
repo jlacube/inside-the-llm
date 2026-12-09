@@ -1,0 +1,45 @@
+id: step
+nav: The engine step
+heading: 'Every step: schedule, run, post-process.'
+sub: The loop runs tens of times per second. Its cost is dominated by the forward pass, but at small batch the CPU-side
+  scheduling and kernel launches show up too.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    cap: '01'
+    title: Schedule
+    body: |
+      Running (decoding) requests go first: one token each, more with speculative decoding.
+
+      The rest of the token budget admits waiting requests as prefill chunks, if the KV pool has free blocks.
+  - type: card
+    cap: '02'
+    title: Run
+    body: |
+      All sequences are flattened into one long "super-sequence" with position ids and a slot mapping into KV blocks. No padding.
+
+      One forward pass, often a replayed CUDA graph ([[p:graphs]]).
+  - type: card
+    cap: '03'
+    title: Post-process
+    body: |
+      Sample the next token of each sequence, append it, check stop conditions, stream it out.
+
+      Finished requests release their KV blocks back to the pool.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Prefill and decode share a step
+    body: vLLM V1 and SGLang treat both as "tokens to compute", so one batch mixes prompt chunks and decode tokens
+      ([[p:chunked]]).
+    ref:
+    - vllm-docs
+    - sglang
+  - type: card
+    title: Overlap scheduling
+    body: SGLang prepares step n+1 on the CPU while the GPU runs step n, so the GPU never waits on Python.
+    ref: sglang

@@ -1,0 +1,76 @@
+id: roofline
+nav: The roofline
+heading: Each GPU generation raises the ridge.
+sub: The roofline compares how much arithmetic a kernel does per byte it moves with what the GPU can sustain. Below
+  the ridge a kernel waits on memory; above it, on arithmetic.
+blocks:
+- type: grid
+  template: 1fr 1.15fr
+  items:
+  - type: card
+    title: Decode sits on the slope; prefill hits the roof.
+    blocks:
+    - type: diagram
+      src: roofline.svg
+    after: H200, FP8 dense. Batching moves decode up the slope; nothing moves batch-1 decode off it.
+    small: true
+  - type: stack
+    items:
+    - type: table
+      columns:
+      - GPU
+      - label: HBM
+        n: true
+      - label: Bandwidth
+        n: true
+      - label: FP8 dense
+        n: true
+      - label: FP4 dense
+        n: true
+      - label: FP8 ridge
+        n: true
+      rows:
+      - - H100
+        - 80 GB
+        - 3.35 TB/s
+        - 1,979 TF/s
+        - —
+        - ≈ 590
+      - - H200
+        - 141 GB
+        - 4.8 TB/s
+        - 1,979 TF/s
+        - —
+        - ≈ 412
+      - - B200
+        - 180 GB
+        - 8 TB/s
+        - 4,500 TF/s
+        - 9,000 TF/s
+        - ≈ 563
+      - - B300
+        - 268 GB
+        - 8 TB/s
+        - 4,500 TF/s
+        - 13,500 TF/s
+        - ≈ 563
+      caption: Specs — SemiAnalysis InferenceX chip pages. Ridge points (FLOP per byte) are derived.
+    - type: card
+      title: Ridge point
+      formula: ridge = peak FLOP/s ÷ bandwidth
+      body: Batch-1 decode sits near **2 FLOP/byte**, two hundred times below every ridge in the table.
+      ref:
+      - inferencex
+      - derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: The trend
+    body: Compute grows faster than bandwidth, so the ridge climbs. To use new GPUs well you need **bigger batches**,
+      **fewer bytes per weight** or **speculative decoding**, which turns idle FLOPs into extra tokens.
+  - type: card
+    title: B300 versus B200
+    body: More memory and more FP4 compute, the **same 8 TB/s**. For batch-1 decode it is no faster than B200; it
+      lets you hold bigger batches and longer contexts.

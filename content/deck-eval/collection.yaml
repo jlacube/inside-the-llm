@@ -1,6 +1,6 @@
 id: deck-eval
 title: Evaluating LLM systems, in depth
-order: 8
+order: 16
 description: >-
   Evaluating LLM systems as an executable spec: golden sets, metrics, pass@k versus pass^k, LLM judges and their calibration, statistics, agents and RAG, regression on inference changes, online evaluation, observability and tooling.
 kind: slide

@@ -1,0 +1,49 @@
+id: flash
+nav: FlashAttention
+heading: Never write the T × T matrix.
+sub: FlashAttention computes exact attention in tiles that fit in on-chip SRAM. The arithmetic is the same; the
+  trips to HBM are not.
+blocks:
+- type: grid
+  template: 1fr 1.2fr
+  items:
+  - type: card
+    title: One query block streams across the key/value blocks
+    blocks:
+    - type: cells
+      caption: key / value blocks →
+      rows:
+      - label: query block 1
+        cells: ssssss
+      - label: query block 2
+        cells: ssssss
+      - label: query block 3
+        cells: hh10
+        note: done · in SRAM · next
+      - label: query block 4
+        cells: '000000'
+    small: true
+  - type: card
+    accent: true
+    title: Four steps per query block
+    body: |
+      1. Load a block of queries into on-chip **SRAM**.
+      2. Stream key and value blocks past it, one tile at a time.
+      3. Keep a running max, sum and output: the softmax is built **online**.
+      4. Write only the final output back to **HBM**.
+    ref: flash
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 17.2 billion
+    body: entries in one head's score matrix at T = 128K — 32 GiB in BF16, if it were ever written.
+    ref: derived
+  - type: card
+    title: Exact, not approximate
+    body: As each key block arrives, the running maximum and normalizer are updated and the partial output rescaled,
+      so the full row of scores never has to exist at once.
+  - type: card
+    title: Where it matters most
+    body: It is a memory-traffic optimization, so it pays most in **prefill** and **long contexts**. Memory use
+      becomes linear in T.

@@ -1,6 +1,6 @@
 id: deck-decoding
 title: Decoding beyond one token
-order: 4
+order: 12
 description: >-
   Getting more than one token per pass: speculative decoding and its maths, why it is lossless, tree drafting, drafter families, diffusion language models and Next-Concept Modeling.
 kind: slide

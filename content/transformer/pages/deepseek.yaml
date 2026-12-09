@@ -1,0 +1,44 @@
+id: deepseek
+nav: DeepSeek-V3
+heading: 'DeepSeek-V3: MoE plus latent attention.'
+sub: 'Two independent savings stack: MoE cuts compute per token, MLA cuts memory per cached token.'
+blocks:
+- type: grid
+  template: 1.4fr 1fr
+  items:
+  - type: table
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Parameters
+      - 671B total · 37B active
+    - - Layers · width
+      - 61 (3 dense + 58 MoE) · 7,168
+    - - Attention
+      - MLA, 128 heads, latent 512 + RoPE key 64
+    - - Experts
+      - 256 routed + 1 shared, top-8, sigmoid
+    - - Routing
+      - top 4 of 8 groups, scale 2.5
+    - - Position
+      - RoPE θ = 10,000, YaRN ×40, to 128K
+    - - KV per token (BF16)
+      - ≈ 69 KiB
+    caption: Sources — DeepSeek-V3 technical report (arXiv 2412.19437) and its config.json.
+  - type: stack
+    items:
+    - type: card
+      accent: true
+      title: What to notice
+      body: Ten times the parameters of the dense baseline, half its per-token compute, and under a quarter of its
+        KV cache per token.
+      ref:
+      - deepseekv3
+      - derived
+    - type: card
+      title: Details
+      body: Expert FFNs are 2,048 wide; the three dense layers use an 18,432-wide FFN. Balancing uses the bias method
+        with a very small sequence-wise loss. Also trained with a multi-token-prediction objective, reused as a
+        drafter.
+      ref: deepseekv3

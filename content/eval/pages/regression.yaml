@@ -1,0 +1,46 @@
+id: regression
+nav: Inference changes
+heading: Every inference change is a deployment.
+sub: Quantization, engines, prompts and adapters all change outputs. Speculative decoding is the one change that,
+  done right, does not.
+blocks:
+- type: table
+  columns:
+  - Change
+  - What can break
+  - Check
+  rows:
+  - - Quantization
+    - Long-tail accuracy
+    - Task evals, KL vs BF16, % answers that flip
+  - - Engine or kernels
+    - Numerics, defaults, template
+    - Diff outputs at temperature 0, rerun evals
+  - - Speculative decoding
+    - 'Nothing in output: lossless'
+    - Acceptance length and latency only
+  - - Prompt or template
+    - The most common silent regression
+    - Full suite, paired with the old version
+  - - Model upgrade
+    - Format, refusals, tool-call style
+    - Full suite, safety suite, canary
+  - - LoRA or fine-tune
+    - Skills you did not train on
+    - Target evals plus a broad capability set
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Quantization is lossy
+    body: It needs both task accuracy and a distribution-level check, such as the KL divergence of next-token probabilities
+      against the full-precision model.
+  - type: card
+    accent: true
+    title: Speculation is not
+    body: With proper rejection sampling the output distribution is the target's, so the eval question is speed,
+      not quality.
+  - type: card
+    title: Identical is not identical
+    body: Floating-point non-associativity means even "identical" runs can differ by batch size. Compare distributions,
+      not single outputs.

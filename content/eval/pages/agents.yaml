@@ -1,0 +1,37 @@
+id: agents
+nav: Agents
+heading: 'Agents: grade the outcome, inspect the path.'
+sub: For agents the final state is the ground truth; the trajectory explains it. Measure both, with outcome as the
+  headline.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: Outcome
+    body: 'Check the end state in a sandbox: tests pass, the record changed, the ticket closed. This is the score.'
+    after: Report **pass^k** across repeated runs.
+  - type: card
+    title: Trajectory
+    body: Right tool, valid arguments, sensible order, no unsafe or wasted calls.
+    after: For debugging and guardrails, not the only score — many paths are valid.
+  - type: card
+    title: Efficiency
+    body: Turns, tokens, wall time and cost per resolved task; hand-offs to a human.
+    after: Two agents with equal success can differ **5×** in cost.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Environment-based evals
+    body: 'Reset a sandbox per run, let the agent act, check the end state. Public examples: τ²-bench, Terminal-Bench,
+      SWE-bench Pro, OSWorld.'
+    ref:
+    - taubench
+    - terminalbench
+    - swebenchpro
+  - type: card
+    title: Why both views
+    body: Grading only the trajectory punishes creative but correct solutions; grading only the outcome hides dangerous
+      steps that happened to work. Cost per resolved task matters too, because agents can loop.

@@ -1,0 +1,56 @@
+id: moe
+nav: Mixture of experts
+heading: A router picks k of N experts per token.
+sub: Each expert is a small SwiGLU block. The router is a single linear layer, so routing is cheap; what costs is
+  moving tokens to wherever their experts live.
+blocks:
+- type: flow
+  nodes:
+  - t: Token vector
+    x: after the norm
+  - t: 1 · Score experts
+    x: one logit per expert
+  - t: 2 · Gate
+    x: softmax or sigmoid
+  - t: 3 · Top-k
+    x: 8 of 256 experts run
+    accent: true
+  - t: 4 · Weighted sum
+    x: + shared expert, if any
+  - t: Add back
+    x: to the residual stream
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Softmax gate
+    body: Scores compete across all experts and sum to 1. The classic design (e.g. Mixtral, top-2 of 8).
+  - type: card
+    accent: true
+    title: Sigmoid gate
+    body: Each expert scored on its own; weights renormalized over the chosen k. DeepSeek-V3 and Beam.
+- type: table
+  columns:
+  - ''
+  - DeepSeek-V3
+  - Beam
+  rows:
+  - - Routed experts
+    - 256, top-8
+    - 256, top-8
+  - - Shared expert
+    - 1, every token passes through it
+    - none
+  - - Scoring
+    - sigmoid
+    - sigmoid
+  - - Routing limit
+    - 8 groups, top 4 allowed (experts span few nodes)
+    - —
+  - - Scaling factor
+    - '2.5'
+    - —
+  - - Expert width
+    - 2,048
+    - 2,560
+  caption: Sources — DeepSeek-V3 config.json and technical report; Beam technical report, Table 1.

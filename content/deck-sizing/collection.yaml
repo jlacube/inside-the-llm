@@ -1,6 +1,6 @@
 id: deck-sizing
 title: Sizing and performance engineering
-order: 3
+order: 11
 description: >-
   Four formulas and one roofline to estimate memory, latency, throughput and cost with a pencil, applied to three reference models, with three worked exercises.
 kind: slide

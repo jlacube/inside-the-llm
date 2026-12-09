@@ -1,0 +1,39 @@
+id: online
+nav: Online evaluation
+heading: Offline evals decide; online evals confirm.
+sub: Online evaluation answers the one question offline evals cannot — does it help real users.
+blocks:
+- type: flow
+  nodes:
+  - t: Shadow
+    x: Mirror real traffic to the new version; users only see the old one.
+  - t: Canary
+    x: 1–5% of traffic, automatic rollback on guardrail metrics.
+  - t: A/B test
+    x: Randomized split; outcome metric and sample size fixed in advance.
+    accent: true
+  - t: Ramp
+    x: Full rollout; failures sampled back into the golden set.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Explicit signals
+    body: Thumbs, ratings, comments. Sparse and skewed toward strong feelings.
+  - type: card
+    title: Implicit signals
+    body: Edits, copies, retries, regenerations, escalations, abandonment. Richer, noisier.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Shadow
+    body: Free of user risk; catches latency and cost surprises before anyone sees the new version.
+  - type: card
+    title: Canary
+    body: Limits the blast radius. The rollback trigger is decided before the canary starts.
+  - type: card
+    accent: true
+    title: A/B
+    body: The only way to measure user outcomes causally. Pre-register the metric and sample size, or you will stop
+      the test when it looks good.

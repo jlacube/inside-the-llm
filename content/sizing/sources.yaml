@@ -1,0 +1,28 @@
+- id: inferencex
+  short: SemiAnalysis InferenceX
+  title: Chip pages for H100, H200, B200, B300 (memory, bandwidth, dense FP8/FP4, AI Cloud TCO rates)
+  status: secondary
+- id: lambda
+  short: Lambda on-demand pricing
+  title: HGX H100 and HGX B200 list prices
+  status: secondary
+- id: llama31
+  short: Llama 3.1 model card
+  title: Llama 3.1 70B published configuration
+  status: secondary
+- id: deepseekv3
+  short: DeepSeek-V3 technical report
+  title: DeepSeek-V3 Technical Report, arXiv 2412.19437, and its config.json
+  status: secondary
+- id: beam
+  short: Beam technical report
+  title: Beam Model Technical Report, arXiv 2611.26358
+  status: secondary
+- id: baseten
+  short: Baseten listing, pricepertoken.com
+  title: Beam API price per 1M output tokens
+  status: secondary
+- id: derived
+  short: Derived arithmetic
+  title: Every memory, FLOP, latency, throughput and cost figure computed from the formulas on these boards
+  status: derived

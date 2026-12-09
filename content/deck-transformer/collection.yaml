@@ -1,6 +1,6 @@
 id: deck-transformer
 title: Anatomy of a transformer block
-order: 5
+order: 13
 description: >-
   One transformer block with real tensor shapes: attention and its mask, sharing K and V, MLA, positions and long context, sliding windows, FlashAttention, the FFN and mixture of experts, compared across Llama 3.1 70B, DeepSeek-V3 and Beam.
 kind: slide

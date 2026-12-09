@@ -1,0 +1,40 @@
+id: agents
+nav: Ontologies for agents
+heading: How agents use an ontology.
+sub: The shift — from retrieving text about the business to reasoning over a model of the business.
+blocks:
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: '01'
+    title: Shared vocabulary
+    body: Every agent reads "active customer" or "open exposure" from one governed definition, not from its own
+      guess.
+  - type: card
+    cap: '02'
+    title: Rules next to data
+    body: Thresholds, constraints and policies live on the entities they govern, so an agent sees the rule with
+      the fact.
+  - type: card
+    cap: '03'
+    title: Grounded tools
+    body: Tools take typed entities ("an Order"), so an action is checked against the model before it runs, and
+      logged against it after.
+  - type: card
+    accent: true
+    cap: '04'
+    title: One endpoint
+    body: 'The ontology is exposed to many agents through an API or MCP server: query, traverse, validate, act.'
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: One model for everyone
+    body: The same definitions serve analysts, reports and agents. A disputed number is then a disagreement about
+      one definition, not between two pipelines.
+  - type: card
+    tag: limits
+    title: The honest caveat
+    body: The ontology is only as good as its owners keep it. Governance is a job, not a feature — budget for it
+      like any other data product.

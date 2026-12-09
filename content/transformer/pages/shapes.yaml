@@ -1,0 +1,55 @@
+id: shapes
+nav: Attention in shapes
+heading: Attention, with real tensor shapes.
+sub: One layer of Llama 3.1 70B, B sequences of T tokens. 64 query heads × 128 dims = 8,192; 8 KV heads × 128 =
+  1,024.
+blocks:
+- type: grid
+  template: 1.5fr 1fr
+  items:
+  - type: table
+    columns:
+    - Step
+    - Weight
+    - Output shape
+    rows:
+    - - Input x
+      - —
+      - '`[B, T, 8192]`'
+    - - Queries Q = x·W_Q
+      - '`8192 × 8192`'
+      - '`[B, T, 64, 128]`'
+    - - Keys K = x·W_K
+      - '`8192 × 1024`'
+      - '`[B, T, 8, 128]`'
+    - - Values V = x·W_V
+      - '`8192 × 1024`'
+      - '`[B, T, 8, 128]`'
+    - - Scores Q·Kᵀ / √128
+      - each KV head serves 8 query heads
+      - '`[B, 64, T, T]`'
+    - - softmax(scores)·V
+      - —
+      - '`[B, 64, T, 128]`'
+    - - Concat · W_O
+      - '`8192 × 8192`'
+      - '`[B, T, 8192]`'
+    caption: Llama 3.1 70B, one layer. B = batch, T = tokens.
+  - type: stack
+    items:
+    - type: card
+      accent: true
+      title: K and V are the cache
+      formula: 2 × 8 × 128 × 2 B = 4 KiB per layer
+      body: Per token per layer in BF16, × 80 layers = **320 KiB per token**.
+      ref: derived
+    - type: card
+      title: Decode changes T
+      body: At decode, Q has T = 1 (the new token), but K and V span every cached token.
+    - type: card
+      title: Grouped-query attention
+      body: The query projection is 8,192 wide, keys and values 1,024 wide. 64 query heads share 8 key-value heads,
+        8 per group.
+- type: strip
+  md: '**The quadratic part** is the T × T score matrix. [[P:mask]] shows which half of it is used; [[P:flash]]
+    shows how FlashAttention avoids ever writing it to memory.'

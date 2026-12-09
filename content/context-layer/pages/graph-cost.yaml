@@ -1,0 +1,41 @@
+id: graph-cost
+nav: GraphRAG — cost and updates
+heading: Indexing costs; updates are the work.
+sub: The cost conversation decides most GraphRAG projects. Plan the update path before the first full index.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Where the cost goes
+    body: |
+      - One or more LLM calls per chunk for extraction, often with a second **"gleaning"** pass to catch missed entities.
+      - One LLM call per community report, at every level of the hierarchy.
+      - Embeddings for chunks, entities and reports.
+
+      Indexing costs many times more than vector RAG. Use a small model for extraction and test on a sample first.
+    ref: graphrag
+  - type: card
+    accent: true
+    title: Keeping it current
+    body: |
+      - **Incremental indexing** — extract only new or changed documents, merge into the graph.
+      - **Entity resolution** — the same customer under three spellings must become one node, or the graph splinters.
+      - **Re-summarize locally** — refresh only the communities the change touched.
+      - **Defer summaries** — LazyGraphRAG-style designs skip upfront reports and summarize at query time, keeping indexing close to vector RAG.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Pilot first
+    body: Index 1–5% of the corpus, measure tokens per document, then extrapolate the full cost before committing.
+  - type: card
+    title: Cheaper-update designs
+    body: LightRAG and HippoRAG 2 were designed partly around cheaper updates ([[p:market]]).
+    ref:
+    - lightrag
+    - hipporag2
+  - type: card
+    title: Permissions travel with facts
+    body: An entity extracted from a restricted document must carry that document's access label, or the graph leaks
+      what the source protected.

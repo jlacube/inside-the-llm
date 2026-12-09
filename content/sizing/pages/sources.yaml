@@ -1,0 +1,20 @@
+id: sources
+nav: Sources and assumptions
+heading: Where the numbers come from.
+sub: Specs and prices as retrieved in December 2026. Re-check before using any figure in a budget.
+blocks:
+- type: sources
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Derived
+    body: |
+      - Every memory, FLOP, latency, throughput and cost figure is arithmetic from the formulas shown.
+      - All throughput is an idealized ceiling: no communication, kernel or scheduling losses.
+  - type: card
+    title: Assumed
+    body: |
+      - Beam's KV bound (≤ 40 KiB per token) is an assumption, not a published number.
+      - MoE expert coverage assumes uniform, independent routing.
+      - 4-bit sizes assume 4.5 bits per weight (one FP8 scale per 16 values).

@@ -1,0 +1,58 @@
+id: kv
+nav: Sharing K and V
+heading: Four ways to shrink the KV cache.
+sub: Decode re-reads the whole cache every step. A smaller cache means longer contexts and bigger batches on the
+  same GPU.
+blocks:
+- type: table
+  columns:
+  - Scheme
+  - What is stored per token, per layer
+  - label: Per layer
+    n: true
+  - label: At 128K tokens
+    n: true
+  - Seen in
+  rows:
+  - - MHA
+    - K and V for every one of 64 heads
+    - 32 KiB
+    - 320 GiB
+    - early GPT-style models
+  - - MQA
+    - one K and one V for all heads
+    - 0.5 KiB
+    - 5 GiB
+    - PaLM, some small models
+  - - GQA
+    - 8 K/V heads, 8 query heads each
+    - 4 KiB
+    - 40 GiB
+    - Llama 3.1 70B, Beam
+  - - MLA
+    - 512-dim latent + 64-dim RoPE key
+    - 1.1 KiB
+    - 8.6 GiB
+    - DeepSeek-V3
+  caption: 'Per sequence, BF16. MHA, MQA and GQA rows hold Llama 3.1 70B''s shape fixed (64 query heads × 128 dims,
+    80 layers) to isolate head sharing. MLA row: DeepSeek-V3''s own 61 layers, (512 + 64) values × 2 bytes.'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: The formula
+    formula: bytes = 2 × kv_heads × head_dim × bytes/value
+    body: Per token, per layer. Multiply by layers and by context length for one sequence's cache.
+    ref: derived
+  - type: card
+    title: Sharing
+    body: Going from full multi-head to 8 groups cuts the cache **8×** with little quality cost. One shared head
+      cuts it **64×** but costs quality.
+  - type: card
+    accent: true
+    title: Compressing
+    body: MLA takes a different route — compress rather than share — and lands between MQA and GQA in size while
+      keeping per-head expressiveness ([[p:mla]]).
+- type: strip
+  md: '**A third route** is to keep the cache only for a window of recent tokens in most layers. Beam does that
+    ([[p:window]]); combined with GQA it gets the cache of a long context down to a few GiB.'

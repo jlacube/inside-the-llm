@@ -1,0 +1,69 @@
+id: models
+nav: Reference models
+heading: Three architectures, one set of formulas.
+sub: A dense model, a large MoE with compressed attention and a large MoE with mostly local attention. The formulas
+  are the same; which term dominates is not.
+blocks:
+- type: table
+  columns:
+  - ''
+  - Llama 3.1 70B
+  - DeepSeek-V3
+  - Beam
+  rows:
+  - - Design
+    - Dense
+    - MoE + MLA
+    - MoE + hybrid attention
+  - - Total / active parameters
+    - 70B / 70B
+    - 671B / 37B
+    - 501.3B / 23.4B
+  - - Layers
+    - 80 dense
+    - 3 dense + 58 MoE
+    - 3 dense + 49 MoE
+  - - Experts per MoE layer
+    - none
+    - 256 routed + 1 shared, top-8
+    - 256 routed, top-8
+  - - KV cache per token (BF16)
+    - 320 KiB
+    - ≈ 69 KiB
+    - 4 KiB per global layer
+  - - Max context
+    - 128K
+    - 128K
+    - 1M input
+  caption: Sources — Llama 3.1 model card · DeepSeek-V3 technical report · Beam technical report.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Llama 3.1 70B — the dense baseline
+    formula: 2 × 80 × 8 × 128 × 2 B = 320 KiB
+    body: K and V, 80 layers, 8 KV heads of 128 dimensions, 2 bytes each. Every weight works on every token, so
+      **FLOPs** dominate.
+    ref:
+    - llama31
+    - derived
+  - type: card
+    title: DeepSeek-V3 — what MLA does to the cache
+    formula: (512 + 64) × 2 B × 61 ≈ 69 KiB
+    body: Each layer caches one 512-value latent plus a 64-value RoPE key instead of full K and V. The cache shrinks
+      almost five times; **memory for weights** dominates.
+    ref:
+    - deepseekv3
+    - derived
+  - type: card
+    accent: true
+    title: Beam — mostly local attention
+    formula: 4 KiB × global layers
+    body: Five local layers (512-token window) per global layer. Only the global layers grow with context, so **long
+      contexts** stay cheap.
+    ref:
+    - beam
+    - derived
+- type: strip
+  md: '**Which term dominates:** FLOPs for the dense model, weight memory for the large MoEs, KV cache for long
+    contexts. Keep the three in mind; every board uses them.'

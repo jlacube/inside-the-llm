@@ -1,0 +1,32 @@
+id: preempt
+nav: Preemption
+heading: 'When memory runs out: preempt.'
+sub: Decode grows every running request by one token per step. When the block pool is empty, the scheduler must
+  evict someone, usually the lowest-priority or newest request.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: Recompute
+    body: Free the victim's blocks and put it back in the waiting queue. When it returns, its prefill runs again,
+      often partly served from the prefix cache.
+    after: '**vLLM V1''s only mode** — GPU↔CPU swapping was removed.'
+    ref: vllm-docs
+  - type: card
+    title: Swap
+    body: Copy the victim's blocks to CPU memory over PCIe, copy them back later. Saves compute, costs bandwidth
+      and host RAM, and stalls on the copy.
+    after: Older engines. Tiered KV offload (CPU, SSD) revives the idea for prefix reuse rather than preemption.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Read the counter
+    body: A rising preemption rate means the KV pool is too small for the batch you admit. Raise the memory fraction,
+      lower `max_num_seqs`, store KV in FP8, or add GPUs.
+  - type: card
+    title: Safety valve, not a mode
+    body: Occasional preemptions are fine. A steady stream wastes compute on repeated prefills and inflates tail
+      latency.

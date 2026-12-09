@@ -1,0 +1,28 @@
+id: serving
+title: Inside a serving engine
+order: 7
+description: 'The scheduler, the KV-cache manager and the kernels that turn one GPU and a queue of requests into
+  thousands of tokens per second: the engine step, continuous batching, chunked prefill, PagedAttention, prefix
+  caching, preemption, disaggregation, parallelism, CUDA graphs, quantization, structured output, speculative decoding,
+  the knobs that matter and four engines compared.'
+kind: board
+kicker: Serving field guide
+footer: Inside a serving engine
+pages:
+- overview
+- anatomy
+- step
+- batching
+- chunked
+- paged
+- prefix
+- preempt
+- disagg
+- parallel
+- graphs
+- quant
+- structured
+- spec
+- knobs
+- engines
+- sources

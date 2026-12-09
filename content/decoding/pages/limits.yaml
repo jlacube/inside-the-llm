@@ -1,0 +1,46 @@
+id: limits
+nav: Where speculation stops paying
+heading: Speculation pays only while compute sits idle.
+sub: Every verified-but-rejected draft token costs compute. At small batch that compute was free; at large batch
+  other users needed it.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: Small batch
+    title: Clear win
+    body: Memory-bound; verify tokens ride along for free. The speed-ups on [[p:maths..dflash]] live here.
+  - type: card
+    cap: Large batch, short context
+    title: Gains shrink
+    body: The batch already fills the cores. Every rejected draft token now costs real compute that other users
+      needed.
+  - type: card
+    accent: true
+    cap: Large batch, long context
+    title: Back in the game
+    body: Reading the KV cache dominates and grows with batch × length, so decode turns memory-bound again.
+- type: grid
+  cols: 2
+  items:
+  - type: stat
+    big: 1.38×
+    body: EAGLE-3 throughput at batch 64 in SGLang, far below its batch-1 speed-up.
+    ref: eagle3
+  - type: stat
+    accent: true
+    big: up to 2.51×
+    body: MagicDec for Llama 3.1 8B at batch 32–256 on long contexts, with a draft model that uses a sparse KV cache.
+    ref: magicdec
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: What engines do
+    body: Shorten k or switch speculation off as load rises (dynamic speculation), and cap the tree size per request
+      when the batch fills.
+  - type: card
+    title: The operational rule
+    body: Measure speed-up at **your production batch size and context length**, not at batch 1. A 3× demo can be
+      a 1.1× deployment.

@@ -1,0 +1,51 @@
+id: ex-moe
+nav: Exercise 2 · large MoE, one node
+heading: DeepSeek-V3 on 8×H200.
+sub: Hint — the MoE batch formula from [[p:moe]].
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Given
+    body: |
+      - FP8 weights: 671 GB, of which ≈ 654 GB are routed experts · 37 GB active per token
+      - MLA KV: ≈ 69 KiB per token (BF16)
+      - 8×H200: 1,128 GB · 38.4 TB/s in aggregate
+      - Keep 10% headroom · 256 experts, top-8
+    after: 654 GB = 3 matrices × 7,168 × 2,048 per expert × 256 experts × 58 MoE layers. The rest (attention, shared
+      experts, embeddings, dense layers) is about 17 GB.
+    small: true
+    ref:
+    - deepseekv3
+    - derived
+  - type: card
+    accent: true
+    title: Find
+    body: |
+      - **A.** How many 32K-token sequences fit?
+      - **B.** The batch-1 decode ceiling, ignoring communication.
+      - **C.** At batch 64 with 32K contexts: share of experts read per step, TPOT, total tokens/s.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: A · fit
+    title: ≈ 149 sequences
+    body: 1,128 − 113 − 671 ≈ 344 GB for KV. One 32K sequence = 32,768 × 70,272 B ≈ 2.30 GB.
+    small: true
+  - type: card
+    cap: B · batch 1
+    title: ≤ ~1,040 tok/s
+    body: 37 GB ÷ 38.4 TB/s ≈ 0.96 ms per token — if all-to-all were free.
+    small: true
+  - type: card
+    cap: C · batch 64
+    title: ≈ 3.4K tok/s total
+    body: 1 − (31/32)^64 ≈ 87% of experts ≈ 568 GB, + 17 GB other weights + 64 × 2.30 GB KV ≈ 733 GB ÷ 38.4 TB/s
+      ≈ 19 ms; ≈ 52 tok/s per user.
+    small: true
+- type: strip
+  md: '**Fast alone, heavy in a crowd.** Active parameters set the speed of one stream. At real batch sizes an MoE
+    streams nearly its full weight every step, so serious MoE serving spreads experts across many more GPUs to add
+    bandwidth. Real numbers will be lower: all-to-all time and kernel efficiency are left out.'

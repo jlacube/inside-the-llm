@@ -1,0 +1,45 @@
+id: overview
+nav: Overview
+heading: Agents fail on context, not on models.
+sub: A frontier model reasons well over what it is shown. In an enterprise, the hard part is showing it the right
+  facts, with the right meaning, that this user is allowed to see.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    cap: 01 · find
+    title: Find
+    body: The relevant facts are spread across documents, tables, tickets and logs, far beyond any context window.
+  - type: card
+    cap: 02 · mean
+    title: Mean
+    body: '"Active customer" or "exposure" means one precise thing in the business. The model must read it that
+      way every time.'
+  - type: card
+    accent: true
+    cap: 03 · govern
+    title: Govern
+    body: Answers and actions must respect permissions, lineage and business rules, and be explainable afterwards.
+- type: card
+  title: The path through this guide
+  blocks:
+  - type: flow
+    nodes:
+    - t: Vector
+      x: Similar text, fast and cheap ([[p:vector..failures]])
+    - t: Hybrid
+      x: Keyword + dense + structured, fused and reranked ([[p:hybrid]])
+    - t: Graph
+      x: Entities, relations, communities ([[p:graph-index..graph-cost]])
+    - t: Ontology
+      x: Governed meaning agents can act on ([[p:onto-kg..agents]])
+      accent: true
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**The context layer** is everything between raw enterprise data and the prompt: retrieval, structure, meaning
+    and policy. This guide expands board 15 of *LLM inference internals*.'

@@ -1,0 +1,66 @@
+id: checks
+nav: Sizing a deployment
+heading: Four checks, in this order.
+sub: Memory is a hard wall, TPOT bounds the batch, TTFT bounds the prompt handling, and only then does demand set
+  the number of replicas.
+blocks:
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: 1 · fit
+    title: Does it fit?
+    formula: GPUs ≥ (weights + concurrency × context × KV/token) ÷ (HBM × 0.85)
+    body: 0.85 leaves headroom for activations, CUDA graphs and fragmentation. Engines expose it as a memory-utilization
+      setting.
+  - type: card
+    cap: 2 · TPOT
+    title: How big a batch?
+    body: The largest batch B with **t_step(B)** under the target, e.g. 30 ms per token ([[p:batching]]).
+  - type: card
+    cap: 3 · TTFT
+    title: How fast the first token?
+    body: Prefill at your prompt length plus queueing ([[p:prefill]]). Too slow? Chunked prefill, prefix caching
+      or a separate prefill pool.
+  - type: card
+    accent: true
+    cap: 4 · replicas
+    title: How many copies?
+    body: Peak tokens/s ÷ throughput per replica at that B, plus **20–30% headroom** for bursts and failures.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Levers, by the check they relieve
+    blocks:
+    - type: table
+      columns:
+      - Lever
+      - Relieves
+      - Costs
+      rows:
+      - - FP8 or 4-bit weights
+        - Fit, TPOT
+        - A quality check per format
+      - - FP8 KV cache
+        - Fit, TPOT at large batch
+        - Small accuracy risk on long contexts
+      - - More GPUs per replica (TP)
+        - Fit, TPOT
+        - Communication in every layer
+      - - Prefix caching
+        - TTFT
+        - Memory for the cache
+      - - Chunked prefill
+        - TTFT of others
+        - Slightly slower prefill
+      - - Speculative decoding
+        - TPOT at small batch
+        - Drafter memory and compute
+  - type: card
+    title: Common mistakes
+    body: |
+      - Sizing from **active** parameters: the MoE does not fit.
+      - Forgetting that KV grows with **context**, not just with users.
+      - Quoting **batch-1** speed as capacity, or **max-batch** throughput as user experience.
+      - Ignoring headroom: the engine, CUDA graphs and fragmentation take their share.

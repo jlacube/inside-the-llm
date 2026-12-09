@@ -1,0 +1,58 @@
+id: batching
+nav: Continuous batching
+heading: Continuous batching keeps GPUs full.
+sub: Decode is memory-bound, so every extra sequence in the step shares the same weight reads. Keeping the batch
+  full is most of the throughput an engine has to give.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Static batching
+    blocks:
+    - type: cells
+      caption: each cell is one engine step →
+      rows:
+      - label: req A
+        cells: '111000000000'
+      - label: req B
+        cells: '111111111111'
+      - label: req C
+        cells: '111111000000'
+      - label: req D
+        cells: '111111111000'
+    after: The batch runs until its longest request ends. Finished slots sit idle; new requests wait for the next
+      batch.
+    small: true
+  - type: card
+    accent: true
+    title: Continuous batching
+    blocks:
+    - type: cells
+      caption: each cell is one engine step →
+      rows:
+      - label: slot 1
+        cells: 111q11111q11
+      - label: slot 2
+        cells: '111111111111'
+      - label: slot 3
+        cells: 111111q11111
+      - label: slot 4
+        cells: 111111111q11
+    after: Requests join and leave at every step (bright — a newly admitted request). Also called in-flight or iteration-level
+      batching.
+    small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Before 2023
+    body: Static batching was the norm in the FasterTransformer era. Short requests waited for long ones, and the
+      GPU idled in between.
+  - type: card
+    title: Iteration-level scheduling
+    body: Orca introduced scheduling per step instead of per batch. Every engine in this guide does it now.
+    ref: orca
+  - type: card
+    title: Same idea, four names
+    body: vLLM and SGLang continuous batching; TensorRT-LLM **in-flight batching**; llama.cpp server **slots**.

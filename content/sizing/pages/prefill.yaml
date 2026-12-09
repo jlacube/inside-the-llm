@@ -1,0 +1,72 @@
+id: prefill
+nav: Formula 3 · prefill time
+heading: Prefill is a compute problem.
+sub: All prompt tokens go through the layers together, so the GPU runs large matrix-matrix products near its compute
+  peak.
+blocks:
+- type: grid
+  template: 1fr 1.2fr
+  items:
+  - type: card
+    accent: true
+    title: The formula
+    formula: t_prefill ≈ prompt tokens × FLOPs/token ÷ (peak × MFU)
+    body: |
+      **MFU**, model FLOPs utilization, is the share of peak you actually get: **40–60% is good**.
+
+      Spread over 8 GPUs, divide by about 8, minus communication.
+  - type: card
+    title: A 10K-token prompt
+    blocks:
+    - type: table
+      columns:
+      - Model
+      - label: Work
+        n: true
+      - label: Time
+        n: true
+      rows:
+      - - Llama 3.1 70B
+        - 1,400 TFLOP
+        - ≈ 1.4 s
+      - - DeepSeek-V3
+        - 740 TFLOP
+        - ≈ 0.75 s
+      - - Beam
+        - 470 TFLOP
+        - ≈ 0.47 s
+    after: 'Compute only, one H200 at FP8 (1,979 TFLOP/s dense) and 50% MFU. The MoEs do not fit on one H200: the
+      point is the compute, not the placement.'
+    ref:
+    - inferencex
+    - derived
+- type: card
+  title: What the user waits for first
+  blocks:
+  - type: flow
+    nodes:
+    - t: Queueing
+      x: Waiting for a slot in the batch
+    - t: Prefill
+      x: The whole prompt
+      compute-bound: null
+      accent: true
+    - t: First decode step
+      x: The first output token
+    - t: = TTFT
+      x: Time to first token
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Prefix caching skips it
+    body: A cached prefix (system prompt, documents, earlier turns) skips its prefill entirely. Long prompts are
+      where it pays most.
+  - type: card
+    title: Chunked prefill shares it
+    body: Splitting a long prompt into chunks lets decode steps of other users run in between, so one long prompt
+      does not freeze everyone's stream.
+  - type: card
+    title: A prefill pool isolates it
+    body: Disaggregated serving runs prefill on its own GPUs and ships the KV cache to decode GPUs. [[P:checks]]
+      says when that is worth it.

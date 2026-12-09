@@ -1,0 +1,26 @@
+id: context-layer
+title: The enterprise context layer
+order: 6
+description: 'How agents find the right enterprise facts and act on governed business meaning: vector RAG and its
+  six failure modes, hybrid retrieval with fusion and reranking, GraphRAG indexing, querying and cost, ontologies
+  versus knowledge graphs, the standards behind them, how agents use an ontology, retrieval evaluation, the market,
+  a reference architecture and a decision guide.'
+kind: board
+kicker: Context layer field guide
+footer: The enterprise context layer
+pages:
+- overview
+- vector
+- failures
+- hybrid
+- graph-index
+- graph-query
+- graph-cost
+- onto-kg
+- standards
+- agents
+- evaluation
+- market
+- architecture
+- decide
+- sources

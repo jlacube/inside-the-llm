@@ -1,0 +1,36 @@
+id: disagg
+nav: Disaggregation
+heading: Prefill and decode on separate GPUs.
+sub: Prefill is compute-bound and bursty; decode is bandwidth-bound and steady. Disaggregation gives each its own
+  pool and moves the KV cache between them.
+blocks:
+- type: flow
+  nodes:
+  - t: Router
+    x: Picks a prefill and a decode instance per request.
+  - t: Prefill pool
+    x: Compute-bound. Larger TP, big token budgets.
+  - t: KV transfer
+    x: Blocks move over RDMA or NVLink (NIXL, UCX), overlapped with compute.
+    accent: true
+  - t: Decode pool
+    x: Bandwidth-bound. Many sequences, steady TPOT.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: What it buys
+    body: No prefill stalls in decode streams. TTFT and TPOT tuned separately, each pool sized on its own.
+  - type: card
+    title: What it costs
+    body: KV bytes on the wire, more moving parts. vLLM's docs say it "does not inherently improve throughput".
+    ref: vllm-docs
+  - type: card
+    accent: true
+    title: Evidence
+    body: 'TensorRT-LLM: **1.4–1.8×** over aggregated serving for DeepSeek-R1 on GB200, **1.6–2.5×** with MTP. Best
+      for long inputs. NVIDIA''s own figures for specific settings.'
+    ref: trtllm-disagg
+- type: strip
+  md: '**Who ships it.** vLLM through KV connectors (the connector API is still marked experimental), llm-d orchestrating
+    P/D across vLLM pods, SGLang, and TensorRT-LLM with Dynamo.'

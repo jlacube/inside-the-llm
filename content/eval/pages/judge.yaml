@@ -1,0 +1,29 @@
+id: judge
+nav: LLM-as-judge
+heading: Design an LLM judge like a classifier.
+sub: An LLM judge is a model making a classification. Treat it like one — a narrow question, labelled examples,
+  a measured error rate.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Design
+    body: |
+      - **One criterion per call**, answered yes or no (or a 3-level scale), not a 1–10 score.
+      - **A rubric with examples** — one passing and one failing answer per criterion.
+      - **Reason, then verdict** — ask for the justification before the label.
+      - **A reference answer** when one exists; the judge compares instead of guessing.
+      - **Pin it** — judge model, prompt and temperature are versioned like code.
+  - type: card
+    accent: true
+    title: Known biases
+    body: |
+      - **Position** — in pairwise mode it favours one slot. Run both orders; a disagreement counts as a tie.
+      - **Verbosity** — longer answers win. Control for length, or score criteria rather than overall quality.
+      - **Self-preference** — a model rates its own family higher. Use another family or a panel of judges.
+      - **Drift** — a new judge version shifts every score. Recalibrate on each change.
+    ref: mtbench
+- type: strip
+  md: '**The most common mistake** is a single holistic score from the same model family that produced the answer.
+    The four biases have been documented since 2023 and all have simple mitigations.'

@@ -1,0 +1,47 @@
+id: separate
+nav: Drafters apart from the target
+heading: Drafters that stand apart from the target.
+sub: The first drafter families sit outside the target, or reuse it without adding heads. They are simple to deploy
+  and their weaknesses are easy to see.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: available
+    title: Draft model
+    body: |
+      A small LLM sharing the target's tokenizer, e.g. a 1B drafting for a 70B. The original 2023 recipe.
+
+      - **Trained:** off the shelf, or distilled on the target's own outputs to lift α.
+      - **Catch:** c is not small; a second model to serve and keep in sync after every fine-tune of the target.
+    ref: leviathan2023
+  - type: card
+    tag: available
+    title: N-gram / prompt lookup
+    body: |
+      Copy the continuation of a matching n-gram from the prompt or earlier output.
+
+      - **Trained:** nothing; c ≈ 0.
+      - **Shines:** code edits, summaries, RAG answers that quote their sources — wherever the output repeats the input.
+  - type: card
+    accent: true
+    tag: available
+    title: Self-speculative
+    body: |
+      The target's own early layers draft; the full stack verifies (LayerSkip).
+
+      - **Trained:** layer dropout plus an early-exit loss so shallow layers can predict tokens.
+      - **Plus:** no extra weights; draft and verify share compute and cache.
+    ref: layerskip
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Training-free variants
+    body: '**Lookahead / Jacobi decoding** guesses a whole span, then iterates it in parallel until it stops changing.
+      No drafter at all, modest gains.'
+  - type: card
+    title: Where they fall short
+    body: A separate model pays a real c. Prompt lookup only helps when text repeats. Early exit needs a specially
+      trained model. The next family fixes all three by reading the target's own hidden states.

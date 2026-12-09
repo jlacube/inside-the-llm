@@ -1,0 +1,35 @@
+id: structured
+nav: Structured output
+heading: Structured output is a token mask.
+sub: The engine compiles a schema into an automaton and, at every step, masks every token that would break it.
+blocks:
+- type: flow
+  nodes:
+  - t: Schema
+    x: JSON schema, regex or grammar in the request.
+  - t: Compile
+    x: To an automaton, asynchronously; the request waits.
+  - t: Mask
+    x: 'Each step: a bitmask of allowed tokens; the rest get −∞ logits.'
+    accent: true
+  - t: Advance
+    x: Sample, then move the automaton on that token.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Backends
+    body: xgrammar (common default), guidance, outlines; llama.cpp uses GBNF grammars. Masks for tokens whose validity
+      does not depend on context are precomputed.
+  - type: card
+    title: In vLLM
+    body: The structured-output manager compiles grammars in the background and fills a packed 32-bit bitmask each
+      step, which the sampler expands to vocabulary size.
+    ref: vllm-anatomy
+  - type: card
+    accent: true
+    title: Costs and limits
+    body: Compile time for large schemas, a mask per step, and a model forced into a shape it would not choose can
+      lose quality. It guarantees the **format**, not the facts.
+- type: strip
+  md: '**Tool calling** in OpenAI-style APIs usually rides on the same machinery.'

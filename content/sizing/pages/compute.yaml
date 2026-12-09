@@ -1,0 +1,46 @@
+id: compute
+nav: Formula 2 · compute per token
+heading: Each active weight does one multiply and one add.
+sub: A matrix-vector product touches each weight once. Attention adds a term that grows with how many past tokens
+  each new token reads.
+blocks:
+- type: grid
+  template: 1.2fr 1fr
+  items:
+  - type: card
+    accent: true
+    title: The formula
+    formula: FLOPs/token ≈ 2 × active parameters + 4 × layers × d_attn × context
+    body: |
+      - The first term is the **matrix work**: one multiply and one add per active weight.
+      - The second is **attention**: each layer scores the new token against every cached key and mixes the
+        values, about 4 FLOPs per attention dimension per past token.
+      - At a few thousand tokens of context the attention term is negligible. At hundreds of thousands it
+        dominates, which is why long-context models change attention (local windows, compressed caches).
+    ref: derived
+  - type: stack
+    items:
+    - type: stat
+      big: ≈ 140 GFLOP
+      body: per token for Llama 3.1 70B — the smallest model costs the most.
+      ref: derived
+    - type: stat
+      big: ≈ 74 GFLOP
+      body: for DeepSeek-V3, ten times Llama's size but half its compute per token.
+      ref: derived
+    - type: stat
+      accent: true
+      big: ≈ 47 GFLOP
+      body: for Beam, 23.4B active out of 501.3B.
+      ref: derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: MoE decouples size from compute
+    body: 'Total parameters set memory ([[p:memory]]); active parameters set FLOPs. That is the whole economic case
+      for mixture of experts: more knowledge stored for the same arithmetic per token.'
+  - type: card
+    title: Where FLOPs matter and where they do not
+    body: 'FLOPs set **prefill** time ([[p:prefill]]), where many tokens share each weight read. For **decode**
+      at small batch they barely matter: the GPU waits on memory ([[p:decode]]).'

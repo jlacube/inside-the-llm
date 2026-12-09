@@ -1,0 +1,53 @@
+id: market
+nav: The market, December 2026
+heading: Who builds the context layer.
+sub: Status as of December 2026. Preview features change; check vendor documentation before committing.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    cap: Preview
+    title: Microsoft Fabric IQ · Ontology
+    body: Entity types, relationships, rules and metrics bound to OneLake data; a Graph (preview) for multi-hop
+      queries; agents grounded in it. Further updates, including agent and MCP integration, announced at FabCon
+      Barcelona in September 2026.
+    ref:
+    - fabriciq
+    - gartner
+  - type: card
+    cap: Startup · seed
+    title: Graphon AI
+    body: A "pre-model intelligence layer" mapping relations across documents, logs and databases with graphon functions,
+      before the LLM sees them. $8.3M seed, May 2026; founded by Arbaaz Khan, formerly at Amazon.
+    ref: graphon
+  - type: card
+    cap: Open specification
+    title: Neo4j Ontology Graph Spec
+    body: A machine-readable, JSON-Schema-validated format to describe an ontology once and reuse it across graphs,
+      apps and agents. Open source.
+    ref: neo4j
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: available
+    title: Microsoft GraphRAG
+    body: Leiden communities and reports; local, global and DRIFT search.
+    ref:
+    - graphrag
+    - drift
+  - type: card
+    tag: available
+    title: LightRAG
+    body: Two-level retrieval; incremental updates without a rebuild.
+    ref: lightrag
+  - type: card
+    tag: available
+    title: HippoRAG 2
+    body: Graph plus passages, ranked with Personalized PageRank.
+    ref: hipporag2
+- type: strip
+  md: '**Research-grade libraries.** The three open-source projects are a good place to learn and prototype; production
+    use needs your own evaluation on your own questions ([[p:evaluation]]).'

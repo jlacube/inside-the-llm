@@ -1,0 +1,46 @@
+id: overview
+nav: Overview
+heading: Evals are the executable spec of an AI system.
+sub: A prompt, a model or a quantization level is never "done". What stays stable is the list of behaviours you
+  require, each one checked by a case you can run.
+blocks:
+- type: flow
+  nodes:
+  - t: 01 · Requirement
+    x: '"Refunds over €500 are escalated to a human."'
+  - t: 02 · Eval cases
+    x: Real and synthetic tickets around the €500 line.
+  - t: 03 · Threshold
+    x: ≥ 99% escalated, 0 auto-refunds above the line.
+  - t: 04 · Release gate
+    x: Every change runs the suite; a miss blocks the release.
+    accent: true
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: '[[P:taxonomy..golden]]'
+    title: What to test on
+    body: Five kinds of eval, why public benchmarks saturate, and how to build a golden set from real traffic.
+  - type: card
+    accent: true
+    cap: '[[P:metrics..stats]]'
+    title: How to score
+    body: Metrics, pass@k versus pass^k, LLM judges and their calibration, and the statistics of a real gain.
+  - type: card
+    cap: '[[P:agents..regression]]'
+    title: Systems
+    body: Agents, RAG, and every inference change treated as a deployment.
+  - type: card
+    cap: '[[P:online..maturity]]'
+    title: Production
+    body: Online evaluation, traces, tooling, and a maturity model to place your team.
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Where this comes from.** This guide expands board 12 of *LLM inference internals*. It is for engineers
+    who already ship LLM features and need a rigorous way to decide whether a change is an improvement. You cannot
+    unit-test a probabilistic system line by line, but you can test its behaviour.'

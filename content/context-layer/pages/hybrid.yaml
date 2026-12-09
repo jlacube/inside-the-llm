@@ -1,0 +1,58 @@
+id: hybrid
+nav: Hybrid RAG
+heading: 'Hybrid RAG: three lanes, one ranking.'
+sub: Keyword, dense and structured retrievers each miss different things. Fuse their rankings, then rerank the shortlist
+  with a model that reads question and passage together.
+blocks:
+- type: grid
+  template: 1fr 1fr 1fr 1.6fr
+  items:
+  - type: card
+    cap: Lane 1
+    title: Keyword · BM25
+    body: Exact terms, IDs, rare words.
+  - type: card
+    cap: Lane 2
+    title: Dense · vectors
+    body: Paraphrase and meaning.
+  - type: card
+    cap: Lane 3
+    title: Structured · SQL / graph
+    body: Facts, numbers, relations.
+  - type: flow
+    nodes:
+    - t: Fuse
+      x: Rank fusion
+    - t: Rerank
+      x: Cross-encoder on ~50–100
+    - t: Top-k
+      x: A short, precise context
+      accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: Reciprocal rank fusion
+    formula: score(d) = Σ_r 1 ÷ (k + rank_r(d))
+    body: Summed over retrievers r; k ≈ 60 by convention. Only ranks matter, so BM25 and cosine scores never need
+      calibrating against each other.
+    ref: rrf
+  - type: card
+    title: Why rerank
+    body: 'Bi-encoders embed question and passage separately: fast, approximate. A **cross-encoder** attends across
+      both: slower, much sharper. Run it only on the fused shortlist, the top ~50–100.'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: The cheapest big win
+    body: Hybrid retrieval is usually the first upgrade. It fixes identifiers and jargon without new data modelling.
+  - type: card
+    title: The structured lane
+    body: Where a semantic model or the knowledge graph plugs in. Numbers and aggregates should come from a query,
+      not from a paragraph that mentions them.
+  - type: card
+    title: A router in front
+    body: A small classifier or LLM call decides which lanes a question needs, so lookups skip the graph and aggregates
+      skip the vectors.

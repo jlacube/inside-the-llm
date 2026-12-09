@@ -1,0 +1,64 @@
+id: memory
+nav: Formula 1 · weight memory
+heading: Every parameter costs its bytes, active or not.
+sub: Memory is the hard wall. Weights come first, then the KV cache of every sequence in flight, then headroom for
+  the engine.
+blocks:
+- type: grid
+  template: 1fr 1.25fr
+  items:
+  - type: card
+    accent: true
+    title: The formula
+    formula: weights = parameters × bytes per parameter
+    body: |
+      - **BF16** = 2 bytes · **FP8** = 1 byte.
+      - **4-bit formats** with one FP8 scale per 16 values (NVFP4-style): 4 + 8/16 = 4.5 bits ≈ 0.56 bytes.
+      - Add the **KV cache** for every sequence in flight ([[p:models]] gives KV per token).
+      - Keep **10–15% headroom** for activations, CUDA graphs, fragmentation and the engine itself.
+    ref: derived
+  - type: card
+    title: Weights alone
+    blocks:
+    - type: table
+      columns:
+      - Model
+      - label: BF16
+        n: true
+      - label: FP8
+        n: true
+      - label: 4-bit
+        n: true
+      rows:
+      - - Llama 3.1 70B
+        - 140 GB
+        - 70 GB
+        - ≈ 39 GB
+      - - DeepSeek-V3
+        - 1,342 GB
+        - 671 GB
+        - ≈ 377 GB
+      - - Beam
+        - 1,003 GB
+        - 501 GB
+        - ≈ 282 GB
+    after: Parameters × bytes. The 4-bit column assumes 4.5 bits per weight.
+    ref: derived
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 1,128 GB
+    body: in one 8×H200 node (8 × 141 GB).
+    ref: inferencex
+  - type: stat
+    big: ≈ 340 GB
+    body: left for KV after DeepSeek-V3 in FP8 and about 10% headroom; [[P:ex-moe]] turns it into sequences.
+    ref: derived
+  - type: stat
+    accent: true
+    big: Total, not active
+    body: decides the minimum number of GPUs. An MoE saves compute, not memory.
+- type: strip
+  md: '**Ask the room:** which number decides how many GPUs you need at minimum? Total parameters × bytes, plus
+    the KV cache you promise to hold. Active parameters only enter on [[p:compute]].'

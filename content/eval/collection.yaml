@@ -1,0 +1,28 @@
+id: eval
+title: Evaluating LLM systems, in depth
+order: 8
+description: 'How to know a model, a prompt or an inference change made things better, and how sure you can be:
+  evals as an executable spec, why public benchmarks saturate, golden sets, metrics, pass@k versus pass^k, LLM judges
+  and their calibration, statistics, agents and RAG, inference changes, online evaluation, observability, tooling
+  and a maturity model.'
+kind: board
+kicker: Evaluation field guide
+footer: Evaluating LLM systems
+pages:
+- overview
+- taxonomy
+- benchmarks
+- golden
+- metrics
+- passk
+- judge
+- calibrate
+- stats
+- agents
+- rag
+- regression
+- online
+- observability
+- tooling
+- maturity
+- sources

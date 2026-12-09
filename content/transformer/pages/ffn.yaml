@@ -1,0 +1,38 @@
+id: ffn
+nav: The feed-forward layer
+heading: The FFN is where most parameters live.
+sub: Four fifths of a dense model's weights, and of its per-token arithmetic, sit in the feed-forward layers. That
+  is why mixture of experts targets them.
+blocks:
+- type: grid
+  template: 1fr 1.1fr
+  items:
+  - type: card
+    accent: true
+    title: SwiGLU
+    formula: FFN(x) = W_down · ( SiLU(W_gate · x) ⊙ (W_up · x) )
+    body: Two up-projections, one gated by the other, then one down-projection. In Llama 3.1 70B each is 8,192 ↔
+      28,672, about 3.5× the model width.
+    ref: llama31
+  - type: card
+    title: Llama 3.1 70B parameters, by part (≈ 70.6B)
+    blocks:
+    - type: bars
+      rows:
+      - label: FFN
+        pct: 80
+        val: 56.4B · 80%
+        accent: true
+      - label: Attention
+        pct: 17
+        val: 12.1B · 17%
+      - label: Embed + LM head
+        pct: 3
+        val: 2.1B · 3%
+    after: 'Per layer: FFN 3 × 8,192 × 28,672 = 704.6M; attention 2 × 8,192² + 2 × 8,192 × 1,024 = 151.0M; × 80
+      layers. Vocabulary 128,256, untied input and output matrices.'
+    small: true
+    ref: derived
+- type: strip
+  md: '**From FFN to MoE.** Split the feed-forward layer into many small experts and run only a few per token, and
+    you get a model with a large total size but a small per-token cost. [[P:moe]] shows how a token picks its experts.'

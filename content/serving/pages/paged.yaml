@@ -1,0 +1,75 @@
+id: paged
+nav: PagedAttention
+heading: 'PagedAttention: KV cache in blocks.'
+sub: Contiguous for the model, scattered in memory — like operating-system virtual memory pages.
+blocks:
+- type: card
+  title: Request A, mapped through its block table
+  blocks:
+  - type: tokens
+    rows:
+    - label: logical blocks
+      toks:
+      - t: L0
+      - t: L1
+      - t: L2
+      - t: L3
+    - label: block table
+      toks:
+      - t: L0 → P7
+        kind: ok
+      - t: L1 → P2
+        kind: ok
+      - t: L2 → P11
+        kind: ok
+      - t: L3 → P5
+        kind: ok
+    - label: GPU block pool
+      toks:
+      - t: P0
+        kind: draft
+      - t: P1
+        kind: draft
+      - t: P2
+        kind: bonus
+      - t: P3
+        kind: draft
+      - t: P4
+        kind: draft
+      - t: P5
+        kind: bonus
+      - t: P6
+        kind: draft
+      - t: P7
+        kind: bonus
+      - t: P8
+        kind: draft
+      - t: P9
+        kind: draft
+      - t: P10
+        kind: draft
+      - t: P11
+        kind: bonus
+  after: Logical blocks of 16 tokens each; physical blocks anywhere in one shared pool.
+  small: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Size of a block
+    formula: 2 × block_size × kv_heads × head_dim × bytes
+    body: 'Per layer. Llama-3-70B-class in BF16: 2 × 16 × 8 × 128 × 2 B = 64 KiB, × 80 layers = **5 MiB per block**.'
+  - type: card
+    accent: true
+    title: What it buys
+    body: Waste under one block per request. Blocks shared by reference count — prefixes, parallel samples. Free
+      blocks go back to one pool.
+    ref: pagedattention
+  - type: card
+    title: Before and after
+    body: Before PagedAttention (vLLM, 2023) engines reserved a contiguous KV region per request sized for the maximum
+      length, wasting most of it.
+    ref: pagedattention
+- type: strip
+  md: '**At startup** vLLM profiles memory, then carves everything left after weights and activations into blocks
+    (16 tokens by default) held in a free-block queue. `gpu_memory_utilization` decides how much that is.'

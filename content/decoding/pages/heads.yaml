@@ -1,0 +1,60 @@
+id: heads
+nav: Drafters on hidden states
+heading: Drafters that read the target's hidden states.
+sub: The target has already worked out what comes next. A small head that reads its features gets high α at tiny
+  c.
+blocks:
+- type: table
+  columns:
+  - Family
+  - How it drafts
+  - How it is trained
+  - label: Reported
+    n: true
+  - Status
+  rows:
+  - - Medusa
+    - Extra heads guess +1, +2, +3… tokens; tree verify
+    - Heads on a frozen target, or jointly with it
+    - 2.2× / 2.3–3.6×
+    - tag: available
+  - - EAGLE-1/2
+    - A one-layer head runs on the target's features
+    - On features of a frozen target
+    - model-dependent
+    - tag: available
+  - - EAGLE-3
+    - Tokens from features fused across layers
+    - '"Training-time test" on its own drafts'
+    - up to 6.5×
+    - tag: available
+  - - MTP
+    - DeepSeek-V3's module guesses the token after next
+    - Trained with the model, reused at serving
+    - ≈ 1.8× tok/s
+    - tag: available
+  caption: Figures are the authors' own. EAGLE-1/2 speed-ups vary by model and are left blank rather than quoted
+    from memory.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Medusa
+    body: Over **2.2×** with Medusa-1 (heads on a frozen backbone), **2.3–3.6×** with Medusa-2, which trains heads
+      and backbone together and needs a recipe to keep the backbone's quality.
+    ref: medusa
+  - type: card
+    accent: true
+    title: EAGLE-3
+    body: Drops feature prediction, fuses features from several layers, and trains on its own drafts ("training-time
+      test"). Up to **6.5×**, about 1.4× better than EAGLE-2.
+    ref: eagle3
+  - type: card
+    title: Multi-token prediction
+    body: DeepSeek-V3 trains an MTP module with the model. At serving it drafts the second token, accepted **85–90%**
+      of the time, for about **1.8×** tokens per second.
+    ref: deepseekv3
+- type: strip
+  md: '**Why hidden states win.** A separate draft model must rediscover what the target already knows. A head on
+    the target''s features starts from the target''s own plan, so it agrees more often (higher α) while costing
+    one small layer (lower c).'

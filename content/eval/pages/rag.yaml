@@ -1,0 +1,38 @@
+id: rag
+nav: RAG
+heading: 'RAG: score retrieval and generation separately.'
+sub: A single end-to-end accuracy number cannot tell you whether to fix the retriever or the generator. Splitting
+  the score is what makes RAG debuggable.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Retrieval
+    body: |
+      - **Recall@k** — is the answer passage in the top k?
+      - **Precision, MRR** — noise, and rank of the right passage.
+      - **Multi-hop** — all needed facts retrieved together.
+    after: Needs labelled relevant passages per question.
+  - type: card
+    title: Generation
+    body: |
+      - **Faithfulness** — every claim backed by the context.
+      - **Relevance** — it answers the question asked.
+      - **Citations** — each cited source really says it.
+      - **Abstention** — says so when the sources lack it.
+    after: Faithfulness is usually an LLM judge that splits the answer into claims and checks each against the context.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: Bad answer, good retrieval
+    body: → the prompt or the model.
+  - type: card
+    accent: true
+    title: Bad answer, bad retrieval
+    body: → chunking, index or query.
+- type: strip
+  md: '**Open-source libraries** such as Ragas and DeepEval implement these metrics. *The enterprise context layer*
+    covers retrieval architectures and their own evaluation.'

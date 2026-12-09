@@ -1,0 +1,34 @@
+id: golden
+nav: The golden set
+heading: Build the golden set from real traffic.
+sub: The best eval data is your own traffic, because it has the real distribution of requests. Stratify so rare
+  but important intents are represented.
+blocks:
+- type: flow
+  nodes:
+  - t: 01 · Sample
+    x: 'Stratified draw from production logs: by intent, language, length, difficulty.'
+  - t: 02 · Label
+    x: Experts write the expected outcome or a rubric; two raters on a shared subset.
+  - t: 03 · Add the edges
+    x: Known failures, long-tail and adversarial cases, synthetic variants.
+  - t: 04 · Split
+    x: A dev set to iterate on; a held-out test set opened only at release.
+  - t: 05 · Grow it
+    x: Every incident becomes a case. Refresh as traffic drifts.
+    accent: true
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 100–300
+    body: cases per critical behaviour — a practical floor. Small gains need far more ([[p:stats]]).
+  - type: card
+    title: Keep a held-out set
+    body: A test set you do not tune against. Otherwise you overfit prompts to the eval and the release gate measures
+      nothing.
+  - type: card
+    accent: true
+    title: Incidents are free test cases
+    body: Each production failure should become a regression case within days, with personal data redacted and the
+      set versioned like code.

@@ -1,0 +1,45 @@
+id: tooling
+nav: Tooling
+heading: The tooling landscape, late 2026.
+sub: Pick by deployment model first — regulated environments usually need self-hosting, which narrows the list to
+  Langfuse, Phoenix, DeepEval, Inspect and Ragas.
+blocks:
+- type: table
+  columns:
+  - Tool
+  - Model
+  - Best at
+  rows:
+  - - Braintrust
+    - SaaS
+    - Experiments, playground, human review
+  - - LangSmith
+    - SaaS
+    - Tracing and evals for LangChain stacks
+  - - Langfuse
+    - Open source; ClickHouse since 2026
+    - Self-hosted tracing and evals
+  - - Arize Phoenix
+    - Source-available (ELv2)
+    - Local-first tracing and evals
+  - - DeepEval
+    - Open source, SaaS on top
+    - 50+ metrics, pytest-style tests
+  - - Galileo
+    - SaaS; Cisco since 2026
+    - Cheap judge models at high volume
+  - - Pydantic Logfire
+    - SaaS, open SDKs
+    - Evals next to OpenTelemetry traces
+  - - Inspect
+    - Open source (UK AISI)
+    - Capability and safety eval suites
+  - - Ragas
+    - Open source
+    - RAG retrieval and faithfulness metrics
+  caption: ClickHouse acquired Langfuse in January 2026; Cisco completed its acquisition of Galileo in May 2026.
+- type: card
+  title: The landscape moves fast
+  body: Check ownership, licence and hosting options before you choose. Ownership changes in 2026 alone moved two
+    of these tools into larger companies.
+  ref: pydantic

@@ -1,0 +1,59 @@
+id: moe
+nav: MoE batch maths
+heading: An MoE reads almost all its weights.
+sub: Each token uses 8 of 256 experts, but different tokens pick different experts. In a batch, the union covers
+  nearly every expert, so the bytes per step follow total parameters.
+blocks:
+- type: grid
+  template: 1fr 1.1fr
+  items:
+  - type: card
+    accent: true
+    title: The formula
+    formula: experts touched per layer = 1 − (1 − k/N)^B
+    body: k experts chosen out of N, B tokens in the batch. It assumes tokens pick experts independently and uniformly,
+      which load balancing aims for.
+    ref: derived
+  - type: card
+    title: Share of experts read (k/N = 8/256)
+    blocks:
+    - type: bars
+      rows:
+      - label: B = 1
+        pct: 3.1
+        val: 3.1%
+      - label: B = 8
+        pct: 22.4
+        val: 22.4%
+      - label: B = 32
+        pct: 63.8
+        val: 63.8%
+      - label: B = 64
+        pct: 86.9
+        val: 86.9%
+        accent: true
+      - label: B = 256
+        pct: 100
+        val: ≈ 100%
+    ref: derived
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Bytes follow total
+    body: Past a few dozen sequences, each step streams nearly every expert while each token still computes with
+      only 8. Batch-1 speed follows **active** parameters; batch-64 speed follows **total**.
+  - type: card
+    title: Each expert sees few tokens
+    body: An expert receives about B × k/N tokens per step. With FP8 weights its intensity is about **2 FLOP per
+      byte per token** routed to it, so it stays deep in the memory-bound region.
+    ref: derived
+  - type: card
+    accent: true
+    title: Expert parallelism
+    body: 'Reaching the H200 ridge (≈ 412) needs about **206 tokens per expert**: with 1 in 32 routing, a global
+      batch near **6,600 tokens** per step. Hence experts spread over many GPUs, with two all-to-alls per layer.'
+    ref: derived
+- type: strip
+  md: '**Consequence for sizing:** an MoE is fast alone and heavy in a crowd. [[P:ex-moe]] works it through on DeepSeek-V3:
+    at batch 64 it streams 87% of its experts every step.'

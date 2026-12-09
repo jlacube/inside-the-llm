@@ -8,7 +8,8 @@ from the same content on every run, so they can never drift apart.
 |---|---|---|
 | `inference` | 19 boards | The life of a token, layers, speculative decoding, serving, maths, roofline, long context, RAG, multimodal… |
 | `interpretability` | 16 boards | How meaning is stored inside an LLM: directions, features, circuits, geometry, weights |
-| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval` | 6 slide decks (103 slides) | Deep dives that expand single boards |
+| `sizing`, `decoding`, `transformer`, `context-layer`, `serving`, `eval` | 6 field guides (97 boards) | Deep dives that expand single boards of `inference` |
+| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval` | 6 slide decks (103 slides) | The same deep dives as slides, for presenting |
 
 ## Build
 

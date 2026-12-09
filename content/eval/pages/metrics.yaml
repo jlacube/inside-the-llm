@@ -1,0 +1,41 @@
+id: metrics
+nav: Metrics
+heading: Pick the metric that matches the output.
+sub: Prefer the most objective metric the task allows. If you can execute it, execute it.
+blocks:
+- type: table
+  columns:
+  - Metric
+  - Use when
+  - Watch out for
+  rows:
+  - - Exact or normalized match
+    - 'One right answer: an ID, a number, a label'
+    - Normalization rules decide the score
+  - - Programmatic check
+    - 'Code, SQL, JSON: run tests, execute, validate'
+    - Incomplete tests pass bad code
+  - - pass@k
+    - Several tries are allowed and one is picked
+    - Flatters reliability ([[p:passk]])
+  - - pass^k
+    - Users get one shot; consistency matters
+    - Needs k runs per item
+  - - Rubric score
+    - Open-ended text with several criteria
+    - Vague criteria; prefer yes/no per criterion
+  - - Pairwise preference, Elo
+    - Comparing versions when absolute scores drift
+    - Position bias, ties, judge drift
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: Rubrics as binary checks
+    body: A list of yes/no checks, each with a passing and a failing example, beats a single 1-to-10 score. It is
+      easier to label, easier to judge and easier to debug.
+  - type: card
+    title: Pairwise and Elo
+    body: Comparing two answers and fitting an Elo or Bradley-Terry model is how arenas rank models. Internally,
+      it is useful when you compare two versions and do not trust absolute scores.

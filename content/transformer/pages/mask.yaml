@@ -1,0 +1,51 @@
+id: mask
+nav: The causal mask
+heading: A token can only look back.
+sub: A mask of −∞ above the diagonal makes every token's output depend only on itself and earlier tokens. That is
+  what lets the model generate left to right, and what makes the KV cache valid.
+blocks:
+- type: grid
+  template: 1fr 1.2fr
+  items:
+  - type: card
+    title: Queries down, keys across
+    blocks:
+    - type: cells
+      caption: keys (past tokens) →
+      rows:
+      - label: query 1
+        cells: '1'
+      - label: query 2
+        cells: '11'
+      - label: query 3
+        cells: '111'
+      - label: query 4
+        cells: '1111'
+      - label: query 5
+        cells: '11111'
+      - label: query 6
+        cells: '111111'
+      - label: query 7
+        cells: '1111111'
+      - label: decode
+        cells: qqqqqqqq
+        note: the new row
+    after: Green — attended. Missing — masked to −∞ before the softmax. The bottom row is the one decode adds.
+    small: true
+  - type: stack
+    items:
+    - type: card
+      accent: true
+      title: The formula
+      formula: softmax(Q·Kᵀ ÷ √d + M) · V
+      body: M is 0 on and below the diagonal and −∞ above it.
+    - type: card
+      title: Prefill fills the whole triangle
+      body: All prompt rows at once — T × T work, compute-bound.
+    - type: card
+      title: Decode adds one row
+      body: The new token's query against every cached key — one row of the triangle per step, memory-bound.
+- type: strip
+  md: '**Why the KV cache works.** Once a token''s key and value are computed, nothing later can change them, because
+    no earlier row ever looks forward. Prefill computes the full lower triangle in parallel; decode only appends
+    the bottom row.'

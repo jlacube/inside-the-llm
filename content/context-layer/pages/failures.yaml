@@ -1,0 +1,52 @@
+id: failures
+nav: Failure modes
+heading: Six ways vector retrieval misses.
+sub: Each row is a reason to add a retriever or a layer of meaning, not to abandon vectors.
+blocks:
+- type: table
+  columns:
+  - Failure
+  - Example question
+  - What fixes it
+  - See
+  rows:
+  - - Exact identifiers
+    - '"What changed in contract C-2291?"'
+    - Keyword search (BM25)
+    - '[[p:hybrid]]'
+  - - Multi-hop
+    - '"Which suppliers of our late parts also serve a competitor?"'
+    - Graph traversal
+    - '[[p:graph-query]]'
+  - - Global questions
+    - '"What are the main themes across 10,000 incident reports?"'
+    - GraphRAG community summaries
+    - '[[p:graph-index]]'
+  - - Aggregation
+    - '"Total open orders per region last quarter?"'
+    - Structured query (SQL, semantic model)
+    - '[[p:architecture]]'
+  - - Ambiguous terms
+    - '"Show active customers" — whose definition?'
+    - Ontology with governed definitions
+    - '[[p:onto-kg]]'
+  - - Permissions and freshness
+    - A chunk the user may not see, or one already outdated
+    - Access filters and incremental indexing
+    - '[[p:graph-cost]]'
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Similar is not relevant
+    body: An embedding captures what a passage is about, not whether it answers the question. Two contracts about
+      the same supplier look alike; only one has the clause you need.
+  - type: card
+    title: Top-k cannot summarize
+    body: A question about a whole corpus needs evidence from everywhere. The k nearest chunks are a tiny, arbitrary
+      sample of it.
+  - type: card
+    accent: true
+    title: Ask the room
+    body: Which of these six have you hit? Most teams have hit the first two in their first month, and the fifth
+      when the first business user disagrees with an answer.

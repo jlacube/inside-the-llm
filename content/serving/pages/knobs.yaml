@@ -1,0 +1,50 @@
+id: knobs
+nav: Tuning
+heading: The knobs that matter.
+sub: Tune against a load that looks like production — with arrival rates, not a single batch. Benchmark with a Poisson
+  or Gamma arrival process.
+blocks:
+- type: table
+  columns:
+  - Knob (vLLM name)
+  - Controls
+  - Higher
+  - Lower
+  rows:
+  - - '`max_num_batched_tokens`'
+    - token budget per step
+    - throughput, faster TTFT
+    - steadier ITL
+  - - '`gpu_memory_utilization`'
+    - VRAM share; what weights leave is KV
+    - more KV blocks, bigger batches
+    - headroom for other work
+  - - '`max_num_seqs`'
+    - concurrent sequences
+    - throughput
+    - per-user speed
+  - - '`long_prefill_token_threshold`'
+    - one prompt's share of a step
+    - long prompts finish sooner
+    - others keep streaming
+  - - '`kv_cache_dtype`'
+    - KV precision
+    - 'BF16: exact'
+    - 'FP8: ~2× KV room'
+  - - cudagraph sizes · `enforce_eager`
+    - graph capture
+    - faster decode
+    - faster start, less memory
+  caption: SGLang and TensorRT-LLM expose equivalents, for example SGLang's mem-fraction-static and chunked-prefill-size.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: Watch while tuning
+    body: TTFT and ITL at p95, goodput, KV-cache usage, preemptions, prefix-cache hit rate, speculative acceptance
+      length.
+  - type: card
+    title: A hands-on exercise
+    body: Run `vllm bench serve` against a local model while changing `max_num_batched_tokens`, and watch the TTFT
+      and ITL percentiles move in opposite directions.

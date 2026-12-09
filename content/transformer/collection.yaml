@@ -1,0 +1,29 @@
+id: transformer
+title: Anatomy of a transformer block
+order: 5
+description: 'The block every modern LLM repeats dozens of times, with real tensor shapes: the residual stream,
+  attention and its causal mask, four ways to shrink the KV cache, positions and long context, local and global
+  layers, FlashAttention, the feed-forward layer, mixture of experts and load balancing, compared across Llama 3.1
+  70B, DeepSeek-V3 and Beam.'
+kind: board
+kicker: Transformer field guide
+footer: Anatomy of a transformer block
+pages:
+- overview
+- block
+- shapes
+- mask
+- kv
+- mla
+- position
+- window
+- flash
+- ffn
+- moe
+- balance
+- params
+- llama
+- deepseek
+- beam
+- compare
+- sources

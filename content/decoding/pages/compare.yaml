@@ -1,0 +1,61 @@
+id: compare
+nav: Six approaches compared
+heading: Six ways to get more than one token per pass.
+sub: The first four speed up a model you already trust; the last two ask you to trust a new one.
+blocks:
+- type: table
+  columns:
+  - Approach
+  - Same output as target?
+  - Extra weights
+  - Best when
+  - Maturity
+  rows:
+  - - Draft model
+    - Yes (lossless)
+    - A small LLM
+    - Low batch
+    - tag: available
+  - - Prompt lookup / n-gram
+    - 'Yes'
+    - None
+    - Output repeats input
+    - tag: available
+  - - Medusa / EAGLE / MTP heads
+    - Yes (strict mode)
+    - Heads or one layer
+    - Low–mid batch
+    - tag: available
+  - - Block-diffusion drafter (DFlash)
+    - 'Yes'
+    - A small diffusion model
+    - Low–mid batch
+    - tag: emerging
+  - - Diffusion LM
+    - 'No: a new model'
+    - Replaces the model
+    - Latency-critical
+    - tag: emerging
+  - - NCM
+    - 'No: a new model'
+    - Replaces the model
+    - Research
+    - tag: early
+  caption: Maturity as of December 2026. Draft models, n-gram lookup and EAGLE-style heads ship in vLLM, SGLang
+    and TensorRT-LLM; DFlash 2 ships with Beam; Mercury is a commercial diffusion LLM; NCM is research code.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Start here
+    body: Prompt lookup for code and RAG workloads — no training, no risk. Then a hidden-state head (EAGLE-style
+      or the model's own MTP module) if the engine supports it.
+  - type: card
+    title: Measure this
+    body: Acceptance length τ and wall-clock TPOT at your production batch and context, and whether the engine runs
+      the strict acceptance rule.
+  - type: card
+    accent: true
+    title: Watch this
+    body: Block-diffusion drafters for long drafts at low cost; diffusion LMs where latency matters more than proven
+      quality.

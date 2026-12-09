@@ -1,0 +1,54 @@
+id: compare
+nav: Side by side
+heading: Same block, three trade-offs.
+sub: Each column answers the same two questions differently — how much arithmetic does one token cost, and how much
+  memory does one token of context cost.
+blocks:
+- type: table
+  columns:
+  - ''
+  - Llama 3.1 70B
+  - DeepSeek-V3
+  - Beam
+  rows:
+  - - Total / active
+    - 70B / 70B
+    - 671B / 37B
+    - 501.3B / 23.4B
+  - - FLOPs per token
+    - ≈ 140 G
+    - ≈ 74 G
+    - ≈ 47 G
+  - - FFN
+    - dense SwiGLU
+    - 256 + 1 shared, top-8
+    - 256, top-8, no shared
+  - - Attention
+    - GQA, all global
+    - MLA, all global
+    - 'GQA, 5 local : 1 global'
+  - - Saves memory by
+    - sharing K/V heads
+    - compressing K/V
+    - windowing most layers
+  - - KV per token
+    - 320 KiB
+    - ≈ 69 KiB
+    - 4 KiB per global layer
+  - - Context
+    - 128K
+    - 128K
+    - 1M (claimed)
+  caption: FLOPs per token use the rule of two per active parameter and ignore attention.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    accent: true
+    title: The pattern
+    body: MoE decouples **model size** from per-token compute; MLA and windowing decouple **context length** from
+      memory. Modern blocks stack both.
+  - type: card
+    title: What it means for serving
+    body: Size the GPUs by total parameters, the batch by KV per token, and the latency by active parameters. *Sizing
+      and performance engineering* works each of these through.

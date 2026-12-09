@@ -1,0 +1,59 @@
+id: decode
+nav: Formula 4 · decode ceiling
+heading: Decode is a bandwidth problem.
+sub: Each step produces one token per sequence but must stream the active weights, plus every sequence's KV cache,
+  from HBM. At batch 1 the arithmetic units mostly wait.
+blocks:
+- type: grid
+  template: 1fr 1.2fr
+  items:
+  - type: card
+    accent: true
+    title: The formula
+    formula: tokens/s ≤ HBM bandwidth ÷ bytes read per step
+    body: |
+      bytes/step = **active weights** + **Σ KV of the batch**
+
+      Halve the bytes per weight and the ceiling roughly doubles. That is the first reason to quantize.
+  - type: card
+    title: Batch 1, FP8 weights, KV ignored
+    blocks:
+    - type: table
+      columns:
+      - Model
+      - label: H200 · 4.8 TB/s
+        n: true
+      - label: B200 · 8 TB/s
+        n: true
+      rows:
+      - - Llama 3.1 70B
+        - ≤ 69 tok/s
+        - ≤ 114 tok/s
+      - - DeepSeek-V3
+        - ≤ 130 tok/s
+        - ≤ 216 tok/s
+      - - Beam
+        - ≤ 205 tok/s
+        - ≤ 342 tok/s
+    after: 70, 37 and 23.4 GB of active weights divided by the bandwidth, as if one GPU held them.
+    ref:
+    - inferencex
+    - derived
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Why these are ceilings
+    body: Kernel overheads, communication between GPUs and the KV reads all come on top. Real engines reach a fraction
+      of these numbers.
+  - type: card
+    title: Why the KV term wins
+    body: Weights are read once per step and shared by the whole batch; KV is read per sequence. As the batch grows
+      the KV term takes over ([[p:batching]]).
+  - type: card
+    title: What moves the ceiling
+    body: Fewer bytes per weight (FP8, 4-bit), fewer bytes per KV entry (FP8 KV, MLA, local layers), more bandwidth
+      (newer GPUs, more GPUs), or more tokens per read (speculative decoding).
+- type: strip
+  md: '**The asymmetry to remember:** prefill is limited by FLOPs, decode by bytes. The same GPU can be compute-bound
+    and memory-bound within one second, depending on which phase is running.'

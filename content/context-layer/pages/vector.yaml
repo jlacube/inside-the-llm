@@ -1,0 +1,48 @@
+id: vector
+nav: Vector RAG
+heading: Vector RAG finds similar text.
+sub: The baseline everyone has built. It works when the answer sits in one passage worded like the question.
+blocks:
+- type: flow
+  nodes:
+  - t: Chunk
+    x: Split documents into passages of a few hundred tokens.
+  - t: Embed
+    x: Each chunk becomes a vector from an embedding model.
+  - t: Index
+    x: Vectors go into an approximate nearest-neighbour index (HNSW, IVF).
+  - t: Retrieve
+    x: Embed the question; take the top-k closest chunks.
+  - t: Generate
+    x: The chunks are pasted into the prompt as context.
+    accent: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: What it is good at
+    body: Fast, cheap to build, easy to update one document at a time. Strong when the answer sits inside one passage
+      that is worded like the question.
+  - type: card
+    title: What it assumes
+    body: That meaning lives in surface similarity, that one chunk holds the answer, and that the k nearest chunks
+      are the k most useful. Each assumption breaks somewhere ([[p:failures]]).
+  - type: card
+    accent: true
+    title: Retrieval is an inference cost
+    body: Every retrieved chunk is prefill. It costs tokens and time on every call, so retrieval precision is also
+      a latency and cost lever.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The knobs
+    body: |
+      - **Chunk size and overlap** — too small loses context, too large dilutes the match.
+      - **Embedding model** — domain fit matters more than leaderboard rank.
+      - **k** — more chunks raise recall and cost; past a point they add noise.
+      - **Metadata filters** — date, source, owner, access label, applied before the similarity search.
+  - type: card
+    title: Where it sits in the stack
+    body: Vector search remains one lane of every architecture in this guide. The next boards add lanes and layers
+      of meaning; none of them throws vectors away.

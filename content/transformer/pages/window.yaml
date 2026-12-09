@@ -1,0 +1,50 @@
+id: window
+nav: Local and global layers
+heading: Most layers see a window, few see all.
+sub: Local layers attend to the last W tokens and keep a fixed-size cache. Every sixth layer in Beam is global and
+  carries long-range information through the residual stream.
+blocks:
+- type: grid
+  template: 1.3fr 1fr
+  items:
+  - type: card
+    title: Beam's 5:1 pattern — 12 past tokens and the current one
+    blocks:
+    - type: cells
+      rows:
+      - label: local
+        cells: 000000000111q
+        note: window W
+      - label: local
+        cells: 000000000111q
+      - label: × 3 more
+        cells: hhhhhhhhhhhhh
+      - label: global
+        cells: 111111111111q
+        note: every token
+    after: Local layers (W = 512 in Beam) use RoPE; the global layer uses NoPE. The grid shows one query position
+      in each kind of layer.
+    small: true
+    ref: beam
+  - type: stack
+    items:
+    - type: stat
+      big: 2 MiB
+      body: KV per local layer, per sequence — 512 tokens × 4 KiB, fixed at any length.
+      ref: derived
+    - type: stat
+      accent: true
+      big: ≈ 4.6 GiB
+      body: Beam KV at 128K tokens in BF16, vs ≈ 26 GiB if all 52 layers were global.
+      ref: derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Only global layers pay for length
+    body: A local layer's cache stops growing at W tokens. Context length costs memory only in the one layer in
+      six that sees everything.
+  - type: card
+    tag: limits
+    title: An estimate
+    body: The figures assume about 9 global layers (5:1 of 52). The report gives the ratio, not the layer list.

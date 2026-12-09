@@ -1,0 +1,65 @@
+id: ex-cost
+nav: Exercise 3 · what does a token cost?
+heading: Beam on 8×B200, owned.
+sub: From bytes per step to dollars per million tokens, and a reality check against a public API price.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Given
+    body: |
+      - NVFP4 weights: ≈ 282 GB · 256 experts, top-8
+      - 8×B200: 1,440 GB · 64 TB/s in aggregate
+      - Batch 128 · 8K-token contexts
+      - KV ≤ 40 KiB per token (≤ 10 global layers × 4 KiB; local layers negligible)
+      - Owned cost: $1.73 per B200-hour
+    after: 'The KV bound is an assumption: the report gives the 5:1 local-to-global ratio and a 512-token window;
+      10 global layers is a deliberate upper bound.'
+    small: true
+    ref:
+    - beam
+    - inferencex
+  - type: card
+    accent: true
+    title: Find
+    body: |
+      - **A.** Share of experts read per step.
+      - **B.** Bytes per step, TPOT and total tokens/s.
+      - **C.** Cost per 1M output tokens: ideal, and at 30% of ideal throughput.
+      - **D.** Compare with Beam's public API price of $1.20 per 1M output tokens.
+    ref: baseten
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: A · experts read
+    title: ≈ 98%
+    body: 1 − (31/32)^128 — every step streams nearly all 282 GB.
+    small: true
+  - type: card
+    cap: B · step
+    title: ≈ 25K tok/s total
+    body: 282 + 128 × 8,192 × 40 KiB ≈ 325 GB ÷ 64 TB/s ≈ 5.1 ms; ≈ 197 tok/s per user.
+    small: true
+  - type: card
+    cap: C · cost
+    title: $0.15 → $0.51
+    body: 8 × $1.73 = $13.84/h ÷ (25,200 × 3,600) tokens × 10⁶ ≈ $0.15 per 1M ideal; ≈ $0.51 at 30%.
+    small: true
+  - type: card
+    cap: D · versus the API
+    title: $1.20 listed
+    body: Leaves room for real utilization, idle capacity, input-token prefill and margin.
+    small: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Why 30% is the planning number
+    body: The ideal ignores all-to-all time, kernel efficiency, queueing and the prefill work behind every output
+      token. Plan on the 30% line; treat the ideal as a floor on cost.
+  - type: card
+    accent: true
+    title: NVFP4 matters twice
+    body: It halves the bytes per step against FP8, and it lets the model fit with room for a large KV cache.

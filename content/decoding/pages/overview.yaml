@@ -1,0 +1,69 @@
+id: overview
+nav: Overview
+heading: More than one token per trip through the model.
+sub: Decode reads the whole model to write one token and leaves the compute idle. Every method here spends that
+  idle compute to get more tokens out of each weight read.
+blocks:
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    cap: '[[P:problem]]'
+    title: The problem
+    body: Batch-1 decode is memory-bound, with about 200× more compute available than it uses.
+  - type: card
+    accent: true
+    cap: '[[P:round..lossless]]'
+    title: Speculate, verify
+    body: A cheap drafter guesses; the target checks every guess in one pass, with no change to its output.
+  - type: card
+    cap: '[[P:tree..dflash]]'
+    title: Drafters
+    body: From a separate small model to heads on the target's hidden states and block-diffusion drafters.
+  - type: card
+    cap: '[[P:diffusion..ncm]]'
+    title: Beyond left to right
+    body: Diffusion language models and Next-Concept Modeling write many tokens per pass with a new model.
+- type: card
+  title: How to read the evidence
+  blocks:
+  - type: grid
+    cols: 4
+    gap: 20
+    items:
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: established
+      - type: text
+        md: Proven maths or replicated results. Safe to teach as fact.
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: available
+      - type: text
+        md: Ships in production engines today (vLLM, SGLang, TensorRT-LLM).
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: emerging
+      - type: text
+        md: Strong recent results, mostly from the authors; early production use.
+    - type: stack
+      gap: 8
+      items:
+      - type: tag
+        tag: early
+      - type: text
+        md: Research code at small scale; not compared with frontier models yet.
+- type: card
+  title: The guide
+  blocks:
+  - type: index
+    cols: 3
+- type: strip
+  md: '**Where this comes from.** This guide expands boards 3, 17 and 18 of *LLM inference internals*. It is model-agnostic:
+    named models are examples. Speed-ups are the authors'' own measurements unless marked as derived.'

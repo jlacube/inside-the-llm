@@ -1,0 +1,36 @@
+id: observability
+nav: Observability
+heading: Traces turn failures into test cases.
+sub: Find a bad trace, add its input and the expected behaviour to the golden set. That is how online failures become
+  offline evals.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: One agent run, as spans
+    body: |
+      - `invoke_agent`
+        - `chat` · gen_ai.usage.input_tokens
+        - `execute_tool` · search_orders
+        - `chat` · finish_reason=stop
+    after: 'Each span: model, tokens, latency, errors. Prompt and output text are opt-in.'
+  - type: card
+    accent: true
+    title: OpenTelemetry GenAI conventions
+    body: |
+      - **Required:** `gen_ai.operation.name`, `gen_ai.provider.name`.
+      - **Metrics:** `gen_ai.client.token.usage`, `gen_ai.client.operation.duration`.
+      - **Status:** all still "Development"; moved to their own repository in June 2026. Names can change.
+    ref: otel
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Plan for renames
+    body: As of mid-2026 the conventions are still marked Development — for example, `gen_ai.system` became `gen_ai.provider.name`.
+      Map attributes in one place.
+    ref: otel
+  - type: card
+    title: Latency
+    body: Track TTFT and TPOT at p50, p95 and p99, next to cost per request and per resolved task.

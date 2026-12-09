@@ -1,0 +1,38 @@
+id: taxonomy
+nav: Five kinds of eval
+heading: Five kinds of eval, five different questions.
+sub: Capability benchmarks tell you about the model; task evals tell you about your system. Teams often run only
+  the first kind and call it evaluation.
+blocks:
+- type: grid
+  cols: 5
+  items:
+  - type: card
+    title: Capability benchmarks
+    body: Can this model do the class of task at all?
+    after: Public, broad. Use to shortlist models.
+    small: true
+  - type: card
+    accent: true
+    title: Task evals
+    body: Does our system do our task, on our data, well enough?
+    after: Private golden set. **Decides releases.**
+    small: true
+  - type: card
+    title: Safety and red-team
+    body: What does it do when someone tries to break it?
+    after: Adversarial prompts, injections, policy probes. A hard gate.
+    small: true
+  - type: card
+    title: Regression
+    body: Did this change break anything that used to work?
+    after: Same suite, every change, in CI.
+    small: true
+  - type: card
+    title: Online
+    body: Is it better for real users, at real scale?
+    after: Shadow, canary, A/B, user signals. The final check.
+    small: true
+- type: strip
+  md: '**The release decision** comes from task and regression evals, with safety evals as a hard gate and online
+    evaluation as the final check. Benchmarks only decide which models are worth testing.'

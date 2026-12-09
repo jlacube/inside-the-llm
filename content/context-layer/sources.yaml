@@ -1,0 +1,40 @@
+- id: graphrag
+  short: Edge et al. 2024
+  title: 'From Local to Global: A GraphRAG Approach to Query-Focused Summarization, Microsoft Research, arXiv 2404.16130'
+  status: secondary
+- id: drift
+  short: Microsoft Research 2024
+  title: Introducing DRIFT Search (blog)
+  status: secondary
+- id: lightrag
+  short: Guo et al. 2024
+  title: 'LightRAG: Simple and Fast Retrieval-Augmented Generation, arXiv 2410.05779'
+  status: secondary
+- id: hipporag2
+  short: Gutiérrez et al. 2025
+  title: 'From RAG to Memory: Non-Parametric Continual Learning for LLMs (HippoRAG 2), arXiv 2502.14802'
+  status: secondary
+- id: rrf
+  short: Cormack et al. 2009
+  title: Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods, SIGIR 2009
+  status: secondary
+- id: fabriciq
+  short: Microsoft Learn 2026
+  title: What is Fabric IQ (preview)? and Ontology overview
+  status: secondary
+- id: gartner
+  short: Gartner 2026
+  title: Microsoft's Fabric IQ Updates Make Ontologies Operational (FabCon Barcelona first take)
+  status: secondary
+- id: graphon
+  short: Unite.AI / Penn GRASP Lab, May 2026
+  title: Graphon AI emerges from stealth with $8.3M
+  status: secondary
+- id: neo4j
+  short: Neo4j 2026
+  title: 'The Neo4j Ontology Graph Specification: a pragmatic, open, AI-first approach'
+  status: secondary
+- id: w3c
+  short: W3C and ISO
+  title: RDF 1.1, OWL 2, SHACL, SPARQL 1.1 recommendations; ISO/IEC 39075 (GQL), 2024
+  status: secondary

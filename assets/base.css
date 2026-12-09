@@ -107,3 +107,4 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .raw .tok { font: 500 16px var(--mono); padding: 8px 14px; border-radius: 14px; border: 2px solid; background: none; }
 .raw .chip { font: 500 13px var(--mono); padding: 6px 10px; border: 2px solid var(--line); border-radius: 14px; background: var(--ground); color: var(--ink-soft); }
 .card.dashed { border-style: dashed; border-color: var(--connector); }
+.tbl { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

@@ -1,0 +1,91 @@
+id: maths
+nav: The maths
+heading: Tokens per round grow with acceptance, not draft length.
+sub: 'Two numbers decide whether speculation pays: how often the target agrees with the drafter, and how much the
+  drafter costs compared with the target.'
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: established
+    title: Expected tokens per target pass
+    formula: E = 1 + α + α² + … + αᵏ = (1 − αᵏ⁺¹) ÷ (1 − α)
+    blocks:
+    - type: table
+      columns:
+      - α
+      - label: k = 2
+        n: true
+      - label: k = 4
+        n: true
+      - label: k = 8
+        n: true
+      - label: k → ∞
+        n: true
+      rows:
+      - - '0.6'
+        - '1.96'
+        - '2.31'
+        - '2.47'
+        - '2.50'
+      - - '0.8'
+        - '2.44'
+        - '3.36'
+        - '4.33'
+        - '5.00'
+      - - '0.9'
+        - '2.71'
+        - '4.10'
+        - '6.13'
+        - '10.0'
+    after: 'Draft token i survives only if tokens 1…i all do (probability αⁱ); add the bonus token. The ceiling
+      is **1 ÷ (1 − α)**: a weak drafter (α = 0.6) never beats 2.5 tokens per round, however far it guesses.'
+    ref:
+    - leviathan2023
+    - derived
+  - type: card
+    accent: true
+    tag: established
+    title: The drafter's own cost decides the speed-up
+    formula: speed-up = E ÷ (1 + k·c),   c = drafter step ÷ target step
+    blocks:
+    - type: table
+      columns:
+      - α = 0.8
+      - label: best k
+        n: true
+      - label: speed-up
+        n: true
+      rows:
+      - - c = 0.05 (tiny head)
+        - ≈ 8
+        - ≈ 3.1×
+      - - c = 0.2 (small model)
+        - ≈ 4
+        - ≈ 1.9×
+      - - c = 0.5 (half-size model)
+        - ≈ 1–2
+        - ≈ 1.2×
+    after: 'Scanning k with α = 0.8: at c = 0.05, k = 4 gives 2.80×, k = 8 gives 3.09×, k = 10 gives 3.05×. At c
+      = 0.2, k = 3, 4, 5 give 1.85×, 1.87×, 1.84×.'
+    ref:
+    - leviathan2023
+    - derived
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    title: Two levers, in this order
+    body: Raise **α** — the drafter must think like the target. Then drive **c** toward zero — it must cost almost
+      nothing. That is the whole history of drafter design on [[p:separate..dflash]].
+  - type: card
+    tag: limits
+    title: Acceptance is not independent
+    body: Easy spans (boilerplate, code edits) are accepted in long runs; hard spans fail early. That is why papers
+      report measured acceptance length τ rather than α.
+  - type: card
+    tag: limits
+    title: Idealized
+    body: The formula ignores that verifying k tokens is not exactly free and that the drafter may share the GPU
+      with the target. [[P:limits]] shows where that bites.

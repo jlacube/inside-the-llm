@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Draft tree: The, then cache or model, then is, grows, reads or runs; the accepted path The cache grows is highlighted" width="620" height="300" viewBox="0 0 620 300" font-family="JetBrains Mono, monospace" font-size="16">
+<g fill="none" stroke="#4A5361" stroke-width="2">
+<path d="M120 150 C170 150 170 210 220 210"/>
+<path d="M330 90 C380 90 380 45 430 45"/><path d="M330 210 C380 210 380 185 430 185"/><path d="M330 210 C380 210 380 255 430 255"/>
+</g>
+<g fill="none" stroke="#34D399" stroke-width="3"><path d="M330 90 C380 90 380 120 430 120"/><path d="M120 150 C170 150 170 90 220 90"/></g>
+<g stroke-width="2">
+<rect x="20" y="130" width="100" height="40" rx="12" fill="#1A1F26" stroke="#4A5361"/>
+<rect x="220" y="70" width="110" height="40" rx="12" fill="#1A1F26" stroke="#34D399"/>
+<rect x="220" y="190" width="110" height="40" rx="12" fill="#1A1F26" stroke="#4A5361"/>
+<rect x="430" y="25" width="110" height="40" rx="12" fill="#1A1F26" stroke="#4A5361"/>
+<rect x="430" y="100" width="110" height="40" rx="12" fill="#1A1F26" stroke="#34D399"/>
+<rect x="430" y="165" width="110" height="40" rx="12" fill="#1A1F26" stroke="#4A5361"/>
+<rect x="430" y="235" width="110" height="40" rx="12" fill="#1A1F26" stroke="#4A5361"/>
+</g>
+<g fill="#F3F1EC" text-anchor="middle" dominant-baseline="central">
+<text x="70" y="150">The</text><text x="275" y="90" fill="#34D399">cache</text><text x="275" y="210">model</text>
+<text x="485" y="45">is</text><text x="485" y="120" fill="#34D399">grows</text><text x="485" y="185">reads</text><text x="485" y="255">runs</text>
+</g>
+<text x="20" y="290" fill="#A7AFBA" font-size="13">accepted path in green</text>
+</svg>

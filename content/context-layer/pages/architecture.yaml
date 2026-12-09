@@ -1,0 +1,44 @@
+id: architecture
+nav: Reference architecture
+heading: Grounding agents in governed context.
+sub: Read bottom-up — data comes in at ingestion, is stored in several shapes, is given meaning by the ontology,
+  is selected by the router and consumed by agents.
+blocks:
+- type: table
+  columns:
+  - Layer
+  - What it does
+  rows:
+  - - Agents
+    - Assistants and operations agents call the layer through typed tools or an MCP server; they never query sources
+      directly.
+  - - Retrieval router
+    - 'Classifies the question (lookup, multi-hop, global, numeric) and picks lanes: hybrid search, graph traversal
+      or community search, structured query. Fuses and reranks.'
+  - - '**Ontology**'
+    - Governed types, relations, rules and metric definitions, versioned and owned by the business. Types the graph,
+      names the tools, carries the policies.
+  - - Stores
+    - Vector index · keyword index · knowledge graph with community reports · warehouse or semantic model for numbers.
+  - - Ingestion
+    - Parse, chunk, extract entities against the ontology, resolve duplicates, carry access labels and lineage from
+      every source.
+  - - Across all layers
+    - Access control enforced at retrieval time · audit trail of facts used · retrieval evals and telemetry in a
+      feedback loop.
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: Why the ontology is central
+    body: It is what makes the rest governable — the graph's types, the tools' parameters and the policies all come
+      from one versioned model.
+  - type: card
+    title: Agents never touch sources
+    body: Every read goes through the layer, so access control, lineage and audit apply to agents exactly as they
+      apply to people.
+  - type: card
+    title: Close the loop
+    body: Log which facts each answer used, feed failures back into the golden set, and re-run retrieval evals on
+      every index or ontology change.

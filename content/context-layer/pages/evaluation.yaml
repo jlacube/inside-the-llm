@@ -1,0 +1,47 @@
+id: evaluation
+nav: Evaluating retrieval
+heading: Measure retrieval before answers.
+sub: A wrong answer with perfect recall is a prompt or model problem; a wrong answer with poor recall is a retrieval
+  problem. Measure the two separately.
+blocks:
+- type: table
+  columns:
+  - Metric
+  - What it measures
+  - Needs
+  rows:
+  - - Recall@k
+    - Share of needed facts found in the top k.
+    - Labelled relevant items
+  - - MRR / nDCG
+    - Whether the right items rank near the top.
+    - Graded relevance labels
+  - - Faithfulness
+    - Every claim is backed by the retrieved context.
+    - LLM judge or NLI model
+  - - Answer correctness
+    - The final answer matches a reference.
+    - Golden question–answer set
+  - - Multi-hop accuracy
+    - Questions needing 2+ linked facts (HotpotQA, MuSiQue style).
+    - Your own multi-hop set
+  - - Global quality
+    - Corpus-wide answers, judged pairwise for coverage.
+    - Pairwise LLM judge
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: Build the golden set from real questions
+    body: Tag each one lookup, multi-hop, global or numeric. The right architecture is the one that wins **your**
+      mix, not a benchmark's.
+  - type: card
+    title: Global questions are judged differently
+    body: There is no single right answer to "what are the main themes". The GraphRAG paper used pairwise LLM judgments
+      on comprehensiveness and diversity.
+    ref: graphrag
+  - type: card
+    title: Track cost too
+    body: Tokens retrieved per question and indexing cost per document belong on the same dashboard as recall. *Evaluating
+      LLM systems* goes deeper.

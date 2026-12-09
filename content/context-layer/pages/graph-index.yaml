@@ -1,0 +1,41 @@
+id: graph-index
+nav: GraphRAG — indexing
+heading: GraphRAG turns text into communities.
+sub: An LLM reads the corpus once, extracts entities and relations, clusters them into communities and writes a
+  report for each. Questions about the whole corpus then read reports, not chunks.
+blocks:
+- type: flow
+  nodes:
+  - t: 1 · Text units
+    x: Chunk the corpus, as for vector RAG.
+  - t: 2 · Extract
+    x: An LLM reads every chunk and emits entities, relations and claims, with descriptions.
+    grow: 1.3
+  - t: 3 · Graph
+    x: Merge duplicate entities; edges weighted by how often relations co-occur.
+  - t: 4 · Communities
+    x: Leiden clustering finds a hierarchy of tightly linked groups.
+  - t: 5 · Reports
+    x: An LLM writes a summary for each community, at every level.
+    accent: true
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: What you get
+    body: |
+      Four searchable artefacts:
+
+      - the **text units**;
+      - the **entity and relation tables**;
+      - the **community hierarchy**;
+      - pre-written **community reports** that already summarize the corpus at several zoom levels.
+    ref: graphrag
+  - type: card
+    accent: true
+    title: Why communities matter
+    body: A question about "the whole corpus" can be answered from a few hundred reports instead of millions of
+      chunks. That is what vector top-k cannot do.
+- type: strip
+  md: '**Ontology link.** The extraction prompt is domain-tuned, and entity types can be constrained by an ontology.
+    Without one, the graph holds whatever the LLM chose to extract ([[p:onto-kg]]).'

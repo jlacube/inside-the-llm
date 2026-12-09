@@ -1,0 +1,59 @@
+id: ncm
+nav: Next-Concept Modeling
+heading: NCM sketches the passage, then fills in the words.
+sub: 'Next-Concept Modeling drops token-by-token generation: it writes a coarse code of the whole passage first,
+  then refines it level by level.'
+blocks:
+- type: grid
+  template: 1.1fr 1fr
+  items:
+  - type: card
+    title: Codes per level, coarse to fine
+    blocks:
+    - type: cells
+      rows:
+      - label: level 1
+        cells: '11'
+      - label: level 2
+        cells: ssss
+      - label: level 3
+        cells: ssssssss
+      - label: … ~12 levels
+        cells: hhhhhhhhhhhhhhhhhhhhhhhh
+    after: '**Stage 1:** a multiscale residual VQ-VAE turns text into this hierarchy, then is frozen. **Stage 2:**
+      a transformer predicts each level from the ones before, all codes of a level at once. A frozen decoder turns
+      the finished codes back into text.'
+    small: true
+  - type: stack
+    items:
+    - type: stat
+      accent: true
+      big: 21×
+      body: faster than the DUO diffusion model on LM1B, with perplexity 93.1 vs 97.3 (10× on OpenWebText, 31× on
+        XSum, separate experiments).
+      ref: ncm
+    - type: card
+      title: Reported results
+      body: |
+        - **12** generator calls vs 128 for DUO.
+        - About **4–5×** fewer training tokens.
+        - **86.1%** of hard Sudoku solved vs 81.3%.
+      ref: ncm
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: early
+    title: Limits today
+    body: ~100M-parameter models (725M preliminary), fixed depth even for short outputs, frozen tokenizer. Not yet
+      compared with frontier LLMs.
+  - type: card
+    title: '"Concept" is a learned code'
+    body: The coarse levels hold whatever structure helps reconstruct the text; they are not human-readable ideas.
+  - type: card
+    title: Not Meta's Large Concept Models
+    body: LCMs predict the next sentence embedding, left to right. NCM learns its own code hierarchy and generates
+      coarse to fine.
+- type: strip
+  md: '**From Stanford''s Hazy Research with Together AI**, code and weights under the MIT license. Planned work:
+    scaling, joint tokenizer and generator training, adaptive depth.'

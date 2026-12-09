@@ -1,0 +1,51 @@
+id: dflash
+nav: Block-diffusion drafters
+heading: A diffusion model can draft a whole block at once.
+sub: DFlash conditions a small block-diffusion drafter on the target's hidden states, so all tokens of a block come
+  out of one drafter pass.
+blocks:
+- type: flow
+  nodes:
+  - t: Target prefill
+    x: Hidden states taken from layers spread shallow to deep
+  - t: Fuse
+    x: Concatenated and projected into the drafter as context
+  - t: Block-diffusion drafter
+    x: All tokens of a block in one drafter pass
+    accent: true
+  - t: Verify
+    x: Target accepts the longest agreeing prefix
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: '> 6×'
+    body: lossless speed-up across models and tasks.
+    ref: dflash
+  - type: stat
+    big: 2.5×
+    body: up to this much more speed-up than EAGLE-3.
+    ref: dflash
+  - type: stat
+    accent: true
+    big: 1.93B
+    body: DFlash 2, the drafter Reflection AI ships with Beam (501B MoE).
+    ref: beam
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: emerging
+    title: Why it is fast
+    body: Drafting cost no longer grows with k. A chain drafter pays c per token; a block drafter pays it once per
+      block, so long drafts become cheap.
+    ref: dflash
+  - type: card
+    tag: emerging
+    title: Why the target's features matter
+    body: The paper's ablation without target conditioning shows poor acceptance. A small diffusion model alone
+      does not think like the target; reading its hidden states does.
+    ref: dflash
+- type: strip
+  md: '**The same block-diffusion idea** reappears on [[p:serving-diffusion]] as a full language model. Here it
+    only drafts, so the output stays exactly the target''s.'

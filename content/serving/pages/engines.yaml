@@ -1,0 +1,56 @@
+id: engines
+nav: Four engines
+heading: Four engines, four sweet spots.
+sub: They converge — all four batch continuously, page or slot the KV cache, speculate and constrain output. Pick
+  on hardware, model support and the operations stack around them.
+blocks:
+- type: table
+  columns:
+  - ''
+  - vLLM
+  - SGLang
+  - TensorRT-LLM
+  - llama.cpp
+  rows:
+  - - Best at
+    - breadth of models and hardware
+    - prefix-heavy and agentic loads, large MoE
+    - peak speed on NVIDIA
+    - laptops, CPUs, single GPUs
+  - - KV reuse
+    - paged blocks, hashed prefixes
+    - RadixAttention tree
+    - paged KV, block reuse
+    - slots, KV quantization
+  - - Scale-out
+    - KV connectors; llm-d on top
+    - P/D, large-scale EP
+    - disaggregation; Dynamo
+    - RPC backend, limited
+  - - Hardware
+    - NVIDIA, AMD, Intel, TPU, CPU
+    - NVIDIA, AMD, others
+    - NVIDIA only
+    - CPU, Apple, Vulkan, CUDA
+  caption: Feature lists change monthly; check each project's docs before choosing.
+- type: grid
+  cols: 4
+  items:
+  - type: card
+    title: vLLM
+    body: The engine under llm-d; the widest model and hardware coverage.
+    ref:
+    - vllm-docs
+    - llmd
+  - type: card
+    title: SGLang
+    body: Its README reports deployments on more than 400,000 GPUs.
+    ref: sglang
+  - type: card
+    title: TensorRT-LLM
+    body: Integrates with NVIDIA Dynamo for orchestration and disaggregation.
+    ref: dynamo
+  - type: card
+    title: llama.cpp
+    body: One binary from a laptop to a single GPU; GGUF models and quantized KV.
+    ref: llamacpp

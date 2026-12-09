@@ -1,0 +1,21 @@
+- id: llama31
+  short: Llama 3.1 70B config.json
+  title: 'Published configuration on Hugging Face: hidden size, intermediate size, layers, heads, RoPE θ and "llama3"
+    scaling'
+  status: secondary
+- id: deepseekv3
+  short: DeepSeek-V3 technical report
+  title: DeepSeek-V3 Technical Report, arXiv 2412.19437, and deepseek-ai/DeepSeek-V3 config.json
+  status: secondary
+- id: beam
+  short: Beam technical report
+  title: Beam Model Technical Report, arXiv 2611.26358, Section 2.1.1 and Table 1
+  status: secondary
+- id: flash
+  short: Dao et al. 2022
+  title: 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness'
+  status: memory
+- id: derived
+  short: Derived arithmetic
+  title: KV sizes, parameter breakdowns, FLOPs per token and Beam's KV at 128K, computed from the published values
+  status: derived

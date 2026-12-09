@@ -1,0 +1,43 @@
+- id: vllm-anatomy
+  short: vLLM blog 2025
+  title: 'Inside vLLM: Anatomy of a High-Throughput LLM Inference System'
+  url: https://vllm.ai/blog/2025-09-05-anatomy-of-vllm
+  status: secondary
+- id: vllm-docs
+  short: vLLM docs v0.32
+  title: V1 user guide
+  url: https://docs.vllm.ai/en/v0.32.0/usage/v1_guide
+  status: secondary
+- id: llmd
+  short: arXiv 2609.23130
+  title: 'From Inference Engine to Inference Control Plane: vLLM, llm-d…'
+  url: https://arxiv.org/pdf/2609.23130
+  status: secondary
+- id: sglang
+  short: SGLang README
+  title: Features and news (via a mirror of sgl-project/sglang)
+  status: secondary
+- id: trtllm-disagg
+  short: NVIDIA TensorRT-LLM blog
+  title: Disaggregated Serving in TensorRT LLM
+  status: secondary
+- id: dynamo
+  short: NVIDIA Dynamo docs
+  title: TensorRT-LLM backend reference guide
+  status: secondary
+- id: llamacpp
+  short: llama.cpp server README
+  title: llama-server documentation
+  status: secondary
+- id: pagedattention
+  short: Kwon et al., SOSP 2023
+  title: Efficient Memory Management for Large Language Model Serving with PagedAttention
+  status: secondary
+- id: sglang-paper
+  short: Zheng et al. 2024
+  title: 'SGLang: Efficient Execution of Structured Language Model Programs'
+  status: secondary
+- id: orca
+  short: Yu et al., OSDI 2022
+  title: 'Orca: A Distributed Serving System for Transformer-Based Generative Models'
+  status: memory

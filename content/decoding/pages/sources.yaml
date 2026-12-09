@@ -1,0 +1,6 @@
+id: sources
+nav: Sources
+heading: Sources.
+sub: Speed-ups are the authors' own measurements; formulas and worked values are computed from Leviathan et al.
+blocks:
+- type: sources

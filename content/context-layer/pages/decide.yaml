@@ -1,0 +1,44 @@
+id: decide
+nav: Decision guide
+heading: Which retrieval for which question.
+sub: Start hybrid, add graph where questions are relational, add an ontology where agents act.
+blocks:
+- type: table
+  columns:
+  - If most questions are…
+  - Start with
+  - Add when
+  rows:
+  - - Answered by one passage
+    - Vector RAG
+    - IDs or jargon miss → hybrid
+  - - Full of codes, names, IDs
+    - Hybrid + rerank
+    - Relations matter → graph lane
+  - - About links between things
+    - Knowledge graph, local search
+    - Meaning drifts → ontology
+  - - About the whole corpus
+    - GraphRAG global or DRIFT
+    - Cost too high → lazy summaries
+  - - Numbers and aggregates
+    - Semantic model / SQL lane
+    - Definitions disputed → ontology
+  - - Followed by an action
+    - Ontology with rules + typed tools
+    - 'Always: audit and access control'
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: The common mistake
+    body: Most teams over-invest in graphs for lookup questions and under-invest in definitions for questions that
+      lead to actions.
+  - type: card
+    accent: true
+    title: The order of upgrades
+    body: |
+      1. Hybrid search with reranking.
+      2. A structured lane for numbers.
+      3. A graph where questions are relational or corpus-wide.
+      4. An ontology where agents act on what they retrieve.

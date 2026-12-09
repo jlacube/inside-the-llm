@@ -1,0 +1,61 @@
+id: problem
+nav: The problem
+heading: Decode reads the whole model to write one token.
+sub: At batch 1, every weight crosses HBM for each new token, and the arithmetic units wait. That idle compute is
+  the budget every technique in this guide spends.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 70 GB
+    body: read per step by a 70B dense model in FP8 at batch 1.
+    ref: derived
+  - type: stat
+    big: ≤ 69 tok/s
+    body: on one H200 — 4.8 TB/s ÷ 70 GB. Bandwidth, not arithmetic, sets the speed.
+    ref:
+    - inferencex
+    - derived
+  - type: stat
+    accent: true
+    big: ~200×
+    body: compute left idle. Batch-1 decode does ~2 FLOP per byte; the H200 FP8 ridge is ~412.
+    ref: derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Why the cores wait
+    formula: ridge = 1,979 TFLOP/s ÷ 4.8 TB/s ≈ 412 FLOP/byte
+    body: 'A matrix-vector product does about 2 FLOPs per weight byte in FP8, so the GPU runs at roughly 1/200 of
+      its compute capacity. Numbers are idealized: active weights read once per step, no KV cache, no communication.'
+    ref:
+    - inferencex
+    - derived
+  - type: card
+    accent: true
+    title: The opening
+    body: Scoring **5 candidate tokens** in one pass reads the same 70 GB as scoring 1. If something cheap can guess
+      the next few tokens, the target can check them all for the price of one step.
+- type: card
+  title: Three families of answers
+  blocks:
+  - type: lanes
+    lanes:
+    - label: Speculate and verify
+      steps:
+      - A cheap drafter guesses k tokens
+      - The target scores all k in one pass
+      - Keep what it agrees with
+      accent: true
+    - label: Refine in parallel
+      steps:
+      - Start from a masked or noisy answer
+      - Commit many positions per pass
+      - Stop after T steps
+    - label: Sketch, then fill
+      steps:
+      - Write a coarse code of the whole passage
+      - Refine it level by level
+      - Decode the codes into words

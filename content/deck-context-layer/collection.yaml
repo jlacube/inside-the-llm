@@ -1,6 +1,6 @@
 id: deck-context-layer
 title: The enterprise context layer
-order: 6
+order: 14
 description: >-
   How agents find the right enterprise facts: vector RAG and where it fails, hybrid retrieval, GraphRAG, ontologies and knowledge graphs, the standards behind them, evaluation, the market and a reference architecture.
 kind: slide

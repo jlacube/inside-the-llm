@@ -1,0 +1,39 @@
+id: prefix
+nav: Prefix caching
+heading: Prefix caching skips repeated prefill.
+sub: System prompts, tool schemas, few-shot examples, multi-turn chats and agent loops send the same prefix again
+  and again. Compute its KV once.
+blocks:
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Hash chain (vLLM)
+    body: |
+      Each full 16-token block gets a hash of: the previous block's hash, its tokens, and extras (LoRA id, image hash, cache salt).
+
+      A new prompt walks its hashes and reuses every block already in the pool. Freed blocks keep their hash until reallocated, so the cache is **free memory**, evicted least-recently-used.
+    ref: vllm-anatomy
+  - type: card
+    title: Radix tree (SGLang)
+    body: |
+      RadixAttention keeps cached token sequences in a radix tree over the KV pool.
+
+      Longest-prefix match on arrival, LRU eviction of leaves, and a scheduler that favours requests sharing cached prefixes.
+    ref: sglang-paper
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    accent: true
+    title: Where it pays
+    body: Wherever the same prefix comes back — and in agent loops, where every turn resends the whole history.
+  - type: card
+    title: Across replicas
+    body: Prefix-aware routing (llm-d) sends a request to the engine that already holds its prefix. The llm-d project
+      reports up to **2.9×** over round-robin on a code-generation study.
+    ref: llmd
+  - type: card
+    title: Details
+    body: On by default in vLLM V1. Only full blocks are cached. Gains depend on how much prefix the workload shares.
+    ref: vllm-docs

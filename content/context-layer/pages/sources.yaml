@@ -1,0 +1,7 @@
+id: sources
+nav: Sources
+heading: Sources and further reading.
+sub: Product facts were checked against vendor documentation and press in December 2026; preview status may have
+  changed since.
+blocks:
+- type: sources

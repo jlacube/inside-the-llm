@@ -1,0 +1,7 @@
+id: sources
+nav: Sources
+heading: Sources.
+sub: Feature lists checked in December 2026. Example numbers on [[p:chunked]] and [[p:paged]] are illustrations,
+  not benchmarks.
+blocks:
+- type: sources

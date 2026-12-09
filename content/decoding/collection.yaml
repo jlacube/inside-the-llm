@@ -1,0 +1,25 @@
+id: decoding
+title: Decoding beyond one token
+order: 4
+description: 'Every way to get more than one token out of each trip through the model: speculative decoding and
+  the maths that decides whether it pays, why it stays lossless, tree drafting, the drafter families from draft
+  models to DFlash, where speculation stops paying, diffusion language models and Next-Concept Modeling.'
+kind: board
+kicker: Decoding field guide
+footer: Decoding beyond one token
+pages:
+- overview
+- problem
+- round
+- maths
+- lossless
+- tree
+- separate
+- heads
+- dflash
+- limits
+- diffusion
+- serving-diffusion
+- ncm
+- compare
+- sources

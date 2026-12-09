@@ -130,6 +130,11 @@ class Collection:
                         errs.append(f"{where}: unknown tag '{c['tag']}' in table")
         if t == "diagram" and not (self.diagrams / b.get("src", "")).is_file():
             errs.append(f"{where}: diagram file '{b.get('src')}' not found in diagrams/")
+        if b.get("type") == "table" and b.get("columns"):
+            for i, r in enumerate(b.get("rows") or []):
+                if len(r) != len(b["columns"]):
+                    errs.append(f"{where}: table row {i + 1} has {len(r)} cells for {len(b['columns'])} columns "
+                                f"(an unquoted comma in YAML?)")
         for c in (b.get("items") or []) + (b.get("blocks") or []):
             self._check_block(c, where, errs, used_refs)
 

@@ -1,0 +1,50 @@
+id: lossless
+nav: Why it is lossless
+heading: Rejection sampling keeps the target's exact distribution.
+sub: Speculative decoding is not an approximation. With the right acceptance rule, every emitted token is distributed
+  exactly as if the target had sampled it alone.
+blocks:
+- type: flow
+  nodes:
+  - t: Drafter proposes
+    x: x sampled from its distribution q
+  - t: Accept with probability
+    x: min(1, p(x) ÷ q(x)) — p is the target's distribution at that position
+    grow: 1.3
+  - t: If rejected
+    resample from: null
+    x: norm(max(0, p − q)) — only where the target wanted more than the drafter gave
+    grow: 1.3
+    accent: true
+- type: grid
+  cols: 3
+  items:
+  - type: card
+    tag: established
+    title: The guarantee
+    body: Every emitted token follows the target's distribution. A bad drafter only costs speed, never quality.
+    ref:
+    - leviathan2023
+    - chen2023
+  - type: card
+    title: The proof in one line
+    formula: q(x)·min(1, p/q) + P(reject)·residual(x) = p(x)
+    body: Accepted mass plus the resampled residual adds up exactly to the target's probability for every token
+      x.
+  - type: card
+    title: Greedy decoding
+    body: At temperature 0 the rule collapses — accept a draft token if and only if it equals the target's argmax.
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    tag: limits
+    title: Relaxed modes are not lossless
+    body: Some methods relax the rule on purpose, such as Medusa's **typical acceptance**, which accepts plausible
+      tokens the target would not have chosen. Faster, but no longer exact.
+    ref: medusa
+  - type: card
+    accent: true
+    title: What to check in production
+    body: Which acceptance mode the engine runs, before calling a deployment lossless; and that the drafter shares
+      the target's tokenizer and chat template.

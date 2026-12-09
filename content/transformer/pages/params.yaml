@@ -1,0 +1,35 @@
+id: params
+nav: Total vs active
+heading: Total sets memory; active sets compute.
+sub: The dense 70B model does more arithmetic per token than either giant MoE. The price of MoE is memory and communication.
+blocks:
+- type: grid
+  cols: 3
+  items:
+  - type: stat
+    big: 70B
+    body: 'Llama 3.1 70B, dense — active per token: all of it, 100%. ≈ 140 GFLOP per token.'
+    ref: derived
+  - type: stat
+    big: 671B
+    body: 'DeepSeek-V3, MoE — active per token: 37B, 5.5%. ≈ 74 GFLOP per token.'
+    ref: derived
+  - type: stat
+    accent: true
+    big: 501.3B
+    body: 'Beam, MoE — active per token: 23.4B, 4.7%. ≈ 47 GFLOP per token.'
+    ref: derived
+- type: grid
+  cols: 2
+  items:
+  - type: card
+    title: Expert parallelism
+    body: 'Experts are spread across GPUs. Each MoE layer runs two **all-to-alls**: dispatch tokens to their experts''
+      GPUs, then combine the results back.'
+  - type: card
+    accent: true
+    title: Inactive is not free
+    body: Every expert must sit in GPU memory, because the next token may need it. MoE saves arithmetic, not storage.
+- type: strip
+  md: '**Rule of thumb:** two FLOPs per active parameter per token. Attention adds a term that grows with context
+    and is ignored here.'
