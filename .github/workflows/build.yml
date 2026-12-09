@@ -1,5 +1,8 @@
 name: build
 
+# Every push to main: validate, build all formats, publish the HTML to GitHub Pages.
+# Releases are separate and on demand: see release.yml.
+
 on:
   push:
     branches: [main]
@@ -32,71 +35,17 @@ jobs:
         run: python build/validate.py
       - name: Build HTML, PDF, PNG, SVG
         run: python build/export.py
-      - name: Bundle downloads
-        run: |
-          cd out
-          zip -qr ../inside-the-llm-pdf.zip pdf
-          zip -qr ../inside-the-llm-png.zip png
-          zip -qr ../inside-the-llm-svg.zip svg
       - uses: actions/upload-artifact@v4
         with:
           name: inside-the-llm
           path: |
-            inside-the-llm-*.zip
+            out/pdf
             out/manifest.json
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
           path: out
-
-  pages: write
-  id-token: write
-
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-      - name: Install
-        run: |
-          pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
-      - name: Validate
-        run: python build/validate.py
-      - name: Build HTML, PDF, PNG, SVG
-        run: python build/export.py
-      - name: Bundle downloads
-        run: |
-          cd out
-          zip -qr ../inside-the-llm-pdf.zip pdf
-          zip -qr ../inside-the-llm-png.zip png
-          zip -qr ../inside-the-llm-svg.zip svg
-      - uses: actions/upload-artifact@v4
-        with:
-          name: inside-the-llm
-          path: |
-            inside-the-llm-*.zip
-            out/manifest.json
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
-        with:
-          path: out
-      - name: Release assets
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            inside-the-llm-*.zip
-            out/pdf/*/*.pdf
-            out/manifest.json
 
   pages:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
