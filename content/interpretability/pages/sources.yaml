@@ -1,7 +1,7 @@
 id: sources
 nav: Sources
 heading: Sources.
-sub: Everything this guide relies on, oldest first. The companion deck cites the same papers slide by slide.
+sub: Everything this guide relies on, oldest first.
 blocks:
 - type: card
   blocks:

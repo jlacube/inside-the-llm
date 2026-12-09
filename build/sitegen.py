@@ -34,7 +34,7 @@ BLOCK_FIELDS = {
     "glossary": set(), "sources": set(), "html": {"html"},
 }
 TAGS = {"established", "emerging", "contested", "limits", "early", "available"}
-PAGE_FIELDS = {"id", "nav", "heading", "sub", "kicker", "layout", "blocks", "notes", "section_class", "foot"}
+PAGE_FIELDS = {"id", "nav", "heading", "sub", "kicker", "layout", "blocks", "notes"}
 SOURCE_STATUS = {"verified", "secondary", "memory", "unverified", "derived", "cited"}
 
 
@@ -74,8 +74,6 @@ class Collection:
         errs: list[str] = []
         if self.kind not in ("board", "slide"):
             errs.append(f"{self.id}: kind must be 'board' or 'slide'")
-        if self.meta.get("style") and not (self.folder / self.meta["style"]).is_file():
-            errs.append(f"{self.id}: style file '{self.meta['style']}' not found")
         listed = set(self.meta["pages"])
         on_disk = {p.stem for p in (self.folder / "pages").glob("*.yaml")}
         for extra in sorted(on_disk - listed):
@@ -211,12 +209,9 @@ def render_all(only: str | None = None, out: Path = OUT) -> list[Collection]:
     shutil.copytree(ROOT / "assets", out / "assets", dirs_exist_ok=True)
     for c in colls:
         env = make_env(c)
-        style = c.meta.get("style")  # a collection with its own stylesheet uses the deck template
-        tpl = env.get_template("deck.html.j2" if style else "page.html.j2")
+        tpl = env.get_template("page.html.j2")
         d = html_root / c.id
         d.mkdir(parents=True)
-        if style:
-            shutil.copy(c.folder / style, d / style)
         ctx = {"collection": c.meta | {"kind": c.kind}, "collection_pages": c.pages,
                "glossary": c.glossary(), "sources_list": c.sources, "root": "../../"}
         for p in c.pages:

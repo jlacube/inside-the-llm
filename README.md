@@ -1,6 +1,6 @@
 # Inside the LLM
 
-Field guides and slide decks on LLM internals — inference, serving, interpretability, evaluation —
+Field guides on LLM internals — inference, serving, interpretability, evaluation —
 written as YAML and rendered to **HTML, PDF, PNG and SVG** by one build. Every format is regenerated
 from the same content on every run, so they can never drift apart.
 
@@ -9,7 +9,6 @@ from the same content on every run, so they can never drift apart.
 | `inference` | 19 boards | The life of a token, layers, speculative decoding, serving, maths, roofline, long context, RAG, multimodal… |
 | `interpretability` | 16 boards | How meaning is stored inside an LLM: directions, features, circuits, geometry, weights |
 | `sizing`, `decoding`, `transformer`, `context-layer`, `serving`, `eval` | 6 field guides (97 boards) | Deep dives that expand single boards of `inference` |
-| `deck-sizing`, `deck-decoding`, `deck-transformer`, `deck-context-layer`, `deck-serving`, `deck-eval` | 6 slide decks (103 slides) | The same deep dives as slides, for presenting |
 
 ## Build
 
@@ -116,29 +115,10 @@ computed. Never type a page number: link with `[[p:<id>]]`, which renders as "bo
 
 Evidence tags (`tag:`): `established`, `emerging`, `contested`, `limits`, `early`, `available`.
 
-### Decks with their own stylesheet
-
-The six decks keep the look they were designed with. Their `collection.yaml` names a stylesheet
-(`style: deck.css`, kept next to it), which switches the collection to `templates/deck.html.j2`:
-
-```yaml
-kind: slide
-style: deck.css          # the deck's own CSS
-head: wrap               # kicker + title wrapped in <div class="head"> (wrap) or not (flat)
-title_class: title       # class on the <h2> title, if the stylesheet uses one
-footer: LLM inference internals · Sizing
-```
-
-A deck page has `kicker` and `heading` (rendered as the slide header), optional `foot` (footer text
-when it differs from the collection's), `section_class`, `layout: raw` (no generated header: the
-cover slides), `notes` (speaker notes, kept but not rendered), and `blocks` — mostly `html` blocks,
-one per element of the original slide, using the classes of that deck's stylesheet. Page numbers are
-computed. Edit the words in place; reorder slides in `collection.yaml`.
-
 ### `html` blocks
 
 `{type: html, html: "…"}` inserts markup as is. The field guides use it only for bespoke visuals
-(token rows, cell grids, bars, the expert grid) and the decks for their slide bodies. Prefer a
+(token rows, cell grids, bars, the expert grid). Prefer a
 typed block for anything new.
 
 ### Sources
