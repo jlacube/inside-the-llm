@@ -61,6 +61,7 @@ def export(only: str | None, formats: set[str]) -> dict:
             for p in c.pages:
                 url = (OUT / "html" / c.id / f"{p['file']}.html").resolve().as_uri()
                 page.goto(url)
+                page.evaluate("document.documentElement.classList.add('export'); document.querySelector('main').style.zoom = ''")
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(50)
                 if c.kind == "slide":

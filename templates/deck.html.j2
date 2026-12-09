@@ -26,6 +26,7 @@ x-shape[kind="ellipse"] { border-radius: 50%; }
 <link rel="stylesheet" href="{{ collection.style }}">
 </head>
 <body>
+{% include "_pager.j2" %}
 <main data-page="{{ page.id }}"><section id="{{ page.id }}"{% if page.section_class %} class="{{ page.section_class }}"{% endif %}>
 {% if page.layout != 'raw' %}
 {%- set title %}<h2{% if collection.title_class %} class="{{ collection.title_class }}"{% endif %}>{{ page.heading | safe }}</h2>{% endset -%}

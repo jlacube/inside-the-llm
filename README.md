@@ -35,6 +35,10 @@ out/svg/<collection>/<diagram>.svg   the standalone diagrams
 out/manifest.json                    content hash, build time, page list, layout problems
 ```
 
+On the web, every page has a navigation bar: previous / next, a page picker, and a link back to the
+collection on the index. Keys: ← → (or Page Up / Down) to move, Esc for the index. Pages scale down
+to fit the window (slides fit the whole slide on screen). None of this appears in PDFs or PNGs.
+
 Boards are 1600 px wide and as tall as their content. Slides are 1920×1080; a slide whose content
 overflows its frame or runs into its footer fails the build (`problems` in `manifest.json`).
 

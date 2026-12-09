@@ -1,0 +1,49 @@
+{#- Web-only navigation: previous / next within the collection, back to the index.
+    Hidden in exports (export.py adds class "export" before taking PNGs and PDFs). -#}
+{%- set pages = collection_pages -%}
+{%- set prev = pages[page.n - 2] if page.n > 1 else none -%}
+{%- set next = pages[page.n] if page.n < pages | length else none -%}
+<nav class="pager" aria-label="Pages">
+<a class="pg-home" href="{{ root }}index.html#{{ collection.id }}" title="All collections">☰ {{ collection.title }}</a>
+<span class="pg-mid">
+{%- if prev %}<a href="{{ prev.file }}.html" rel="prev" title="{{ prev.nav }} (←)">‹ {{ prev.nav }}</a>{% else %}<span class="off">‹</span>{% endif -%}
+<select aria-label="Go to page" onchange="location.href=this.value + '.html'">
+{%- for p in pages %}<option value="{{ p.file }}"{% if p.n == page.n %} selected{% endif %}>{{ '%02d' % p.n }} · {{ p.nav }}</option>{% endfor -%}
+</select>
+{%- if next %}<a href="{{ next.file }}.html" rel="next" title="{{ next.nav }} (→)">{{ next.nav }} ›</a>{% else %}<span class="off">›</span>{% endif -%}
+</span>
+<span class="pg-n">{{ page.n }} / {{ pages | length }}</span>
+</nav>
+<style>
+.pager { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; justify-content: space-between;
+  padding: 10px 20px; background: rgba(16,19,23,.94); border-bottom: 2px solid #2C333D; backdrop-filter: blur(6px);
+  font: 500 14px "JetBrains Mono", monospace; color: #A7AFBA; }
+.pager a { color: #C9CED6; text-decoration: none; white-space: nowrap; max-width: 28vw; overflow: hidden; text-overflow: ellipsis; }
+.pager a:hover { color: #6EE7B7; }
+.pager .pg-mid { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pager select { font: inherit; color: #F3F1EC; background: #1A1F26; border: 2px solid #2C333D; border-radius: 8px; padding: 4px 8px; max-width: 34vw; }
+.pager .off { opacity: .3; }
+.pager .pg-n { white-space: nowrap; }
+html:not(.export) main { margin: 0 auto; }
+.export .pager { display: none; }
+</style>
+<script>
+document.addEventListener('keydown', e => {
+  if (e.target.closest('select, input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const go = s => { const a = document.querySelector('.pager a[rel=' + s + ']'); if (a) location.href = a.href; };
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go('next');
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go('prev');
+  else if (e.key === 'Escape') location.href = document.querySelector('.pager .pg-home').href;
+});
+// Pages have a fixed width (boards 1600px, slides 1920x1080): scale down to fit the window on the web, never in exports.
+(() => {
+  const fit = () => {
+    if (document.documentElement.classList.contains('export')) return;
+    const m = document.querySelector('main'), bar = document.querySelector('.pager');
+    const w = window.innerWidth / m.offsetWidth;
+    const s = Math.min(1, {% if collection.kind == 'slide' %}w, (window.innerHeight - bar.offsetHeight) / m.offsetHeight{% else %}w{% endif %});
+    m.style.zoom = s;
+  };
+  addEventListener('resize', fit); addEventListener('DOMContentLoaded', fit);
+})();
+</script>

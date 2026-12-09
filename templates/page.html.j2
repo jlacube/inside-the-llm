@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="{{ root }}assets/base.css">
 </head>
 <body>
+{% include "_pager.j2" %}
 <main class="page {{ collection.kind }}{% if page.layout == 'cover' %} cover{% endif %}" data-page="{{ page.id }}">
 <header>
 <p class="kicker">{{ page.kicker or ('%02d · %s' % (page.n, collection.kicker)) }}</p>
